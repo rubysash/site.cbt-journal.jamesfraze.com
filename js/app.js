@@ -92,6 +92,7 @@
         ? 'Saved. Your theme is kept in a cookie in this browser. The cookie holds the theme and nothing else.'
         : 'This browser did not keep the theme cookie, so the theme goes back to Classic next time.';
     };
+    if (location.protocol === 'file:') $('theme-note').textContent = 'In this downloaded copy, most browsers forget the theme when you close the page.';
     showMotion();
     $('theme').addEventListener('change', change);
     $('motion').addEventListener('change', change);

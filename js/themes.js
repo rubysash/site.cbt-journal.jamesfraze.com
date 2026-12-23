@@ -21,7 +21,7 @@
       ['lake', 'Mountain lake', 'light', '#9fbfd0', '#f4f8fa', '#1c313d', '#245f86', 'photo'],
       ['lavender', 'Lavender field', 'light', '#c9bbdf', '#f9f6fd', '#33284a', '#6a489c', 'photo', SERIF],
       ['rain', 'Rainy window', 'dark', '#39444d', '#1e262c', '#e3eaee', '#9fcbe6', 'photo'],
-      ['candle', 'Candlelight', 'dark', '#2b1a10', '#24170f', '#f6e8d8', '#ffc27a', 'photo', SERIF],
+      ['fireside', 'Fireside', 'dark', '#2b1a10', '#24170f', '#f6e8d8', '#ffc27a', 'photo', SERIF],
       ['zen', 'Zen garden', 'light', '#e6dcc8', '#fbf8f0', '#38342b', '#6b5a34', 'scene', SERIF],
       ['clouds', 'Drifting clouds', 'light', '#b5daf3', '#f7fbfe', '#1f3547', '#215f95', 'scene', ROUND, 14],
     ],
@@ -64,7 +64,7 @@
     Classy: [
       ['morris', 'Vintage wallpaper', 'light', '#8c9a78', '#fbf8ee', '#2e3324', '#5b5a1c', 'photo', SERIF, 4],
       ['lilies', 'Water lilies', 'light', '#9db5b0', '#f7faf8', '#23363a', '#3a5c80', 'photo', SERIF, 6],
-      ['wave', 'The great wave', 'light', '#d8cdb2', '#fbf8ef', '#1f2e44', '#23508a', 'photo', SERIF, 4],
+      ['fuji', 'Red Fuji', 'light', '#d8cdb2', '#fbf8ef', '#1f2e44', '#23508a', 'photo', SERIF, 4],
       ['deco', 'Navy and gold', 'dark', '#14213d', '#101a31', '#f3ecdc', '#e0bd74', 'scene', SERIF, 2],
       ['linen', 'Linen', 'light', '#ece6da', '#fdfbf7', '#37322a', '#6d5638', 'repeating-linear-gradient(0deg, #0000 0 3px, #8a7a5c14 3px 4px), repeating-linear-gradient(90deg, #0000 0 3px, #8a7a5c14 3px 4px)', SERIF, 3],
       ['library', 'Old library', 'dark', '#26382f', '#1b2822', '#f1eadb', '#dcb67c', 'linear-gradient(160deg, #2f4a3c, #1a251f)', SERIF, 3],
