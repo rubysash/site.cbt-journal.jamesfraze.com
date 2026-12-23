@@ -2,7 +2,7 @@
 Stage: building
 Priority: 3
 
-The app is built and hosted at cbt-journal.jamesfraze.com. Themes and the counselor's two questions come next.
+The app is live at cbt-journal.jamesfraze.com with 51 themes and the counselor's two questions. The GitHub repo is public.
 
 ## 1.0.0 The Python journal works in a browser
 A person downloads one file, runs it offline, and saves and opens encrypted JSON entries.
@@ -24,7 +24,7 @@ The GitHub repo, the Worker built from main, the domain, and a live check.
 Hurdle: none
 - [x] Me: 2.1.1 say go for the GitHub repo and the public site (James, 2026-12-23); the source link in 3.1.4 needs the repo public
 - [ ] Me: 2.1.2 check the quotes before they are public: many say "Unknown", and the Bible verses look like the ESV, whose publisher asks for a copyright notice
-- [ ] Claude: 2.1.3 create the repo, push, connect the Worker and check every page live (after 2.1.1) (main)
+- [x] Claude: 2.1.3 create the repo, push, connect the Worker and check every page live (after 2.1.1) (main)
 
 ## 3.0.0 The journal feels personal and teaches feelings
 People pick a look they like, and the form asks the counselor's two questions.
@@ -33,9 +33,10 @@ People pick a look they like, and the form asks the counselor's two questions.
 50 themes in a drop-down, about 30 of them with a picture background, the choice kept in one cookie, two new questions, and a link to the source. Design: `docs/ref-spec.md`, "Themes".
 
 Hurdle: none
-- [ ] Claude: 3.1.1 add the body-signs and friend questions to the form, the file and the tests
-- [ ] Claude: 3.1.2 make the backgrounds: own SVG scenes, some moving, and CC0 or CC pictures with their credits
-- [ ] Claude: 3.1.3 add the 50 themes, the drop-down, the cookie and its notice (after 3.1.2)
-- [ ] Claude: 3.1.4 make the repo public and link to its source download (after 3.1.3) (main)
+- [x] Claude: 3.1.1 add the body-signs and friend questions to the form, the file and the tests
+- [x] Claude: 3.1.2 make the backgrounds: own SVG scenes, some moving, and CC0 or CC pictures with their credits
+- [x] Claude: 3.1.3 add the 50 themes, the drop-down, the cookie and its notice (after 3.1.2)
+- [x] Claude: 3.1.4 make the repo public and link to its source download (after 3.1.3) (main)
 - [ ] Claude: 3.1.5 check contrast, the download file and the live site (after 3.1.4) (main)
+- [ ] Claude: 3.1.7 add a Graffiti theme with made-up tags, and stop Cloudflare adding its analytics script (main)
 - [ ] Me: 3.1.6 have the counselor read the list of body signs and the feelings each may point to

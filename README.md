@@ -20,7 +20,7 @@ there without the newer fields.
 
 ## Themes
 
-There are 50, saved in one cookie that holds the theme and nothing else. To add
+There are 51, saved in one cookie that holds the theme and nothing else. To add
 one, add a row to `js/themes.js`. A picture goes in `img/<id>.webp` with its
 credit in `js/credits.js`; a drawn scene goes in `js/scenes.js`.
 

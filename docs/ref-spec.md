@@ -40,7 +40,7 @@ friend who felt this way (James, 2026-12-23).
 | `js/crypto.js` | The file format: encrypt and decrypt. No page code |
 | `js/quotes.js` | The quotes behind the Ideas button |
 | `js/feelings.js` | The body signs and the feelings each often goes with |
-| `js/themes.js` | The 50 themes, their colors and the theme cookie |
+| `js/themes.js` | The 51 themes, their colors and the theme cookie |
 | `js/scenes.js` | The backgrounds drawn in code |
 | `js/credits.js`, `img/` | The picture backgrounds, and who made each |
 | `js/app.js` | The page's behavior |
@@ -89,12 +89,13 @@ change the feelings freely but keep the sign names.
 
 ## Themes
 
-- 50 themes in one drop-down, applied as soon as one is picked. Classic is the
+- 51 themes in one drop-down, applied as soon as one is picked. Classic is the
   default and follows the device's light or dark setting.
 - Backgrounds are pictures in `img/` (CC0, public domain or CC BY), scenes drawn
   by `js/scenes.js`, or plain CSS gradients.
 - Writing always sits on a solid card. The tests hold every theme to a contrast
   of 4.5 to 1. Red still marks what is readable, green what is encrypted.
+- The names in Graffiti are made up. A real gang's tag never goes in.
 - Some scenes move. A checkbox stops them, and they stay still when the device
   asks for less motion.
 - The choice is kept for a year in one cookie, `theme=<name>`, or
@@ -103,6 +104,7 @@ change the feelings freely but keep the sign names.
   page request; nothing reads it there.
 - Some browsers keep no cookies for a file opened from disk. The page checks,
   and says so if the theme was not kept.
+- The source link points at the GitHub repo, so the repo must stay public.
 
 ## Changes from the Python version
 
@@ -125,6 +127,8 @@ change the feelings freely but keep the sign names.
   an online spelling service.
 - Whoever controls the hosted site could change the code. The downloaded file
   does not change once saved.
+- `_headers` sends `no-transform`, so Cloudflare does not add its analytics
+  script to the hosted page.
 - A browser extension allowed on the page can read what is typed.
 
 ## Limits

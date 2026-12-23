@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D0fflBb0YjejGDBN26Gpm8kJAciElZXPYdxAGKVmbhc=' 'sha256-rTJhQeJdGmOStqJlYOyA1mypWgP2xvTD5jUS89ALo9I=' 'sha256-1k99Utoi4W4uZqagAO1kPPFAO8oGr1Ufo7fd22wDNZ8=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-eCJR7vhDrMLzdxQ/ViQkHhZw5wvzy9TYcDoXfJ/2NIY=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-UrHbpQH7Mhvq8qFOTEsmWAUBfoQIhMgGhP9UknMmliQ=' 'sha256-/VIxi9EhwkV/uv4f+DYwW2KcLI3iDIbJ/x7jj2nod10='; style-src 'sha256-rz0nX7jcmgtyqjX4LD1Fd3HIsnTO4sqgAxZvosk/Zlk='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D0fflBb0YjejGDBN26Gpm8kJAciElZXPYdxAGKVmbhc=' 'sha256-GUNow0eX0CkwhK2gPOHzM9H7K+YC8qtpDmlB4eVW4Ro=' 'sha256-X7kgK47JYOt0GteGypRrgmnlXvnxHcAt7SDIemf7dzg=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-eCJR7vhDrMLzdxQ/ViQkHhZw5wvzy9TYcDoXfJ/2NIY=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-UrHbpQH7Mhvq8qFOTEsmWAUBfoQIhMgGhP9UknMmliQ=' 'sha256-/VIxi9EhwkV/uv4f+DYwW2KcLI3iDIbJ/x7jj2nod10='; style-src 'sha256-rz0nX7jcmgtyqjX4LD1Fd3HIsnTO4sqgAxZvosk/Zlk='; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CBT Journal: a private, encrypted thought journal</title>
   <style>
@@ -206,6 +206,18 @@ globalThis.JournalPhotos = {
   const flower = (x, y, size, petals, middle) => `<g transform="translate(${x} ${y})">${many(5, (i) =>
     `<ellipse cy="${-size}" rx="${size * 0.6}" ry="${size}" fill="${petals}" transform="rotate(${i * 72})"/>`)}${circle(0, 0, size * 0.55, middle)}</g>`;
 
+  // Spray-can letters, each drawn in a box 60 wide and 100 tall.
+  const LETTERS = {
+    A: 'M2 100L32 2L58 100M12 64L56 58', E: 'M56 6L8 10L4 96L58 92M6 52L46 46', H: 'M8 4L4 98M54 0L52 102M4 54L56 46',
+    I: 'M30 4L26 98', K: 'M8 2L6 100M56 4L8 54L60 98', L: 'M10 2L4 94L58 90', M: 'M2 100L10 6L32 60L54 4L60 100',
+    N: 'M4 100L10 4L50 98L56 0', O: 'M32 4C-6 8-6 96 30 98C68 96 64 0 32 4', P: 'M8 100L10 6C70-6 72 56 10 56',
+    R: 'M6 100L10 6C68-6 68 50 12 52L60 100', S: 'M56 14C30-8 0 20 22 44C44 58 72 72 44 94C28 102 10 96 2 84',
+    U: 'M6 2C0 120 62 122 56 0', V: 'M2 4L30 98L60 0', X: 'M4 2L58 100M58 0L2 98', Z: 'M4 8L58 4L4 94L60 90', 4: 'M44 100L46 2L2 66L62 60',
+  };
+  // coats: [color, line width] from back to front.
+  const tag = (word, x, y, size, turn, coats) => `<g transform="translate(${x} ${y}) rotate(${turn}) skewX(-10) scale(${size})" fill="none" stroke-linecap="round" stroke-linejoin="round">${coats.map(([color, width]) =>
+    `<g stroke="${color}" stroke-width="${width}">${[...word].map((c, i) => `<path transform="translate(${i * 74} ${i % 2 ? 7 : 0})" d="${LETTERS[c]}"/>`).join('')}</g>`).join('')}</g>`;
+
   const SCENES = {
     zen: () => fill('#e6dcc8') + many(24, (i) => `<path d="M0 ${i * 40 + 10}Q400 ${i * 40 - 30} 800 ${i * 40 + 10}T1600 ${i * 40 + 10}" fill="none" stroke="#cfc1a5" stroke-width="5"/>`)
       + [[230, 660, 90], [1390, 250, 110]].map(([x, y, s]) => many(5, (i) => circle(x, y, s + 130 - i * 26, i % 2 ? '#cfc1a5' : '#e6dcc8'))
@@ -269,6 +281,30 @@ globalThis.JournalPhotos = {
     deco: () => tile(160, 160, `<rect width="160" height="160" fill="#14213d"/>${[[80, 160], [0, 80], [160, 80], [80, 0]].map(([x, y]) => many(4, (i) => circle(x, y, 78 - i * 19, '#14213d', 'stroke="#b8934a" stroke-width="2.5"'))).join('')}`),
     fretboard: () => fill('#4a2c1c') + many(30, (i) => `<rect y="${i * 30}" width="1600" height="2" fill="#38200f" opacity=".5"/>`) + many(8, (i) => `<rect x="${i * 215 + 40}" width="12" height="900" fill="#c9c3b4"/>`) + [1, 3, 5].map((i) => circle(i * 215 + 153, 450, 26, '#efe6d2')).join('') + many(6, (i) => `<rect y="${i * 160 + 46}" width="1600" height="${9 - i}" fill="#d9c08c"/>`),
     vinyl: () => fill('#d96c3f') + `<path d="M0 0h1600v300L0 900Z" fill="#e58a4e"/>` + [[180, 720, 330], [1450, 210, 380]].map(([x, y, s], n) => circle(x, y, s, '#1b1a1d') + many(9, (i) => circle(x, y, s - 14 - i * 20, 'none', 'stroke="#38363b" stroke-width="2"')) + `<g class="spin" style="--o:${x}px ${y}px;animation-duration:12s">${circle(x, y, s * 0.34, n ? '#f2c14e' : '#4aa3a2')}<rect x="${x - 50}" y="${y - 70}" width="100" height="10" rx="5" fill="#1b1a1d"/><rect x="${x - 32}" y="${y - 50}" width="64" height="7" rx="3" fill="#1b1a1d"/></g>` + circle(x, y, 10, '#eee')).join(''),
+    // The names are made up. Never add a real gang's tag.
+    graffiti: () => {
+      const r = random(14);
+      const drips = (x, y, w, color, n) => many(n, () => { const [dx, t] = [x + r(0, w), r(30, 110)]; return `<path d="M${dx} ${y}v${t}" stroke="${color}" stroke-width="${r(3, 6)}" stroke-linecap="round"/>`; });
+      const mist = (x, y, color) => many(4, (i) => circle(x, y, 170 - i * 36, color, 'opacity=".1"')) + many(40, () => circle(x + r(-190, 190), y + r(-150, 150), r(1, 4), color, 'opacity=".6"'));
+      const crown = (x, y, s, color) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 50L-8 0L18 28L36-10L54 28L80 0L72 50Z" fill="none" stroke="${color}" stroke-width="7" stroke-linejoin="round"/>`;
+      const star = (x, y, s, color) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 60L24-14L48 60L-14 14H62Z" fill="none" stroke="${color}" stroke-width="6" stroke-linejoin="round"/>`;
+      const piece = (word, x, y, size, turn, main, back) => tag(word, x, y, size, turn, [['#f4f1ea', 52], ['#17161a', 44], [back, 32], [main, 24], ['#ffffff', 3]]);
+      const quick = (word, x, y, size, turn, color) => tag(word, x, y, size, turn, [[color, 8]]);
+      return fill('#a3a19b')
+        + many(260, () => circle(r(0, W), r(0, H), r(1, 5), pick(r, ['#8d8b85', '#b7b5af', '#7d7b76']), 'opacity=".55"'))
+        + many(14, () => `<ellipse cx="${r(0, W)}" cy="${r(0, H)}" rx="${r(80, 260)}" ry="${r(30, 110)}" fill="${pick(r, ['#8f8d87', '#b3b1aa'])}" opacity=".25"/>`)
+        + `<path d="M0 300H1600M0 600H1600M533 0V900M1066 0V900" stroke="#76746f" stroke-width="5"/>`
+        + many(4, (i) => many(6, (j) => circle(i * 533 - 40, 60 + j * 156, 8, '#76746f')))
+        + `<path d="M430 0l-22 70 34 60-26 80 18 60M1210 900l20-90-30-50 26-70" stroke="#6b6964" stroke-width="3" fill="none"/>`
+        + mist(190, 200, '#ff2e88') + mist(1410, 230, '#19b5fe') + mist(200, 690, '#ffd000') + mist(1400, 700, '#8f3dff')
+        + drips(60, 235, 280, '#ff2e88', 7) + piece('NOVA', 50, 130, 1.05, -6, '#ff2e88', '#ffb1d3')
+        + drips(1270, 270, 270, '#19b5fe', 7) + piece('ZEKO', 1265, 160, 1.05, 5, '#19b5fe', '#b9ecff')
+        + drips(60, 720, 270, '#ff8a00', 6) + piece('RISE', 55, 640, 1.05, 4, '#ffd000', '#ff8a00')
+        + drips(1270, 760, 260, '#8f3dff', 6) + piece('KAZM', 1260, 680, 1.0, -5, '#8f3dff', '#54e08a')
+        + quick('HOPE', 70, 400, 0.7, -8, '#17161a') + crown(130, 330, 0.8, '#17161a') + quick('VEX', 270, 480, 0.6, 7, '#c4161c')
+        + quick('SOUL', 1290, 420, 0.7, 6, '#17161a') + star(1510, 380, 0.8, '#c4161c') + quick('4EVR', 1280, 540, 0.55, -7, '#0b5d3b')
+        + quick('MILO', 480, 40, 0.8, -4, '#0b3d91') + quick('KRUX', 860, 60, 0.8, 5, '#c4161c') + quick('ZEN', 520, 790, 0.8, -6, '#17161a') + quick('LUX', 960, 780, 0.9, 6, '#ff2e88') + crown(1010, 705, 0.7, '#ff2e88');
+    },
     cyberpunk: () => {
       const r = random(12);
       const tower = (x, w, h, c) => `<rect x="${x}" y="${H - h}" width="${w}" height="${h}" fill="${c}"/>` + many(Math.floor(h / 34), (i) => (r(0, 1) > 0.35 ? `<rect x="${x + r(8, w - 34)}" y="${H - h + 14 + i * 34}" width="${r(10, 24)}" height="8" fill="${pick(r, ['#ff2e97', '#00e5ff', '#ffe14d', '#7a5cff'])}"/>` : ''));
@@ -368,6 +404,9 @@ globalThis.JournalPhotos = {
       ['guitar', 'Acoustic guitar', 'dark', '#4a2c18', '#2a1a10', '#f7eadb', '#f2b872', 'photo', SERIF],
       ['fretboard', 'Fretboard', 'dark', '#4a2c1c', '#271710', '#f5e9da', '#e6c88c', 'scene'],
       ['vinyl', 'Vinyl records', 'light', '#e07c47', '#fff7ec', '#3b2116', '#96380f', 'scene', ROUND, 10],
+    ],
+    Street: [
+      ['graffiti', 'Graffiti', 'dark', '#8f8d87', '#1c1b1f', '#f4f1ea', '#ffd000', 'scene', '"Arial Black", Impact, ' + ROUND, 4],
     ],
     Tech: [
       ['cyberpunk', 'Cyberpunk', 'dark', '#2a0b48', '#150a2c', '#f1e8ff', '#3de8ff', 'scene', MONO, 2],

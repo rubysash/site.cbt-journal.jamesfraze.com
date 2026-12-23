@@ -74,6 +74,9 @@
       ['fretboard', 'Fretboard', 'dark', '#4a2c1c', '#271710', '#f5e9da', '#e6c88c', 'scene'],
       ['vinyl', 'Vinyl records', 'light', '#e07c47', '#fff7ec', '#3b2116', '#96380f', 'scene', ROUND, 10],
     ],
+    Street: [
+      ['graffiti', 'Graffiti', 'dark', '#8f8d87', '#1c1b1f', '#f4f1ea', '#ffd000', 'scene', '"Arial Black", Impact, ' + ROUND, 4],
+    ],
     Tech: [
       ['cyberpunk', 'Cyberpunk', 'dark', '#2a0b48', '#150a2c', '#f1e8ff', '#3de8ff', 'scene', MONO, 2],
       ['hacker', 'Hacker', 'dark', '#020a04', '#04120a', '#b9f7c8', '#4dff7c', 'scene', MONO, 0],

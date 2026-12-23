@@ -1,4 +1,10 @@
 # Changelog
 
+### v0.3.0 (2026-12-23)
+- UI: 3.1.0 added 51 themes kept in one cookie, body signs with the feelings they often go with, the friend question, picture credits, and a link to the public source.
+
+### v0.2.0 (2026-12-23)
+- Architecture: 2.1.0 put the app live at cbt-journal.jamesfraze.com on a Cloudflare Worker built from main.
+
 ### v0.1.0 (2026-12-23)
 - Architecture: 1.1.0 ported the Python journal to a static browser app, with a one-file offline download and files that work both ways with journal.py.

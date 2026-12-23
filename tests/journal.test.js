@@ -68,10 +68,10 @@ test('every quote has text and a source', () => {
   for (const [text, by] of globalThis.JournalQuotes) assert.ok(text && by && !text.includes('|'), text);
 });
 
-test('there are 50 themes, each readable, with its background in place', () => {
+test('there are 51 themes, each readable, with its background in place', () => {
   const { THEMES, colors, contrast } = globalThis.JournalThemes;
   const themes = Object.values(THEMES);
-  assert.equal(themes.length, 50);
+  assert.equal(themes.length, 51);
   const photos = themes.filter((t) => t.background === 'photo').map((t) => t.id);
   const scenes = themes.filter((t) => t.background === 'scene').map((t) => t.id);
   assert.deepEqual(fs.readdirSync(path.join(ROOT, 'img')).sort(), photos.map((id) => id + '.webp').sort());
