@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CBT Journal: a private, encrypted thought journal</title>
+  <!-- web-only -->
+  <meta name="description" content="Work through a hard moment in three steps and save it as an encrypted file on your own device. Free, works offline, no account.">
+  <link rel="canonical" href="https://cbt-journal.jamesfraze.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- /web-only -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CBT Journal</h1>
+    <p>Work through one event, then save it as an encrypted file on your own device.</p>
+    <!-- web-only -->
+    <p><a href="cbt-journal.html" download="cbt-journal.html">Download the app</a> to use it offline: one file, opened in your browser.</p>
+    <!-- /web-only -->
+  </header>
+
+  <main>
+    <noscript><p>This journal needs JavaScript to encrypt and open entries.</p></noscript>
+
+    <div class="controls" role="group" aria-label="Controls">
+      <button type="button" id="new">New</button>
+      <button type="button" id="sample">Sample</button>
+      <button type="button" id="ideas">Ideas</button>
+      <button type="button" id="open">Open</button>
+      <button type="button" id="save" class="primary">Save</button>
+      <input type="file" id="file" accept=".json,application/json" aria-label="Journal entry file" hidden>
+    </div>
+    <p id="status" role="status"></p>
+    <figure id="idea" hidden>
+      <blockquote id="idea-text"></blockquote>
+      <figcaption id="idea-by"></figcaption>
+    </figure>
+
+    <div class="pair">
+      <fieldset class="plain">
+        <legend>Not encrypted</legend>
+        <p>These become the file name. Anyone who sees the file can read them.</p>
+        <label for="word">File name</label>
+        <input id="word" autocomplete="off" spellcheck="false">
+        <label for="date">Date</label>
+        <input id="date" autocomplete="off" spellcheck="false">
+      </fieldset>
+
+      <fieldset class="secret">
+        <legend>Encryption key</legend>
+        <p>Keep it safe. Without it, nobody can open the entry, including you.</p>
+        <label for="key1">Key</label>
+        <input id="key1" type="password" autocomplete="off">
+        <label for="key2">Verify (to save)</label>
+        <input id="key2" type="password" autocomplete="off">
+      </fieldset>
+    </div>
+
+    <fieldset class="secret">
+      <legend>Encrypted</legend>
+      <label for="summary">Event summary</label>
+      <input id="summary" autocomplete="off" spellcheck="false">
+      <label for="perception">My perceptions and feelings: my point of view</label>
+      <textarea id="perception" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <label for="reality">Objective, verifiable facts: an outsider's view</label>
+      <textarea id="reality" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <label for="opportunity">Opportunities for improvement: brainstorm</label>
+      <textarea id="opportunity" rows="6" autocomplete="off" spellcheck="false"></textarea>
+    </fieldset>
+  </main>
+
+  <footer>
+    <p>A self-help writing tool, not medical care. Version 4.0. MIT License, James Fraze.</p>
+  </footer>
+
+  <script src="js/scrypt.js"></script>
+  <script src="js/crypto.js"></script>
+  <script src="js/quotes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

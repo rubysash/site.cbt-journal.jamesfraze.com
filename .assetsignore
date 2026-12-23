@@ -1,0 +1,9 @@
+# Allowlist: ignore everything at the root, then let through what the browser
+# loads. A new file is private until it is listed here.
+/*
+!/index.html
+!/style.css
+!/favicon.svg
+!/cbt-journal.html
+!/js
+!/js/**

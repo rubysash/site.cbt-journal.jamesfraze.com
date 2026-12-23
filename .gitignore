@@ -1,0 +1,4 @@
+.wrangler/
+node_modules/
+# Journal entries never belong in the repo.
+/AES_*.json

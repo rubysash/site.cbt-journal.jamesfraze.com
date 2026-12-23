@@ -1,0 +1,15 @@
+# cbt-journal.jamesfraze.com on Cloudflare Workers static assets. Plain files,
+# no build step at deploy: this uploads the repo folder, and .assetsignore lets
+# through only the files the browser needs.
+name = "site-cbt-journal-jamesfraze-com"
+compatibility_date = "2026-12-15"
+
+# Only the real domain: no workers.dev copy, no preview addresses.
+workers_dev = false
+preview_urls = false
+
+# A deploy fails while any other DNS record holds this hostname.
+routes = [{ pattern = "cbt-journal.jamesfraze.com", custom_domain = true }]
+
+[assets]
+directory = "."

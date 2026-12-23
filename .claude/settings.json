@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": ["Bash(git add:*)", "Bash(git commit:*)"],
+    "ask": ["Bash(git push:*)", "Bash(npx wrangler deploy:*)"],
+    "deny": ["Read(**/.env)", "Read(**/.env.*)"]
+  }
+}

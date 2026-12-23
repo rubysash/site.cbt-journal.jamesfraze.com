@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-gzuji+DoZCHLSXAr7+VwzHGTWfaxQTJBMLM8+PjHgZ8=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-wT+1YTlgLQ10lYFzT5wpHBsDcUU2mzo9xganJCsDORc='; style-src 'sha256-SJt0fRKF8Q4el1zeFbGZ8aqk38rc/+YmQqSjUYS7+wg='; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CBT Journal: a private, encrypted thought journal</title>
+  <style>
+/* Red marks what stays readable, green what is encrypted, as in journal.py. */
+:root {
+  color-scheme: light dark;
+  --page: #f4f5f3;
+  --ink: #23282a;
+  --soft: #545c5f;
+  --field: #ffffff;
+  --plain: #a31621;
+  --plain-bg: #fbeceb;
+  --secret: #17603a;
+  --secret-bg: #e9f4ea;
+  --action: #22479b;
+  --on-action: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #171b1c;
+    --ink: #e8ebe9;
+    --soft: #aab3b1;
+    --field: #101314;
+    --plain: #ff9f97;
+    --plain-bg: #2f1d1d;
+    --secret: #8bd3a3;
+    --secret-bg: #18281e;
+    --action: #a9c1ff;
+    --on-action: #10182c;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0 auto;
+  max-width: 50rem;
+  padding: 1.5rem 1rem 2rem;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
+header p { margin: 0.4rem 0 0; }
+a { color: var(--action); }
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.6rem 0;
+  background: var(--page);
+}
+button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--action);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--action);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary { background: var(--action); color: var(--on-action); }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+#status { min-height: 1.5rem; margin: 0.25rem 0 0.75rem; overflow-wrap: anywhere; }
+#status[data-kind="error"] { color: var(--plain); }
+#status[data-kind="ok"] { color: var(--secret); }
+#idea { margin: 0 0 1rem; }
+blockquote { margin: 0; font-size: 1.15rem; }
+figcaption { color: var(--soft); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0 1rem; }
+fieldset {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0.5rem 1rem 1rem;
+  border: 1px solid var(--tone);
+  border-radius: 8px;
+  background: var(--tone-bg);
+}
+fieldset.plain { --tone: var(--plain); --tone-bg: var(--plain-bg); }
+fieldset.secret { --tone: var(--secret); --tone-bg: var(--secret-bg); }
+legend { padding: 0 0.4rem; color: var(--tone); font-size: 1.1rem; font-weight: 700; }
+fieldset p { margin: 0; color: var(--soft); font-size: 0.9rem; }
+label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 600; }
+input, textarea {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--tone);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+}
+textarea { resize: vertical; }
+footer { color: var(--soft); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>CBT Journal</h1>
+    <p>Work through one event, then save it as an encrypted file on your own device.</p>
+  </header>
+
+  <main>
+    <noscript><p>This journal needs JavaScript to encrypt and open entries.</p></noscript>
+
+    <div class="controls" role="group" aria-label="Controls">
+      <button type="button" id="new">New</button>
+      <button type="button" id="sample">Sample</button>
+      <button type="button" id="ideas">Ideas</button>
+      <button type="button" id="open">Open</button>
+      <button type="button" id="save" class="primary">Save</button>
+      <input type="file" id="file" accept=".json,application/json" aria-label="Journal entry file" hidden>
+    </div>
+    <p id="status" role="status"></p>
+    <figure id="idea" hidden>
+      <blockquote id="idea-text"></blockquote>
+      <figcaption id="idea-by"></figcaption>
+    </figure>
+
+    <div class="pair">
+      <fieldset class="plain">
+        <legend>Not encrypted</legend>
+        <p>These become the file name. Anyone who sees the file can read them.</p>
+        <label for="word">File name</label>
+        <input id="word" autocomplete="off" spellcheck="false">
+        <label for="date">Date</label>
+        <input id="date" autocomplete="off" spellcheck="false">
+      </fieldset>
+
+      <fieldset class="secret">
+        <legend>Encryption key</legend>
+        <p>Keep it safe. Without it, nobody can open the entry, including you.</p>
+        <label for="key1">Key</label>
+        <input id="key1" type="password" autocomplete="off">
+        <label for="key2">Verify (to save)</label>
+        <input id="key2" type="password" autocomplete="off">
+      </fieldset>
+    </div>
+
+    <fieldset class="secret">
+      <legend>Encrypted</legend>
+      <label for="summary">Event summary</label>
+      <input id="summary" autocomplete="off" spellcheck="false">
+      <label for="perception">My perceptions and feelings: my point of view</label>
+      <textarea id="perception" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <label for="reality">Objective, verifiable facts: an outsider's view</label>
+      <textarea id="reality" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <label for="opportunity">Opportunities for improvement: brainstorm</label>
+      <textarea id="opportunity" rows="6" autocomplete="off" spellcheck="false"></textarea>
+    </fieldset>
+  </main>
+
+  <footer>
+    <p>A self-help writing tool, not medical care. Version 4.0. MIT License, James Fraze.</p>
+  </footer>
+
+  <script>
+/* scrypt-js 3.0.1
+The MIT License (MIT)
+
+Copyright (c) 2016 Richard Moore
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+*/
+"use strict";
+
+(function(root) {
+    const MAX_VALUE = 0x7fffffff;
+
+    // The SHA256 and PBKDF2 implementation are from scrypt-async-js:
+    // See: https://github.com/dchest/scrypt-async-js
+    function SHA256(m) {
+        const K = new Uint32Array([
+           0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b,
+           0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01,
+           0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7,
+           0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc,
+           0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152,
+           0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
+           0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc,
+           0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+           0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819,
+           0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08,
+           0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f,
+           0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+           0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+       ]);
+
+        let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+        let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+        const w = new Uint32Array(64);
+
+        function blocks(p) {
+            let off = 0, len = p.length;
+            while (len >= 64) {
+                let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7, u, i, j, t1, t2;
+
+                for (i = 0; i < 16; i++) {
+                    j = off + i*4;
+                    w[i] = ((p[j] & 0xff)<<24) | ((p[j+1] & 0xff)<<16) |
+                    ((p[j+2] & 0xff)<<8) | (p[j+3] & 0xff);
+                }
+
+                for (i = 16; i < 64; i++) {
+                    u = w[i-2];
+                    t1 = ((u>>>17) | (u<<(32-17))) ^ ((u>>>19) | (u<<(32-19))) ^ (u>>>10);
+
+                    u = w[i-15];
+                    t2 = ((u>>>7) | (u<<(32-7))) ^ ((u>>>18) | (u<<(32-18))) ^ (u>>>3);
+
+                    w[i] = (((t1 + w[i-7]) | 0) + ((t2 + w[i-16]) | 0)) | 0;
+                }
+
+                for (i = 0; i < 64; i++) {
+                    t1 = ((((((e>>>6) | (e<<(32-6))) ^ ((e>>>11) | (e<<(32-11))) ^
+                             ((e>>>25) | (e<<(32-25)))) + ((e & f) ^ (~e & g))) | 0) +
+                          ((h + ((K[i] + w[i]) | 0)) | 0)) | 0;
+
+                    t2 = ((((a>>>2) | (a<<(32-2))) ^ ((a>>>13) | (a<<(32-13))) ^
+                           ((a>>>22) | (a<<(32-22)))) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+
+                    h = g;
+                    g = f;
+                    f = e;
+                    e = (d + t1) | 0;
+                    d = c;
+                    c = b;
+                    b = a;
+                    a = (t1 + t2) | 0;
+                }
+
+                h0 = (h0 + a) | 0;
+                h1 = (h1 + b) | 0;
+                h2 = (h2 + c) | 0;
+                h3 = (h3 + d) | 0;
+                h4 = (h4 + e) | 0;
+                h5 = (h5 + f) | 0;
+                h6 = (h6 + g) | 0;
+                h7 = (h7 + h) | 0;
+
+                off += 64;
+                len -= 64;
+            }
+        }
+
+        blocks(m);
+
+        let i, bytesLeft = m.length % 64,
+        bitLenHi = (m.length / 0x20000000) | 0,
+        bitLenLo = m.length << 3,
+        numZeros = (bytesLeft < 56) ? 56 : 120,
+        p = m.slice(m.length - bytesLeft, m.length);
+
+        p.push(0x80);
+        for (i = bytesLeft + 1; i < numZeros; i++) { p.push(0); }
+        p.push((bitLenHi >>> 24) & 0xff);
+        p.push((bitLenHi >>> 16) & 0xff);
+        p.push((bitLenHi >>> 8)  & 0xff);
+        p.push((bitLenHi >>> 0)  & 0xff);
+        p.push((bitLenLo >>> 24) & 0xff);
+        p.push((bitLenLo >>> 16) & 0xff);
+        p.push((bitLenLo >>> 8)  & 0xff);
+        p.push((bitLenLo >>> 0)  & 0xff);
+
+        blocks(p);
+
+        return [
+            (h0 >>> 24) & 0xff, (h0 >>> 16) & 0xff, (h0 >>> 8) & 0xff, (h0 >>> 0) & 0xff,
+            (h1 >>> 24) & 0xff, (h1 >>> 16) & 0xff, (h1 >>> 8) & 0xff, (h1 >>> 0) & 0xff,
+            (h2 >>> 24) & 0xff, (h2 >>> 16) & 0xff, (h2 >>> 8) & 0xff, (h2 >>> 0) & 0xff,
+            (h3 >>> 24) & 0xff, (h3 >>> 16) & 0xff, (h3 >>> 8) & 0xff, (h3 >>> 0) & 0xff,
+            (h4 >>> 24) & 0xff, (h4 >>> 16) & 0xff, (h4 >>> 8) & 0xff, (h4 >>> 0) & 0xff,
+            (h5 >>> 24) & 0xff, (h5 >>> 16) & 0xff, (h5 >>> 8) & 0xff, (h5 >>> 0) & 0xff,
+            (h6 >>> 24) & 0xff, (h6 >>> 16) & 0xff, (h6 >>> 8) & 0xff, (h6 >>> 0) & 0xff,
+            (h7 >>> 24) & 0xff, (h7 >>> 16) & 0xff, (h7 >>> 8) & 0xff, (h7 >>> 0) & 0xff
+        ];
+    }
+
+    function PBKDF2_HMAC_SHA256_OneIter(password, salt, dkLen) {
+        // compress password if it's longer than hash block length
+        password = (password.length <= 64) ? password : SHA256(password);
+
+        const innerLen = 64 + salt.length + 4;
+        const inner = new Array(innerLen);
+        const outerKey = new Array(64);
+
+        let i;
+        let dk = [];
+
+        // inner = (password ^ ipad) || salt || counter
+        for (i = 0; i < 64; i++) { inner[i] = 0x36; }
+        for (i = 0; i < password.length; i++) { inner[i] ^= password[i]; }
+        for (i = 0; i < salt.length; i++) { inner[64 + i] = salt[i]; }
+        for (i = innerLen - 4; i < innerLen; i++) { inner[i] = 0; }
+
+        // outerKey = password ^ opad
+        for (i = 0; i < 64; i++) outerKey[i] = 0x5c;
+        for (i = 0; i < password.length; i++) outerKey[i] ^= password[i];
+
+        // increments counter inside inner
+        function incrementCounter() {
+            for (let i = innerLen - 1; i >= innerLen - 4; i--) {
+                inner[i]++;
+                if (inner[i] <= 0xff) return;
+                inner[i] = 0;
+            }
+        }
+
+        // output blocks = SHA256(outerKey || SHA256(inner)) ...
+        while (dkLen >= 32) {
+            incrementCounter();
+            dk = dk.concat(SHA256(outerKey.concat(SHA256(inner))));
+            dkLen -= 32;
+        }
+        if (dkLen > 0) {
+            incrementCounter();
+            dk = dk.concat(SHA256(outerKey.concat(SHA256(inner))).slice(0, dkLen));
+        }
+
+        return dk;
+    }
+
+    // The following is an adaptation of scryptsy
+    // See: https://www.npmjs.com/package/scryptsy
+    function blockmix_salsa8(BY, Yi, r, x, _X) {
+        let i;
+
+        arraycopy(BY, (2 * r - 1) * 16, _X, 0, 16);
+        for (i = 0; i < 2 * r; i++) {
+            blockxor(BY, i * 16, _X, 16);
+            salsa20_8(_X, x);
+            arraycopy(_X, 0, BY, Yi + (i * 16), 16);
+        }
+
+        for (i = 0; i < r; i++) {
+            arraycopy(BY, Yi + (i * 2) * 16, BY, (i * 16), 16);
+        }
+
+        for (i = 0; i < r; i++) {
+            arraycopy(BY, Yi + (i * 2 + 1) * 16, BY, (i + r) * 16, 16);
+        }
+    }
+
+    function R(a, b) {
+        return (a << b) | (a >>> (32 - b));
+    }
+
+    function salsa20_8(B, x) {
+        arraycopy(B, 0, x, 0, 16);
+
+        for (let i = 8; i > 0; i -= 2) {
+            x[ 4] ^= R(x[ 0] + x[12], 7);
+            x[ 8] ^= R(x[ 4] + x[ 0], 9);
+            x[12] ^= R(x[ 8] + x[ 4], 13);
+            x[ 0] ^= R(x[12] + x[ 8], 18);
+            x[ 9] ^= R(x[ 5] + x[ 1], 7);
+            x[13] ^= R(x[ 9] + x[ 5], 9);
+            x[ 1] ^= R(x[13] + x[ 9], 13);
+            x[ 5] ^= R(x[ 1] + x[13], 18);
+            x[14] ^= R(x[10] + x[ 6], 7);
+            x[ 2] ^= R(x[14] + x[10], 9);
+            x[ 6] ^= R(x[ 2] + x[14], 13);
+            x[10] ^= R(x[ 6] + x[ 2], 18);
+            x[ 3] ^= R(x[15] + x[11], 7);
+            x[ 7] ^= R(x[ 3] + x[15], 9);
+            x[11] ^= R(x[ 7] + x[ 3], 13);
+            x[15] ^= R(x[11] + x[ 7], 18);
+            x[ 1] ^= R(x[ 0] + x[ 3], 7);
+            x[ 2] ^= R(x[ 1] + x[ 0], 9);
+            x[ 3] ^= R(x[ 2] + x[ 1], 13);
+            x[ 0] ^= R(x[ 3] + x[ 2], 18);
+            x[ 6] ^= R(x[ 5] + x[ 4], 7);
+            x[ 7] ^= R(x[ 6] + x[ 5], 9);
+            x[ 4] ^= R(x[ 7] + x[ 6], 13);
+            x[ 5] ^= R(x[ 4] + x[ 7], 18);
+            x[11] ^= R(x[10] + x[ 9], 7);
+            x[ 8] ^= R(x[11] + x[10], 9);
+            x[ 9] ^= R(x[ 8] + x[11], 13);
+            x[10] ^= R(x[ 9] + x[ 8], 18);
+            x[12] ^= R(x[15] + x[14], 7);
+            x[13] ^= R(x[12] + x[15], 9);
+            x[14] ^= R(x[13] + x[12], 13);
+            x[15] ^= R(x[14] + x[13], 18);
+        }
+
+        for (let i = 0; i < 16; ++i) {
+            B[i] += x[i];
+        }
+    }
+
+    // naive approach... going back to loop unrolling may yield additional performance
+    function blockxor(S, Si, D, len) {
+        for (let i = 0; i < len; i++) {
+            D[i] ^= S[Si + i]
+        }
+    }
+
+    function arraycopy(src, srcPos, dest, destPos, length) {
+        while (length--) {
+            dest[destPos++] = src[srcPos++];
+        }
+    }
+
+    function checkBufferish(o) {
+        if (!o || typeof(o.length) !== 'number') { return false; }
+
+        for (let i = 0; i < o.length; i++) {
+            const v = o[i];
+            if (typeof(v) !== 'number' || v % 1 || v < 0 || v >= 256) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    function ensureInteger(value, name) {
+        if (typeof(value) !== "number" || (value % 1)) { throw new Error('invalid ' + name); }
+        return value;
+    }
+
+    // N = Cpu cost, r = Memory cost, p = parallelization cost
+    // callback(error, progress, key)
+    function _scrypt(password, salt, N, r, p, dkLen, callback) {
+
+        N = ensureInteger(N, 'N');
+        r = ensureInteger(r, 'r');
+        p = ensureInteger(p, 'p');
+
+        dkLen = ensureInteger(dkLen, 'dkLen');
+
+        if (N === 0 || (N & (N - 1)) !== 0) { throw new Error('N must be power of 2'); }
+
+        if (N > MAX_VALUE / 128 / r) { throw new Error('N too large'); }
+        if (r > MAX_VALUE / 128 / p) { throw new Error('r too large'); }
+
+        if (!checkBufferish(password)) {
+            throw new Error('password must be an array or buffer');
+        }
+        password = Array.prototype.slice.call(password);
+
+        if (!checkBufferish(salt)) {
+            throw new Error('salt must be an array or buffer');
+        }
+        salt = Array.prototype.slice.call(salt);
+
+        let b = PBKDF2_HMAC_SHA256_OneIter(password, salt, p * 128 * r);
+        const B = new Uint32Array(p * 32 * r)
+        for (let i = 0; i < B.length; i++) {
+            const j = i * 4;
+            B[i] = ((b[j + 3] & 0xff) << 24) |
+                   ((b[j + 2] & 0xff) << 16) |
+                   ((b[j + 1] & 0xff) << 8) |
+                   ((b[j + 0] & 0xff) << 0);
+        }
+
+        const XY = new Uint32Array(64 * r);
+        const V = new Uint32Array(32 * r * N);
+
+        const Yi = 32 * r;
+
+        // scratch space
+        const x = new Uint32Array(16);       // salsa20_8
+        const _X = new Uint32Array(16);      // blockmix_salsa8
+
+        const totalOps = p * N * 2;
+        let currentOp = 0;
+        let lastPercent10 = null;
+
+        // Set this to true to abandon the scrypt on the next step
+        let stop = false;
+
+        // State information
+        let state = 0;
+        let i0 = 0, i1;
+        let Bi;
+
+        // How many blockmix_salsa8 can we do per step?
+        const limit = callback ? parseInt(1000 / r): 0xffffffff;
+
+        // Trick from scrypt-async; if there is a setImmediate shim in place, use it
+        const nextTick = (typeof(setImmediate) !== 'undefined') ? setImmediate : setTimeout;
+
+        // This is really all I changed; making scryptsy a state machine so we occasionally
+        // stop and give other evnts on the evnt loop a chance to run. ~RicMoo
+        const incrementalSMix = function() {
+            if (stop) {
+                return callback(new Error('cancelled'), currentOp / totalOps);
+            }
+
+            let steps;
+
+            switch (state) {
+                case 0:
+                    // for (var i = 0; i < p; i++)...
+                    Bi = i0 * 32 * r;
+
+                    arraycopy(B, Bi, XY, 0, Yi);                       // ROMix - 1
+
+                    state = 1;                                         // Move to ROMix 2
+                    i1 = 0;
+
+                    // Fall through
+
+                case 1:
+
+                    // Run up to 1000 steps of the first inner smix loop
+                    steps = N - i1;
+                    if (steps > limit) { steps = limit; }
+                    for (let i = 0; i < steps; i++) {                  // ROMix - 2
+                        arraycopy(XY, 0, V, (i1 + i) * Yi, Yi)         // ROMix - 3
+                        blockmix_salsa8(XY, Yi, r, x, _X);             // ROMix - 4
+                    }
+
+                    // for (var i = 0; i < N; i++)
+                    i1 += steps;
+                    currentOp += steps;
+
+                    if (callback) {
+                        // Call the callback with the progress (optionally stopping us)
+                        const percent10 = parseInt(1000 * currentOp / totalOps);
+                        if (percent10 !== lastPercent10) {
+                            stop = callback(null, currentOp / totalOps);
+                            if (stop) { break; }
+                            lastPercent10 = percent10;
+                        }
+                    }
+
+                    if (i1 < N) { break; }
+
+                    i1 = 0;                                          // Move to ROMix 6
+                    state = 2;
+
+                    // Fall through
+
+                case 2:
+
+                    // Run up to 1000 steps of the second inner smix loop
+                    steps = N - i1;
+                    if (steps > limit) { steps = limit; }
+                    for (let i = 0; i < steps; i++) {                // ROMix - 6
+                        const offset = (2 * r - 1) * 16;             // ROMix - 7
+                        const j = XY[offset] & (N - 1);
+                        blockxor(V, j * Yi, XY, Yi);                 // ROMix - 8 (inner)
+                        blockmix_salsa8(XY, Yi, r, x, _X);           // ROMix - 9 (outer)
+                    }
+
+                    // for (var i = 0; i < N; i++)...
+                    i1 += steps;
+                    currentOp += steps;
+
+                    // Call the callback with the progress (optionally stopping us)
+                    if (callback) {
+                        const percent10 = parseInt(1000 * currentOp / totalOps);
+                        if (percent10 !== lastPercent10) {
+                            stop = callback(null, currentOp / totalOps);
+                            if (stop) { break; }
+                            lastPercent10 = percent10;
+                        }
+                    }
+
+                    if (i1 < N) { break; }
+
+                    arraycopy(XY, 0, B, Bi, Yi);                     // ROMix - 10
+
+                    // for (var i = 0; i < p; i++)...
+                    i0++;
+                    if (i0 < p) {
+                        state = 0;
+                        break;
+                    }
+
+                    b = [];
+                    for (let i = 0; i < B.length; i++) {
+                        b.push((B[i] >>  0) & 0xff);
+                        b.push((B[i] >>  8) & 0xff);
+                        b.push((B[i] >> 16) & 0xff);
+                        b.push((B[i] >> 24) & 0xff);
+                    }
+
+                    const derivedKey = PBKDF2_HMAC_SHA256_OneIter(password, b, dkLen);
+
+                    // Send the result to the callback
+                    if (callback) { callback(null, 1.0, derivedKey); }
+
+                    // Done; don't break (which would reschedule)
+                    return derivedKey;
+            }
+
+            // Schedule the next steps
+            if (callback) { nextTick(incrementalSMix); }
+        }
+
+        // Run the smix state machine until completion
+        if (!callback) {
+            while (true) {
+                const derivedKey = incrementalSMix();
+                if (derivedKey != undefined) { return derivedKey; }
+            }
+        }
+
+        // Bootstrap the async incremental smix
+        incrementalSMix();
+    }
+
+    const lib = {
+        scrypt: function(password, salt, N, r, p, dkLen, progressCallback) {
+            return new Promise(function(resolve, reject) {
+                let lastProgress = 0;
+                if (progressCallback) { progressCallback(0); }
+                _scrypt(password, salt, N, r, p, dkLen, function(error, progress, key) {
+                    if (error) {
+                        reject(error);
+                    } else if (key) {
+                        if (progressCallback && lastProgress !== 1) {
+                            progressCallback(1);
+                        }
+                        resolve(new Uint8Array(key));
+                    } else if (progressCallback && progress !== lastProgress) {
+                        lastProgress = progress;
+                        return progressCallback(progress);
+                    }
+                });
+            });
+        },
+        syncScrypt: function(password, salt, N, r, p, dkLen) {
+            return new Uint8Array(_scrypt(password, salt, N, r, p, dkLen));
+        }
+    };
+
+    // node.js
+    if (typeof(exports) !== 'undefined') {
+       module.exports = lib;
+
+    // RequireJS/AMD
+    // http://www.requirejs.org/docs/api.html
+    // https://github.com/amdjs/amdjs-api/wiki/AMD
+    } else if (typeof(define) === 'function' && define.amd) {
+        define(lib);
+
+    // Web Browsers
+    } else if (root) {
+
+        // If there was an existing library "scrypt", make sure it is still available
+        if (root.scrypt) {
+            root._scrypt = root.scrypt;
+        }
+
+        root.scrypt = lib;
+    }
+
+})(this);
+</script>
+  <script>
+// The entry file format, shared with the Python program. See docs/ref-spec.md.
+(function () {
+  'use strict';
+
+  const FIELDS = ['word', 'date', 'summary', 'perception', 'reality', 'opportunity'];
+  const TAG_BYTES = 16;
+
+  // code: 'format' (not a journal file) or 'key' (wrong key, or a damaged file).
+  class JournalError extends Error {
+    constructor(code, message) {
+      super(message);
+      this.code = code;
+    }
+  }
+
+  function toBase64(bytes) {
+    let text = '';
+    for (const b of bytes) text += String.fromCharCode(b);
+    return btoa(text);
+  }
+
+  function fromBase64(text) {
+    return Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+  }
+
+  async function deriveKey(password, salt, usage) {
+    // Let the page show its message, then hold it for under a second or so. The
+    // library's own non-blocking call takes several times longer.
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    const raw = globalThis.scrypt.syncScrypt(
+      new TextEncoder().encode(password), salt, 16384, 8, 1, 32);
+    return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, [usage]);
+  }
+
+  // Returns the text of the JSON file to save.
+  async function encryptEntry(entry, password) {
+    const plain = {};
+    for (const name of FIELDS) plain[name] = entry[name];
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const nonce = crypto.getRandomValues(new Uint8Array(16));
+    const key = await deriveKey(password, salt, 'encrypt');
+    const sealed = new Uint8Array(await crypto.subtle.encrypt(
+      { name: 'AES-GCM', iv: nonce, tagLength: TAG_BYTES * 8 },
+      key, new TextEncoder().encode(JSON.stringify(plain))));
+    const split = sealed.length - TAG_BYTES;
+    return JSON.stringify({
+      cipher_text: toBase64(sealed.subarray(0, split)),
+      salt: toBase64(salt),
+      nonce: toBase64(nonce),
+      tag: toBase64(sealed.subarray(split)),
+    }, null, 2);
+  }
+
+  function parseFile(text) {
+    try {
+      const file = JSON.parse(text);
+      const parts = {};
+      for (const name of ['cipher_text', 'salt', 'nonce', 'tag']) {
+        if (typeof file[name] !== 'string' || !file[name]) throw new Error(name);
+        parts[name] = fromBase64(file[name]);
+      }
+      if (parts.tag.length !== TAG_BYTES) throw new Error('tag');
+      return parts;
+    } catch {
+      throw new JournalError('format', 'This is not a journal entry file.');
+    }
+  }
+
+  async function decryptEntry(text, password) {
+    const { cipher_text: cipher, salt, nonce, tag } = parseFile(text);
+    const key = await deriveKey(password, salt, 'decrypt');
+    const sealed = new Uint8Array(cipher.length + TAG_BYTES);
+    sealed.set(cipher);
+    sealed.set(tag, cipher.length);
+    let plain;
+    try {
+      plain = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: nonce, tagLength: TAG_BYTES * 8 }, key, sealed);
+    } catch {
+      throw new JournalError('key', 'That key did not open this file.');
+    }
+    const data = JSON.parse(new TextDecoder().decode(plain));
+    const entry = {};
+    // Python's text boxes add one line break at the end of every save.
+    for (const name of FIELDS) entry[name] = String(data[name] ?? '').replace(/\n$/, '');
+    return entry;
+  }
+
+  globalThis.JournalCrypto = { encryptEntry, decryptEntry, JournalError };
+})();
+</script>
+  <script>
+// Quotes behind the Ideas button: [text, who said it]. From journal.py.
+globalThis.JournalQuotes = [
+  ["Focus on getting it done.", "Unknown"],
+  ["What is the most important thing to accomplish right now? Do it.", "Unknown"],
+  ["I keep things simple.", "Unknown"],
+  ["Opposition will become opportunity.", "Unknown"],
+  ["Count your blessings, one by one.", "Unknown"],
+  ["Don't let the fear of time it takes to do something stop you from doing it. The time will pass anyway.", "Unknown"],
+  ["The best way to predict your future is to create it.", "Unknown"],
+  ["Where the heart is willing, it will find 1000 ways. Where it is unwilling, it will find a 1000 excuses.", "Unknown"],
+  ["Don't blame your circumstances, create them.", "Unknown"],
+  ["Motivation gets you started - habit keeps you going.", "Unknown"],
+  ["You will never find time for anything - you must make time.", "Unknown"],
+  ["Astonish yourself today - do what you are capable of.", "Unknown"],
+  ["Your character is what you really are, your reputation is what people think you are.", "Unknown"],
+  ["You cannot make a brand new start, only a brand new ending.", "Unknown"],
+  ["Nothing on earth can stop the man with right attitude; Nothing on earth can help the man with the wrong attitude.", "Unknown"],
+  ["If you think you can or think you can't, you are right.", "Henry Ford"],
+  ["I am a dealer of hope.", "Me"],
+  ["My words create life.", "Me"],
+  ["I provide value to the life of everyone I meet.", "Me"],
+  ["I inspire others to see the good in themselves.", "Me"],
+  ["The ultimate measure of a man is where he stands at times of challenge and controversy.", "Unknown"],
+  ["Anyone can hold the helm when the sea is calm.", "Unknown"],
+  ["Where there is no vision, the people perish. Create vision.", "Proverbs 29:18"],
+  ["Misfortunes, untoward events, lay open, disclose the skill of a general.", "Unknown"],
+  ["I am decisive and take action.", "Me"],
+  ["I know the value of 5 minutes.", "Me"],
+  ["A bold onset is half the battle", "Giuseppe Garibaldi"],
+  ["A good general not only sees the way to victory; he also knows when victory is impossible.", "Unknown"],
+  ["Integrity is what you do when nobody is watching.", "Unknown"],
+  ["We are what we repeatedly do - therefore, excellence is not an act, but a habit.", "Unknown"],
+  ["Work spares us from three evils: boredom, vice, need.", "Unknown"],
+  ["If the wind will not serve, take to the oars.", "Unknown"],
+  ["You cannot plow a field by turning it over in your mind.", "Unknown"],
+  ["Do not wait until the iron is hot to strike; but make it hot by striking.", "Unknown"],
+  ["Nothing will be attempted if all possible objections must first be overcome.", "Unknown"],
+  ["What are you waiting for ?", "Unknown"],
+  ["Fortune favors the brave.", "Unknown"],
+  ["Great spirits have always encountered violent opposition from mediocre minds.", "Unknown"],
+  ["I have been blessed with a great spirit.", "Unknown"],
+  ["For hope is but the dream of those that wake.", "Unknown"],
+  ["Constant dripping hollows out a stone.", "Unknown"],
+  ["Every artist was first an amateur. Every master was once a disaster.", "Unknown"],
+  ["I accept the challenge.", "Me"],
+  ["I am a warrior. My blade is sharp, my armor is strong, my action is fierce.", "Unknown"],
+  ["Strike Hard! Strike Fast! Strike First! Strike Last!", "Scott"],
+  ["The journey of a thousand miles begins with a single step.", "Lao Tzu"],
+  ["Failure is not learning from the blunder.", "Unknown"],
+  ["You cannot dream yourself into a character; you must hammer and forge yourself one.", "Unknown"],
+  ["A good name will shine forever.", "Unknown"],
+  ["If you don't know where you are going, you'll end up someplace else.", "CS Lewis"],
+  ["Who aims at excellence will be above mediocrity; who aims at mediocrity will be far short of it.", "Unknown"],
+  ["The art of being wise is knowing what to overlook.", "Unknown"],
+  ["Chance favors the prepared mind.", "Unknown"],
+  ["Of all parts of wisdom, the practice is the best.", "John Tillotson"],
+  ["Play for more than you can afford to lose and you will learn the game.", "Unknown"],
+  ["Never say more than is necessary.", "Unknown"],
+  ["It is better to light one candle than to curse the darkness.", "Unknown"],
+  ["If you want the same results, do what you just did.", "Unknown"],
+  ["Never part without loving words to think of during your absence. It may be that you will not meet them again in this life.", "Unknown"],
+  ["I do not forget small kindnesses, and I do not remember small faults.", "Unknown"],
+  ["If you love what you do, you'll never have to work another day in your life.", "Unknown"],
+  ["You don't get paid for the hour. You get paid for the value you bring to the hour.", "Unknown"],
+  ["What can I do? What can I read? Who could I ask ?", "Unknown"],
+  ["Don't wish it were easier, strive to be better.", "Unknown"],
+  ["Discipline is the bridge between goals and accomplishments.", "Unknown"],
+  ["Don't talk, just ACT! Don't say, just SHOW! Don't promise, just DELIVER !", "Unknown"],
+  ["It's a slow process, but quitting won't speed it up.", "Unknown"],
+  ["Set a goal that makes you want to jump out of bed in the morning.", "Unknown"],
+  ["Discipline is the bridge between goals and accomplishment.", "Unknown"],
+  ["When you want to succeed as bad as you want to breathe, then you'll be successful.", "Unknown"],
+  ["Hard work beats talent when talent doesn't work hard.", "Unknown"],
+  ["Champions train, losers complain.", "Unknown"],
+  ["What did I do today that was better than yesterday ?", "Unknown"],
+  ["Discipline is doing what needs to be done, even if you don't want to do it.", "Unknown"],
+  ["The one who falls and gets up is so much stronger than the one who never fell.", "Unknown"],
+  ["Hustle until your haters ask if you're hiring.", "Unknown"],
+  ["If your dreams don't scare you, they aren't big enough.", "Unknown"],
+  ["You didn't come this far to only come this far.", "Unknown"],
+  ["Work so hard that one day your signature will be called an autograph.", "Unknown"],
+  ["There may be people that have more talent than you, but there's no excuse for anyone to work harder than you do.", "Unknown"],
+  ["It's hard to beat a person that never gives up.", "Unknown"],
+  ["Don't stop when you're tired, stop when you're done.", "Unknown"],
+  ["Today I will do what others won't, so tomorrow I can do what others can't.", "Unknown"],
+  ["Income seldom exceeds personal development.", "Unknown"],
+  ["During the darkest of nights is when the stars shine the brightest.", "Unknown"],
+  ["The night is darkest just before the sun lights the sky.", "Unknown"],
+  ["Keep working, even when nobody is watching.", "Unknown"],
+  ["If you do not believe in yourself, no one will do it for you.", "Unknown"],
+  ["Champions don't show up to get everything they want; they show up to give everything they have.", "Unknown"],
+  ["If you want to be the best, you have to do what other people won't.", "Unknown"],
+  ["Throw me to the wolves, and I will return - leading the pack.", "Unknown"],
+  ["If they say it's impossible, remember that it's impossible for THEM, not YOU !", "Unknown"],
+  ["You cannot change your destination overnight, but you can change your direction.", "Unknown"],
+  ["Learn how to be happy with what you have while you pursue all that you want.", "Unknown"],
+  ["If you are not willing to risk the unusual, you will have to settle for the ordinary.", "Unknown"],
+  ["We can have more than we've got because we can become more than we are.", "Unknown"],
+  ["Affirmation without discipline is the beginning of delusion.", "Unknown"],
+  ["I look for the greatness in all man.", "Unknown"],
+  ["Winning isn't everything, but wanting to win is.", "Vince Lombardi"],
+  ["If you have to eat that frog, no sense in looking at it.", "Mark Twain"],
+  ["Forgiveness is the fragrance the violet sheds on the heel that has crushed it.", "Mark Twain"],
+  ["Thunder is good, thunder is impressive; but it is the lightning that does the work.", "Mark Twain"],
+  ["Laws control the lesser man.. Right conduct controls the greater one.", "Mark Twain"],
+  ["The secret of getting ahead is getting started.", "Mark Twain"],
+  ["A person who won't read has no advantage over a person who can't read.", "Mark Twain"],
+  ["If you quit once, it becomes a habit - never quit.", "Michael Jordan"],
+  ["You don't drown by falling into water. You only drown if you stay there.", "Zig Ziglar"],
+  ["People often say that motivation doesn't last. Well, neither does bathing - that's why we recommend it daily.", "Zig Ziglar"],
+  ["Remember that failure is an event, not a person.", "Zig Ziglar"],
+  ["You don't have to be great to start, but you have to start to be great.", "Zig Ziglar"],
+  ["A goal properly set is halfway reached.", "Zig Ziglar"],
+  ["Be careful not to compromise what you want most for what you want now.", "Zig Ziglar"],
+  ["Do more than you are being paid to do, and you'll eventually be paid more for what you do.", "Zig Ziglar"],
+  ["If you go looking for a friend, you're going to find they're very scarce. If you go out to be a friend, you'll find them everywhere.", "Zig Ziglar"],
+  ["Expect the best. Prepare for the worst. Capitalize on what comes.", "Zig Ziglar"],
+  ["If you treat your wife like a thoroughbred, you'll never end up with a nag.", "Zig Ziglar"],
+  ["It's not what you've got, it's what you use that makes a difference.", "Zig Ziglar"],
+  ["The limits of tyrants are prescribed by the endurance of those whom they oppress.", "Frederick Douglass"],
+  ["The thing worse than rebellion is the thing that causes rebellion.", "Frederick Douglass"],
+  ["It's not what you look at that matters, it's what you see.", "Henry David Thoreau"],
+  ["Men go fishing all of their lives without knowing that it is not the fish they are after.", "Henry David Thoreau"],
+  ["It's not enough to be busy. So are the ants. The question is: What are we busy about?", "Henry David Thoreau"],
+  ["Success usually comes to those who are too busy to be looking for it.", "Henry David Thoreau"],
+  ["The price of anything is the amount of life you are willing to exchange for it.", "Henry David Thoreau"],
+  ["What is once well done is done forever.", "Henry David Thoreau"],
+  ["It takes two to speak the truth: one to speak, and another to hear.", "Henry David Thoreau"],
+  ["The man who goes alone can start today; but he who travels with another must wait till that other is ready.", "Henry David Thoreau"],
+  ["Do not hire a man who does your work for money, but him who does it for the love of it.", "Henry David Thoreau"],
+  ["It is best to avoid the beginnings of evil.", "Henry David Thoreau"],
+  ["Love all, trust a few, do wrong to none.", "Shakespeare"],
+  ["How far that little candle throws its beams! So shines a good deed in a naughty world.", "Shakespeare"],
+  ["The empty vessel makes the loudest sound.", "Shakespeare"],
+  ["I wasted time, and now doth time waste me.", "Shakespeare"],
+  ["Cowards die many times before their deaths; the valiant never taste of death but once.", "Shakespeare"],
+  ["The opportunity to secure ourselves against default lies in our own hands, but the opportunity of defeating the enemy is provided by the enemy himself.", "Sun Tzu"],
+  ["Pretend inferiority and encourage his arrogance.", "Sun Tzu"],
+  ["Secret operations are essential in war; upon them the army relies to make its every move.", "Sun Tzu"],
+  ["Thus, what is of supreme importance in war is to attack the enemy's strategy.", "Sun Tzu"],
+  ["Prohibit the taking of omens, and do away with superstitious doubts. Then, until death itself comes, no calamity need be feared.", "Sun Tzu"],
+  ["There are no secrets to success. It is the result of preparation, hard work, and learning from failure.", "Colin Powell"],
+  ["Success isn't always about greatness. It's about consistency. Consistent hard work leads to success. Greatness will come.", "Dwayne Johnson"],
+  ["Perseverance is the hard work you do after you get tired of doing the hard work you already did.", "Newt Gingrich"],
+  ["Pray as though everything depended on God. Work as though everything depended on you.", "St. Augustine"],
+  ["If I am walking with two other men, each of them will serve as my teacher. I will pick out the good points of one and imitate them, and the bad points of the other and correct them in myself.", "Confucius"],
+  ["Ability will never catch up with the demand for it.", "Confucius"],
+  ["It is more shameful to distrust your friends than to be deceived by them.", "Confucius"],
+  ["Look at the means which a man employs, consider his motives, observe his pleasures. A man simply cannot conceal himself.", "Confucius"],
+  ["Those who realize their folly are not true fools.", "Zhuangzi"],
+  ["When the well is dry, they know the worth of water.", "Benjamin Franklin"],
+  ["It's easier to prevent bad habits than to break them.", "Benjamin Franklin"],
+  ["You may delay, but time will not.", "Benjamin Franklin"],
+  ["A false friend and a shadow attend only while the sun shines.", "Benjamin Franklin"],
+  ["Necessity never made a good bargain.", "Benjamin Franklin"],
+  ["Observe all men, thyself most.", "Benjamin Franklin"],
+  ["If you could kick the person in the pants responsible for most of your trouble, you wouldn't sit for a month.", "Theodore Roosevelt"],
+  ["For God gave us a spirit not of fear but of power and love and self-control.", "2 Timothy 1:7"],
+  ["Behold, I have given you authority to tread on serpents and scorpions, and over all the power of the enemy, and nothing shall hurt you.", "Luke 10:19"],
+  ["He gives power to the faint, and to him who has no might he increases strength. Even youths shall faint and be weary, and young men shall fall exhausted; but they who wait for the Lord shall renew their strength; they shall mount up with wings like eagles; they shall run and not be weary; they shall walk and not faint.", "Isaiah 40:29-31"],
+  ["Finally, brothers, rejoice. Aim for restoration, comfort one another, agree with one another, live in peace; and the God of love and peace will be with you.", "2 Corinthians 13:11"],
+  ["But Jesus looked at them and said, 'With man this is impossible, but with God all things are possible.'", "Matthew 19:26"],
+  ["Fear not, for I am with you; be not dismayed, for I am your God; I will strengthen you, I will help you, I will uphold you with my righteous right hand.", "Isaiah 41:10"],
+  ["Death and life are in the power of the tongue, and those who love it will eat its fruits.", "Proverbs 18:21"],
+  ["But be doers of the word, and not hearers only, deceiving yourselves.", "James 1:22"],
+  ["Ah, Lord God! It is you who have made the heavens and the earth by your great power and by your outstretched arm! Nothing is too hard for you.", "Jeremiah 32:17"],
+  ["Therefore I tell you, whatever you ask in prayer, believe that you have received it, and it will be yours.", "Mark 11:24"],
+  ["A soft answer turns away wrath, but a harsh word stirs up anger.", "Proverbs 15:1"],
+  ["Let no corrupting talk come out of your mouths, but only such as is good for building up, as fits the occasion, that it may give grace to those who hear.", "Ephesians 4:29"],
+  ["Gracious words are like a honeycomb, sweetness to the soul and health to the body.", "Proverbs 16:24"],
+  ["A gentle tongue is a tree of life, but perverseness in it breaks the spirit.", "Proverbs 15:4"],
+  ["A slack hand causes poverty, but the hand of the diligent makes rich.", "Proverbs 10:4"],
+  ["The hand of the diligent will rule, while the slothful will be put to forced labor.", "Proverbs 12:24"],
+  ["Do your best to present yourself to God as one approved, a worker who has no need to be ashamed, rightly handling the word of truth.", "2 Timothy 2:15"],
+  ["Whatever your hand finds to do, do it with your might, for there is no work or thought or knowledge or wisdom in Sheol, to which you are going.", "Ecclesiastes 9:10"],
+  ["Go to the ant, O sluggard; consider her ways, and be wise. Without having any chief, officer, or ruler, she prepares her bread in summer and gathers her food in harvest.", "Proverbs 6:6-8"],
+  ["Keep your heart with all vigilance, for from it flow the springs of life.", "Proverbs 4:23"],
+  ["Know well the condition of your flocks, and give attention to your herds,", "Proverbs 27:23"],
+  ["The blessing of the Lord makes rich, and he adds no sorrow with it.", "Proverbs 10:22"],
+  ["In all toil there is profit, but mere talk tends only to poverty.", "Proverbs 14:23"],
+  ["I love those who love me, and those who seek me diligently find me.", "Proverbs 8:17"],
+  ["Set your minds on things that are above, not on things that are on earth.", "Colossians 3:2"],
+  ["Call to me and I will answer you, and will tell you great and hidden things that you have not known.", "Jeremiah 33:3"],
+  ["Do not present your members to sin as instruments for unrighteousness, but present yourselves to God as those who have been brought from death to life, and your members to God as instruments for righteousness.", "Romans 6:13"],
+  ["For even when we were with you, we would give you this command: If anyone is not willing to work, let him not eat.", "2 Thessalonians 3:10"],
+  ["So put away all malice and all deceit and hypocrisy and envy and all slander.", "1 Peter 2:1"],
+  ["The rich rules over the poor, and the borrower is the slave of the lender.", "Proverbs 22:7"],
+  ["Be not one of those who give pledges, who put up security for debts. If you have nothing with which to pay, why should your bed be taken from under you?", "Proverbs 22:26-27"],
+  ["Owe no one anything, except to love each other, for the one who loves another has fulfilled the law.", "Romans 13:8"],
+  ["On the first day of every week, each of you is to put something aside and store it up, as he may prosper, so that there will be no collecting when I come.", "1 Corinthians 16:2"],
+  ["Give to the one who begs from you, and do not refuse the one who would borrow from you.", "Matthew 5:42"],
+  ["Whoever is greedy for unjust gain troubles his own household, but he who hates bribes will live.", "Proverbs 15:27"],
+  ["You shall not oppress your neighbor or rob him. The wages of a hired servant shall not remain with you all night until the morning.", "Leviticus 19:13"],
+  ["As for the rich in this present age, charge them not to be haughty, nor to set their hopes on the uncertainty of riches, but on God, who richly provides us with everything to enjoy.", "1 Timothy 6:17"],
+  ["Give a portion to seven, or even to eight, for you know not what disaster may happen on earth.", "Ecclesiastes 11:2"],
+  ["Prepare your work outside; get everything ready for yourself in the field, and after that build your house.", "Proverbs 24:27"],
+  ["Better is a little with righteousness than great revenues with injustice.", "Proverbs 16:8"],
+  ["Therefore do not be anxious about tomorrow, for tomorrow will be anxious for itself. Sufficient for the day is its own trouble.", "Matthew 6:34"],
+  ["Without counsel plans fail, but with many advisers they succeed.", "Proverbs 15:22"],
+  ["By wisdom a house is built, and by understanding it is established; by knowledge the rooms are filled with all precious and pleasant riches.", "Proverbs 24:3-4"],
+  ["Be kind to one another, tenderhearted, forgiving one another, as God in Christ forgave you.", "Ephesians 4:32"],
+  ["And whenever you stand praying, forgive, if you have anything against anyone, so that your Father also who is in heaven may forgive you your trespasses.", "Mark 11:25"],
+  ["If we confess our sins, he is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.", "1 John 1:9"],
+  ["But if you do not forgive others their trespasses, neither will your Father forgive your trespasses.", "Matthew 6:15"],
+  ["Judge not, and you will not be judged; condemn not, and you will not be condemned; forgive, and you will be forgiven", "Luke 6:37"],
+  ["Bearing with one another and, if one has a complaint against another, forgiving each other; as the Lord has forgiven you, so you also must forgive.", "Colossians 3:13"],
+  ["But I say to you who hear, Love your enemies, do good to those who hate you", "Luke 6:27"],
+  ["And forgive us our debts, as we also have forgiven our debtors.", "Matthew 6:12"],
+  ["Whoever conceals his transgressions will not prosper, but he who confesses and forsakes them will obtain mercy.", "Proverbs 28:13"],
+  ["Let the wicked forsake his way, and the unrighteous man his thoughts; let him return to the Lord, that he may have compassion on him, and to our God, for he will abundantly pardon.", "Isaiah 55:7"],
+  ["If your enemy is hungry, give him bread to eat, and if he is thirsty, give him water to drink,", "Proverbs 25:21"],
+  ["A new commandment I give to you, that you love one another: just as I have loved you, you also are to love one another.", "John 13:34"],
+  ["Therefore, if anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come.", "2 Corinthians 5:17"],
+  ["And as they continued to ask him, he stood up and said to them, 'Let him who is without sin among you be the first to throw a stone at her.'", "John 8:7"],
+  ["Do you see a man skillful in his work? He will stand before kings; he will not stand before obscure men.", "Proverbs 22:29"],
+  ["And he has filled him with the Spirit of God, with skill, with intelligence, with knowledge, and with all craftsmanship", "Exodus 35:31"],
+  ["If any of you lacks wisdom, let him ask God, who gives generously to all without reproach, and it will be given him.", "James 1:5"],
+  ["Look carefully then how you walk, not as unwise but as wise, making the best use of the time, because the days are evil. Therefore do not be foolish, but understand what the will of the Lord is.", "Ephesians 5:15-17"],
+  ["Listen to advice and accept instruction, that you may gain wisdom in the future.", "Proverbs 19:20"],
+  ["Whoever restrains his words has knowledge, and he who has a cool spirit is a man of understanding. Even a fool who keeps silent is considered wise; when he closes his lips, he is deemed intelligent.", "Proverbs 17:27-28"],
+  ["When pride comes, then comes disgrace, but with the humble is wisdom.", "Proverbs 11:2"],
+  ["A fool gives full vent to his spirit, but a wise man quietly holds it back.", "Proverbs 29:11"],
+  ["By insolence comes nothing but strife, but with those who take advice is wisdom.", "Proverbs 13:10"],
+  ["Whoever walks with the wise becomes wise, but the companion of fools will suffer harm.", "Proverbs 13:20"],
+  ["Walk in wisdom toward outsiders, making the best use of the time. Let your speech always be gracious, seasoned with salt, so that you may know how you ought to answer each person.", "Colossians 4:5-6"],
+  ["Whoever is slow to anger has great understanding, but he who has a hasty temper exalts folly.", "Proverbs 14:29"]
+];
+</script>
+  <script>
+// The page's behavior. See docs/ref-spec.md, "Behavior".
+(function () {
+  'use strict';
+
+  const { encryptEntry, decryptEntry, JournalError } = globalThis.JournalCrypto;
+  const $ = (id) => document.getElementById(id);
+  const FIELDS = ['word', 'date', 'summary', 'perception', 'reality', 'opportunity'];
+  const SAMPLE = {
+    word: 'Keyword',
+    summary: 'Summarize Succinctly',
+    perception: "- How did you feel? What do you think happened?\n- What's the worst that it could be?\n- What emotions are you feeling?\n- What reasons do you have for these emotions?",
+    reality: '- What are the verifiable facts?\n- If you cannot prove it, do not put it here!\n- Why do you feel this way?',
+    opportunity: '- How can you do it better next time?\n- What would someone who knows what to do, do?\n- How can you prevent this in the future?\n- Are there any steps, even incomplete, that might help?',
+  };
+
+  // The form holds unsaved writing whenever these two differ.
+  let edits = 0;
+  let savedEdits = 0;
+
+  function say(message, kind = 'info') {
+    $('status').textContent = message;
+    $('status').dataset.kind = kind;
+  }
+
+  function timestamp(now = new Date()) {
+    const two = (n) => String(n).padStart(2, '0');
+    const hour = now.getHours();
+    return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}_`
+      + `${two(hour % 12 || 12)}${two(now.getMinutes())}${two(now.getSeconds())}${hour < 12 ? 'AM' : 'PM'}`;
+  }
+
+  function readForm() {
+    return Object.fromEntries(FIELDS.map((name) => [name, $(name).value]));
+  }
+
+  function fillForm(entry) {
+    for (const name of FIELDS) $(name).value = entry[name] ?? '';
+    savedEdits = edits;
+  }
+
+  function okToReplace() {
+    return edits === savedEdits
+      || confirm('You have writing that is not saved. Replace it?');
+  }
+
+  function setBusy(busy) {
+    for (const button of document.querySelectorAll('button')) button.disabled = busy;
+  }
+
+  function fileName(entry) {
+    const name = `AES_${entry.date}-${entry.word}`;
+    return name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-').slice(0, 150) + '.json';
+  }
+
+  function problems(entry) {
+    const found = [];
+    if (entry.word.trim().length < 3) found.push(['word', 'The file name needs at least 3 characters.']);
+    if (entry.date.trim().length < 10) found.push(['date', 'The date is too short.']);
+    if ($('key1').value.length < 8) found.push(['key1', 'The key needs at least 8 characters.']);
+    if ($('key1').value !== $('key2').value) found.push(['key2', 'The two keys do not match.']);
+    if (entry.summary.trim().length < 3) found.push(['summary', 'The event summary needs at least 3 characters.']);
+    return found;
+  }
+
+  // Asks where to save. Returns null in browsers that can only download. Must run
+  // right after the click: Chrome refuses the window a few seconds later.
+  async function chooseTarget(name) {
+    if (!window.showSaveFilePicker) return null;
+    try {
+      return await window.showSaveFilePicker({
+        suggestedName: name,
+        types: [{ description: 'Journal entry', accept: { 'application/json': ['.json'] } }],
+      });
+    } catch (error) {
+      if (error.name === 'AbortError') throw error;
+      return null;
+    }
+  }
+
+  async function writeFile(target, name, text) {
+    if (target) {
+      const out = await target.createWritable();
+      await out.write(text);
+      await out.close();
+      return;
+    }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  }
+
+  async function save() {
+    const entry = readForm();
+    const found = problems(entry);
+    if (found.length) {
+      say('Not saved. ' + found.map((p) => p[1]).join(' '), 'error');
+      $(found[0][0]).focus();
+      return;
+    }
+    const editsInFile = edits;
+    setBusy(true);
+    try {
+      const name = fileName(entry);
+      const target = await chooseTarget(name);
+      say('Encrypting...');
+      await writeFile(target, name, await encryptEntry(entry, $('key1').value));
+      savedEdits = editsInFile;
+      say(target ? 'Saved and encrypted.'
+        : 'Encrypted and sent to your browser\'s downloads. Check that the file is there before you close this page.', 'ok');
+    } catch (error) {
+      if (error.name === 'AbortError') say('Save cancelled. Nothing was written.');
+      else say('Not saved: ' + error.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function chooseFile() {
+    if (!$('key1').value) {
+      say('Type the key for the entry first, then press Open.', 'error');
+      $('key1').focus();
+      return;
+    }
+    $('file').value = '';
+    $('file').click();
+  }
+
+  async function openFile() {
+    const file = $('file').files[0];
+    if (!file || !okToReplace()) return;
+    setBusy(true);
+    say('Decrypting...');
+    try {
+      fillForm(await decryptEntry(await file.text(), $('key1').value));
+      say('Opened ' + file.name, 'ok');
+    } catch (error) {
+      say(error instanceof JournalError ? error.message : 'Could not read the file: ' + error.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function start(entry, message) {
+    if (!okToReplace()) return;
+    fillForm({ ...entry, date: timestamp() });
+    $('key1').value = '';
+    $('key2').value = '';
+    say(message);
+  }
+
+  function showIdea() {
+    const quotes = globalThis.JournalQuotes;
+    const [text, by] = quotes[Math.floor(Math.random() * quotes.length)];
+    $('idea-text').textContent = text;
+    $('idea-by').textContent = by;
+    $('idea').hidden = false;
+  }
+
+  for (const name of FIELDS) $(name).addEventListener('input', () => { edits += 1; });
+  $('new').addEventListener('click', () => start({}, 'New entry.'));
+  $('sample').addEventListener('click', () => start(SAMPLE, 'Sample questions loaded. Write over them.'));
+  $('ideas').addEventListener('click', showIdea);
+  $('save').addEventListener('click', save);
+  $('open').addEventListener('click', chooseFile);
+  $('file').addEventListener('change', openFile);
+  window.addEventListener('beforeunload', (event) => {
+    if (edits !== savedEdits) event.preventDefault();
+  });
+
+  $('date').value = timestamp();
+  if (!globalThis.crypto?.subtle) {
+    setBusy(true);
+    say('This browser will not encrypt on this page. Open it in a current version of Chrome, Edge, Firefox or Safari.', 'error');
+  }
+})();
+</script>
+</body>
+</html>
