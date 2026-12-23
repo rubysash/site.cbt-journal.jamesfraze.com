@@ -5,11 +5,10 @@
 
   const W = 1600;
   const H = 900;
-  // Also stops for people whose device asks for less motion.
-  const MOTION = '<style>@media (prefers-reduced-motion:no-preference){'
+  const MOTION = '<style>'
     + '.loop{animation:loop linear infinite}.glow{animation:glow ease-in-out infinite alternate}'
     + '.sway{animation:sway ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}'
-    + '.spin{animation:spin linear infinite;transform-origin:var(--o)}}'
+    + '.spin{animation:spin linear infinite;transform-origin:var(--o)}'
     + '@keyframes loop{to{transform:translate(var(--x),var(--y))}}@keyframes glow{to{opacity:.15}}'
     + '@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}'
     + '@keyframes spin{to{transform:rotate(360deg)}}</style>';

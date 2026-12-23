@@ -127,14 +127,16 @@
     if (theme.background === 'scene') return `url("data:image/svg+xml,${encodeURIComponent(globalThis.JournalScenes.draw(theme.id, still)).replace(/'/g, '%27')}")`;
     return theme.background ?? 'none';
   }
-  const moves = (theme) => theme.background === 'scene' && globalThis.JournalScenes.moves(theme.id);
+  // The device's "less motion" setting does not reach inside a background image.
+  const lessMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const moves = (theme) => !lessMotion() && theme.background === 'scene' && globalThis.JournalScenes.moves(theme.id);
 
   function apply(id, still) {
     const theme = THEMES[id];
     const root = document.documentElement;
     root.removeAttribute('style');
     if (!theme.mode) return;
-    const set = { ...colors(theme), '--scene': image(theme, still), '--corner': theme.corner + 'px', 'color-scheme': theme.mode };
+    const set = { ...colors(theme), '--scene': image(theme, still || lessMotion()), '--corner': theme.corner + 'px', 'color-scheme': theme.mode };
     if (theme.font) set['--font'] = theme.font;
     // The repeating weave must keep its own size; pictures fill the window.
     if (theme.background?.startsWith('repeating')) set['--scene-size'] = 'auto';

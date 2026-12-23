@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WYBlGL9HhDYwXa6szoX77sIwu1XD/J/yKdOrT4lWHvw=' 'sha256-UhzX3qfXFJyHnE2ftnQDHLLrgWWjkWbcYWzLnlWjTwY=' 'sha256-lU97FU6qIdVN6NCuyMED7u+sf6SgBat3/J8ziuEEjjA=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-eCJR7vhDrMLzdxQ/ViQkHhZw5wvzy9TYcDoXfJ/2NIY=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-WrbUrtfOv/CuupxxVj3Fygrgvwzo67GvIKohnccHGS8=' 'sha256-r76Bb/ut3eIetwNZQtFHNvaRXRzl+4lYTG9tdnHoDic='; style-src 'sha256-oktzbJgaV/kR9VbbTqN9zm8wjw3DeddHAAIEjYjupS0='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WYBlGL9HhDYwXa6szoX77sIwu1XD/J/yKdOrT4lWHvw=' 'sha256-rTJhQeJdGmOStqJlYOyA1mypWgP2xvTD5jUS89ALo9I=' 'sha256-mdg6hS8HLamOxUSeqnd5K7JcCDcrN3NC1ef6nhy9kS8=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-eCJR7vhDrMLzdxQ/ViQkHhZw5wvzy9TYcDoXfJ/2NIY=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-WrbUrtfOv/CuupxxVj3Fygrgvwzo67GvIKohnccHGS8=' 'sha256-r76Bb/ut3eIetwNZQtFHNvaRXRzl+4lYTG9tdnHoDic='; style-src 'sha256-oktzbJgaV/kR9VbbTqN9zm8wjw3DeddHAAIEjYjupS0='; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CBT Journal: a private, encrypted thought journal</title>
   <style>
@@ -154,11 +154,10 @@ globalThis.JournalPhotos = {
 
   const W = 1600;
   const H = 900;
-  // Also stops for people whose device asks for less motion.
-  const MOTION = '<style>@media (prefers-reduced-motion:no-preference){'
+  const MOTION = '<style>'
     + '.loop{animation:loop linear infinite}.glow{animation:glow ease-in-out infinite alternate}'
     + '.sway{animation:sway ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}'
-    + '.spin{animation:spin linear infinite;transform-origin:var(--o)}}'
+    + '.spin{animation:spin linear infinite;transform-origin:var(--o)}'
     + '@keyframes loop{to{transform:translate(var(--x),var(--y))}}@keyframes glow{to{opacity:.15}}'
     + '@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}'
     + '@keyframes spin{to{transform:rotate(360deg)}}</style>';
@@ -408,14 +407,16 @@ globalThis.JournalPhotos = {
     if (theme.background === 'scene') return `url("data:image/svg+xml,${encodeURIComponent(globalThis.JournalScenes.draw(theme.id, still)).replace(/'/g, '%27')}")`;
     return theme.background ?? 'none';
   }
-  const moves = (theme) => theme.background === 'scene' && globalThis.JournalScenes.moves(theme.id);
+  // The device's "less motion" setting does not reach inside a background image.
+  const lessMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const moves = (theme) => !lessMotion() && theme.background === 'scene' && globalThis.JournalScenes.moves(theme.id);
 
   function apply(id, still) {
     const theme = THEMES[id];
     const root = document.documentElement;
     root.removeAttribute('style');
     if (!theme.mode) return;
-    const set = { ...colors(theme), '--scene': image(theme, still), '--corner': theme.corner + 'px', 'color-scheme': theme.mode };
+    const set = { ...colors(theme), '--scene': image(theme, still || lessMotion()), '--corner': theme.corner + 'px', 'color-scheme': theme.mode };
     if (theme.font) set['--font'] = theme.font;
     // The repeating weave must keep its own size; pictures fill the window.
     if (theme.background?.startsWith('repeating')) set['--scene-size'] = 'auto';
