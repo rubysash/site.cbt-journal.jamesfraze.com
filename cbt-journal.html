@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D0fflBb0YjejGDBN26Gpm8kJAciElZXPYdxAGKVmbhc=' 'sha256-GUNow0eX0CkwhK2gPOHzM9H7K+YC8qtpDmlB4eVW4Ro=' 'sha256-X7kgK47JYOt0GteGypRrgmnlXvnxHcAt7SDIemf7dzg=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-eCJR7vhDrMLzdxQ/ViQkHhZw5wvzy9TYcDoXfJ/2NIY=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-UrHbpQH7Mhvq8qFOTEsmWAUBfoQIhMgGhP9UknMmliQ=' 'sha256-/VIxi9EhwkV/uv4f+DYwW2KcLI3iDIbJ/x7jj2nod10='; style-src 'sha256-rz0nX7jcmgtyqjX4LD1Fd3HIsnTO4sqgAxZvosk/Zlk='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D0fflBb0YjejGDBN26Gpm8kJAciElZXPYdxAGKVmbhc=' 'sha256-GUNow0eX0CkwhK2gPOHzM9H7K+YC8qtpDmlB4eVW4Ro=' 'sha256-1jTwuP1Fij5rbIauxbhNrobYuT/sIv/CzqK7tMmidv8=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-eCJR7vhDrMLzdxQ/ViQkHhZw5wvzy9TYcDoXfJ/2NIY=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-UrHbpQH7Mhvq8qFOTEsmWAUBfoQIhMgGhP9UknMmliQ=' 'sha256-/VIxi9EhwkV/uv4f+DYwW2KcLI3iDIbJ/x7jj2nod10='; style-src 'sha256-rz0nX7jcmgtyqjX4LD1Fd3HIsnTO4sqgAxZvosk/Zlk='; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CBT Journal: a private, encrypted thought journal</title>
   <style>
@@ -341,10 +341,16 @@ globalThis.JournalPhotos = {
   // id, name, mode, page, card, ink, accent, background, font, corner size.
   // background: photo, scene (js/scenes.js) or a CSS gradient. None means plain.
   const GROUPS = {
-    Simple: [
+    'Just colors': [
       ['classic', 'Classic (follows your device)'],
       ['contrast-light', 'High contrast light', 'light', '#ffffff', '#ffffff', '#000000', '#0000c8'],
       ['contrast-dark', 'High contrast dark', 'dark', '#000000', '#000000', '#ffffff', '#ffe600'],
+      ['pastel-sky', 'Pastel sky', 'light', '#dfe3fb', '#fcfcff', '#33335a', '#5a4fb0', 'linear-gradient(160deg, #cfe4ff, #e6dcff 50%, #ffdfee)', ROUND, 14],
+      ['mint', 'Mint cream', 'light', '#d8f3e6', '#fafefc', '#1f3d33', '#1b6d54', 'linear-gradient(160deg, #c9f2de, #eefbe9)', ROUND, 14],
+      ['peach', 'Peach sorbet', 'light', '#ffe0cf', '#fffbf8', '#4b2b22', '#a8412c', 'linear-gradient(160deg, #ffd3bd, #ffeed6)', ROUND, 14],
+      ['lilac', 'Soft lilac', 'light', '#ebdff7', '#fdfbff', '#3c2d50', '#7a45a8', 'linear-gradient(160deg, #e0cff5, #f8e6f6)', SERIF, 12],
+      ['linen', 'Linen', 'light', '#ece6da', '#fdfbf7', '#37322a', '#6d5638', 'repeating-linear-gradient(0deg, #0000 0 3px, #8a7a5c14 3px 4px), repeating-linear-gradient(90deg, #0000 0 3px, #8a7a5c14 3px 4px)', SERIF, 3],
+      ['library', 'Old library', 'dark', '#26382f', '#1b2822', '#f1eadb', '#dcb67c', 'linear-gradient(160deg, #2f4a3c, #1a251f)', SERIF, 3],
     ],
     Calm: [
       ['ocean', 'Ocean waves', 'light', '#a9cfdb', '#f3fafb', '#173540', '#0b6078', 'photo'],
@@ -386,19 +392,11 @@ globalThis.JournalPhotos = {
       ['hearts', 'Little hearts', 'light', '#ffe9ef', '#fffafb', '#4c2130', '#b02a55', 'scene', ROUND, 18],
       ['ducks', 'Rubber ducks', 'light', '#bfe8f5', '#fafdff', '#1f3844', '#0f6484', 'scene', ROUND, 18],
     ],
-    Pastel: [
-      ['pastel-sky', 'Pastel sky', 'light', '#dfe3fb', '#fcfcff', '#33335a', '#5a4fb0', 'linear-gradient(160deg, #cfe4ff, #e6dcff 50%, #ffdfee)', ROUND, 14],
-      ['mint', 'Mint cream', 'light', '#d8f3e6', '#fafefc', '#1f3d33', '#1b6d54', 'linear-gradient(160deg, #c9f2de, #eefbe9)', ROUND, 14],
-      ['peach', 'Peach sorbet', 'light', '#ffe0cf', '#fffbf8', '#4b2b22', '#a8412c', 'linear-gradient(160deg, #ffd3bd, #ffeed6)', ROUND, 14],
-      ['lilac', 'Soft lilac', 'light', '#ebdff7', '#fdfbff', '#3c2d50', '#7a45a8', 'linear-gradient(160deg, #e0cff5, #f8e6f6)', SERIF, 12],
-    ],
     Classy: [
       ['morris', 'Vintage wallpaper', 'light', '#8c9a78', '#fbf8ee', '#2e3324', '#5b5a1c', 'photo', SERIF, 4],
       ['lilies', 'Water lilies', 'light', '#9db5b0', '#f7faf8', '#23363a', '#3a5c80', 'photo', SERIF, 6],
       ['fuji', 'Red Fuji', 'light', '#d8cdb2', '#fbf8ef', '#1f2e44', '#23508a', 'photo', SERIF, 4],
       ['deco', 'Navy and gold', 'dark', '#14213d', '#101a31', '#f3ecdc', '#e0bd74', 'scene', SERIF, 2],
-      ['linen', 'Linen', 'light', '#ece6da', '#fdfbf7', '#37322a', '#6d5638', 'repeating-linear-gradient(0deg, #0000 0 3px, #8a7a5c14 3px 4px), repeating-linear-gradient(90deg, #0000 0 3px, #8a7a5c14 3px 4px)', SERIF, 3],
-      ['library', 'Old library', 'dark', '#26382f', '#1b2822', '#f1eadb', '#dcb67c', 'linear-gradient(160deg, #2f4a3c, #1a251f)', SERIF, 3],
     ],
     Music: [
       ['guitar', 'Acoustic guitar', 'dark', '#4a2c18', '#2a1a10', '#f7eadb', '#f2b872', 'photo', SERIF],

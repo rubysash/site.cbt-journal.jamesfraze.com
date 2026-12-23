@@ -77,6 +77,8 @@ test('there are 51 themes, each readable, with its background in place', () => {
   assert.deepEqual(fs.readdirSync(path.join(ROOT, 'img')).sort(), photos.map((id) => id + '.webp').sort());
   assert.deepEqual(globalThis.JournalCredits.map((c) => c.theme).sort(), [...photos].sort());
   assert.deepEqual([...globalThis.JournalScenes.ids].sort(), scenes.sort());
+  // A theme with no picture or scene belongs under Just colors, and only there.
+  for (const t of themes) assert.equal(t.group === 'Just colors', !['photo', 'scene'].includes(t.background), t.id);
   for (const theme of themes.filter((t) => t.mode)) {
     const c = colors(theme);
     const pairs = [['--ink', '--card'], ['--ink', '--field'], ['--ink', '--plain-bg'], ['--ink', '--secret-bg'],

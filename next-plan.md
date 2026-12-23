@@ -38,5 +38,5 @@ Hurdle: none
 - [x] Claude: 3.1.3 add the 50 themes, the drop-down, the cookie and its notice (after 3.1.2)
 - [x] Claude: 3.1.4 make the repo public and link to its source download (after 3.1.3) (main)
 - [ ] Claude: 3.1.5 check contrast, the download file and the live site (after 3.1.4) (main)
-- [ ] Claude: 3.1.7 add a Graffiti theme with made-up tags, and stop Cloudflare adding its analytics script (main)
+- [x] Claude: 3.1.7 add a Graffiti theme with made-up tags, group the plain themes, and stop Cloudflare adding its analytics script (main)
 - [ ] Me: 3.1.6 have the counselor read the list of body signs and the feelings each may point to

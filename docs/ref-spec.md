@@ -92,7 +92,8 @@ change the feelings freely but keep the sign names.
 - 51 themes in one drop-down, applied as soon as one is picked. Classic is the
   default and follows the device's light or dark setting.
 - Backgrounds are pictures in `img/` (CC0, public domain or CC BY), scenes drawn
-  by `js/scenes.js`, or plain CSS gradients.
+  by `js/scenes.js`, or plain CSS gradients. Themes with no
+  picture or scene sit in their own group, Just colors (James, 2026-12-23).
 - Writing always sits on a solid card. The tests hold every theme to a contrast
   of 4.5 to 1. Red still marks what is readable, green what is encrypted.
 - The names in Graffiti are made up. A real gang's tag never goes in.
