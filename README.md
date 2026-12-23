@@ -6,7 +6,8 @@ entry to your device as an encrypted JSON file. Nothing is sent anywhere.
 
 ## Use it offline
 
-1. Download `cbt-journal.html`. That one file is the whole app.
+1. Download the app from the site, or `cbt-journal.html` from this repo. That
+   one file is the whole app. Its version is at the top of the page.
 2. Open it in Chrome, Edge, Firefox or Safari on a computer.
 3. To save: fill in the form, type a key twice, press Save.
 4. To read an entry: type its key, press Open, pick the JSON file.

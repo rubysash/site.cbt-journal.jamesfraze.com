@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-lOQTTvY22n4I0we+heymAkTdTds4t/ugBc0aCFtSUcs=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-eCJR7vhDrMLzdxQ/ViQkHhZw5wvzy9TYcDoXfJ/2NIY=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-/VIxi9EhwkV/uv4f+DYwW2KcLI3iDIbJ/x7jj2nod10='; style-src 'sha256-rz0nX7jcmgtyqjX4LD1Fd3HIsnTO4sqgAxZvosk/Zlk='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-lOQTTvY22n4I0we+heymAkTdTds4t/ugBc0aCFtSUcs=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-eCJR7vhDrMLzdxQ/ViQkHhZw5wvzy9TYcDoXfJ/2NIY=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-/VIxi9EhwkV/uv4f+DYwW2KcLI3iDIbJ/x7jj2nod10='; style-src 'sha256-/b4fbSqv1z+2g3NiieRYR6SywFEgzLd7fHQGNEhamR4='; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CBT Journal: a private, encrypted thought journal</title>
   <style>
@@ -131,7 +131,7 @@ select {
 }
 .themes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin-top: 0.75rem; }
 .themes label { margin: 0; }
-#theme-note { color: var(--soft); font-size: 0.9rem; }
+#theme-note, .version { color: var(--soft); font-size: 0.9rem; }
 label.check { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem; margin: 0; font-weight: 400; }
 .check input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--action); }
 .signs { margin: 1rem 0 0; background: none; }
@@ -582,6 +582,7 @@ globalThis.JournalPhotos = {
   <header>
     <h1>CBT Journal</h1>
     <p>Work through one event, then save it as an encrypted file on your own device.</p>
+    <p class="version">Version 5.1, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/">See the newest version</a>.</p>
     <div class="themes">
       <label for="theme">Theme</label>
       <select id="theme" aria-describedby="theme-note"></select>
@@ -652,7 +653,7 @@ globalThis.JournalPhotos = {
   </main>
 
   <footer>
-    <p>A self-help writing tool, not medical care. Version 5.0. MIT License, James Fraze.</p>
+    <p>A self-help writing tool, not medical care. MIT License, James Fraze.</p>
     <p>See how it works, or run it yourself: <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip">download all the source code</a> or <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com">view it on GitHub</a>.</p>
     <details>
       <summary>Picture credits</summary>

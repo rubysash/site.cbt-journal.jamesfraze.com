@@ -48,3 +48,9 @@ Hurdle: none
 - [x] Claude: 3.2.1 draw a bookshelf, pastel clouds, mint, peaches and lilac, and keep Just colors for the four plain themes
 - [x] Claude: 3.2.2 draw a room of kittens playing, with moving tails and paws
 - [x] Claude: 3.2.3 check the download file and the live site (after 3.2.1, 3.2.2) (main)
+
+### 3.3.0 A version people can see
+The version shows on the site, in the downloaded copy and in its file name (James, 2026-12-23).
+
+Hurdle: none
+- [x] Claude: 3.3.1 show the version in all three places, with a test that they match

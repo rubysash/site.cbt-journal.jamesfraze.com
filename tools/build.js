@@ -13,6 +13,7 @@ function build() {
   const scripts = [];
   const styles = [];
   let html = read('index.html').replace(/ *<!-- web-only -->[\s\S]*?<!-- \/web-only -->\n/g, '');
+  html = html.replace(/ *<!-- file-only\n([\s\S]*?) *\/file-only -->\n/g, '$1');
   html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, name) => {
     const text = '\n' + read(name);
     styles.push(hash(text));

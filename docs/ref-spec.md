@@ -119,6 +119,13 @@ change the feelings freely but keep the sign names.
 - Spelling fixes in the quotes, and one Bible reference that was split wrongly.
 - New is an added button, from the to-do list in `journal.py`.
 
+## Version
+
+The version and its date show at the top of the hosted page and of the
+downloaded copy, and the download is named `cbt-journal-<version>.html`. A
+downloaded copy cannot check for updates, because it makes no network requests,
+so it links to the site. The app's version is separate from the changelog's.
+
 ## Privacy and security
 
 - The downloaded file carries a content security policy that blocks every

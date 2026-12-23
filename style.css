@@ -123,7 +123,7 @@ select {
 }
 .themes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin-top: 0.75rem; }
 .themes label { margin: 0; }
-#theme-note { color: var(--soft); font-size: 0.9rem; }
+#theme-note, .version { color: var(--soft); font-size: 0.9rem; }
 label.check { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem; margin: 0; font-weight: 400; }
 .check input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--action); }
 .signs { margin: 1rem 0 0; background: none; }

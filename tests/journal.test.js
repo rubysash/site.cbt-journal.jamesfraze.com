@@ -104,6 +104,19 @@ test('the signs can be stored as one line and read back', () => {
   for (const [sign, feelings] of globalThis.JournalSigns) assert.ok(feelings && !sign.includes(';'), sign);
 });
 
+test('the page, the download and its file name all give one version', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const lines = page.match(/Version \d+\.\d+, \w+ \d+, \d{4}/g);
+  assert.equal(lines.length, 2);
+  assert.equal(lines[0], lines[1]);
+  const name = `cbt-journal-${/\d+\.\d+/.exec(lines[0])[0]}.html`;
+  assert.ok(page.includes(`download="${name}"`));
+  assert.ok(fs.readFileSync(path.join(ROOT, '_headers'), 'utf8').includes(`filename="${name}"`));
+  const built = fs.readFileSync(path.join(ROOT, 'cbt-journal.html'), 'utf8');
+  assert.equal(built.split(lines[0]).length, 2);
+  assert.match(built, /This is a downloaded copy/);
+});
+
 test('cbt-journal.html is up to date (run node tools/build.js)', () => {
   const built = fs.readFileSync(path.join(ROOT, 'cbt-journal.html'), 'utf8').replace(/\r\n/g, '\n');
   assert.equal(built, require('../tools/build.js').build());
