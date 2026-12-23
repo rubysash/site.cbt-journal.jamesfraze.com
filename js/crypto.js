@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const FIELDS = ['word', 'date', 'summary', 'perception', 'reality', 'opportunity'];
+  const FIELDS = ['word', 'date', 'summary', 'perception', 'signs', 'body', 'reality', 'friend', 'opportunity'];
   const TAG_BYTES = 16;
 
   // code: 'format' (not a journal file) or 'key' (wrong key, or a damaged file).

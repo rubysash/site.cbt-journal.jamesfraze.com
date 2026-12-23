@@ -5,5 +5,7 @@
 !/style.css
 !/favicon.svg
 !/cbt-journal.html
+!/img
+!/img/**
 !/js
 !/js/**

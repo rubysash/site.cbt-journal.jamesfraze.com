@@ -10,6 +10,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- /web-only -->
   <link rel="stylesheet" href="style.css">
+  <!-- photos -->
+  <script src="js/scenes.js"></script>
+  <script src="js/themes.js"></script>
 </head>
 <body>
   <header>
@@ -18,6 +21,12 @@
     <!-- web-only -->
     <p><a href="cbt-journal.html" download="cbt-journal.html">Download the app</a> to use it offline: one file, opened in your browser.</p>
     <!-- /web-only -->
+    <div class="themes">
+      <label for="theme">Theme</label>
+      <select id="theme" aria-describedby="theme-note"></select>
+      <label id="motion-row" class="check" hidden><input type="checkbox" id="motion"> Moving background</label>
+    </div>
+    <p id="theme-note" role="status">Your theme is saved in a cookie in this browser. The cookie holds the theme and nothing else.</p>
   </header>
 
   <main>
@@ -63,20 +72,38 @@
       <input id="summary" autocomplete="off" spellcheck="false">
       <label for="perception">My perceptions and feelings: my point of view</label>
       <textarea id="perception" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <fieldset class="signs">
+        <legend>How does the feeling show up in my body?</legend>
+        <p>Tick what you notice. Each one shows feelings it often goes with, to help you name yours.</p>
+        <div id="signs"></div>
+        <p id="urgent" class="urgent" role="status" hidden>Chest pain can be a medical emergency. If it is new, strong, spreading, or comes with trouble breathing or fainting, call your emergency number now (911 in the US).</p>
+        <ul id="hints" aria-live="polite" hidden></ul>
+      </fieldset>
+      <label for="body">Anything else in my body, and what feeling it might be</label>
+      <textarea id="body" rows="3" autocomplete="off" spellcheck="false"></textarea>
       <label for="reality">Objective, verifiable facts: an outsider's view</label>
       <textarea id="reality" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <label for="friend">If a friend came to me with this feeling, what would I tell them?</label>
+      <textarea id="friend" rows="4" autocomplete="off" spellcheck="false"></textarea>
       <label for="opportunity">Opportunities for improvement: brainstorm</label>
       <textarea id="opportunity" rows="6" autocomplete="off" spellcheck="false"></textarea>
     </fieldset>
   </main>
 
   <footer>
-    <p>A self-help writing tool, not medical care. Version 4.0. MIT License, James Fraze.</p>
+    <p>A self-help writing tool, not medical care. Version 5.0. MIT License, James Fraze.</p>
+    <p>See how it works, or run it yourself: <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip">download all the source code</a> or <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com">view it on GitHub</a>.</p>
+    <details>
+      <summary>Picture credits</summary>
+      <ul id="credits"></ul>
+    </details>
   </footer>
 
   <script src="js/scrypt.js"></script>
   <script src="js/crypto.js"></script>
   <script src="js/quotes.js"></script>
+  <script src="js/feelings.js"></script>
+  <script src="js/credits.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

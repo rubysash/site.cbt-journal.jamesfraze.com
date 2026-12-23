@@ -2,6 +2,11 @@
 :root {
   color-scheme: light dark;
   --page: #f4f5f3;
+  --card: #f4f5f3;
+  --scene: none;
+  --scene-size: cover;
+  --corner: 8px;
+  --font: system-ui, "Segoe UI", Roboto, sans-serif;
   --ink: #23282a;
   --soft: #545c5f;
   --field: #ffffff;
@@ -15,6 +20,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --page: #171b1c;
+    --card: #171b1c;
     --ink: #e8ebe9;
     --soft: #aab3b1;
     --field: #101314;
@@ -26,16 +32,25 @@
     --on-action: #10182c;
   }
 }
+html { background: var(--page); }
+/* A fixed layer, because iPhones do not support fixed backgrounds. */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--scene) center / var(--scene-size);
+}
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
   margin: 0 auto;
   max-width: 50rem;
   padding: 1.5rem 1rem 2rem;
-  background: var(--page);
   color: var(--ink);
-  font: 1rem/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+  font: 1rem/1.5 var(--font);
 }
+header, footer, #idea { padding: 1rem; border-radius: var(--corner); background: var(--card); }
 h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
 header p { margin: 0.4rem 0 0; }
 a { color: var(--action); }
@@ -47,14 +62,15 @@ a { color: var(--action); }
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 1rem;
-  padding: 0.6rem 0;
-  background: var(--page);
+  padding: 0.6rem 1rem;
+  border-radius: var(--corner);
+  background: var(--card);
 }
 button {
   min-height: 2.75rem;
   padding: 0 1rem;
   border: 1px solid var(--action);
-  border-radius: 6px;
+  border-radius: min(var(--corner), 10px);
   background: var(--field);
   color: var(--action);
   font: inherit;
@@ -64,7 +80,8 @@ button {
 button.primary { background: var(--action); color: var(--on-action); }
 button:disabled { opacity: 0.5; cursor: default; }
 :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
-#status { min-height: 1.5rem; margin: 0.25rem 0 0.75rem; overflow-wrap: anywhere; }
+#status { min-height: 1rem; margin: 0 0 1rem; padding: 0 1rem 0.5rem; border-radius: var(--corner); overflow-wrap: anywhere; }
+#status:not(:empty) { margin-top: 0.5rem; padding-top: 0.5rem; background: var(--card); }
 #status[data-kind="error"] { color: var(--plain); }
 #status[data-kind="ok"] { color: var(--secret); }
 #idea { margin: 0 0 1rem; }
@@ -76,7 +93,7 @@ fieldset {
   margin: 0 0 1rem;
   padding: 0.5rem 1rem 1rem;
   border: 1px solid var(--tone);
-  border-radius: 8px;
+  border-radius: var(--corner);
   background: var(--tone-bg);
 }
 fieldset.plain { --tone: var(--plain); --tone-bg: var(--plain-bg); }
@@ -88,10 +105,30 @@ input, textarea {
   width: 100%;
   padding: 0.55rem 0.65rem;
   border: 1px solid var(--tone);
-  border-radius: 6px;
+  border-radius: min(var(--corner), 10px);
   background: var(--field);
   color: var(--ink);
   font: inherit;
 }
 textarea { resize: vertical; }
+select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0 0.6rem;
+  border: 1px solid var(--action);
+  border-radius: min(var(--corner), 10px);
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+}
+.themes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin-top: 0.75rem; }
+.themes label { margin: 0; }
+#theme-note { color: var(--soft); font-size: 0.9rem; }
+label.check { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem; margin: 0; font-weight: 400; }
+.check input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--action); }
+.signs { margin: 1rem 0 0; background: none; }
+.signs legend { font-size: 1rem; }
+#signs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0 1rem; margin-top: 0.5rem; }
+#hints { margin: 0.75rem 0 0; padding-left: 1.25rem; }
+fieldset p.urgent { margin-top: 0.75rem; padding: 0.6rem 0.75rem; border: 2px solid var(--plain); color: var(--ink); font-size: 1rem; }
 footer { color: var(--soft); font-size: 0.9rem; }

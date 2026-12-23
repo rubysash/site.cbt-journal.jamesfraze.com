@@ -1,0 +1,26 @@
+// Body signs and the feelings they often go with: [sign, what it can point to].
+// General self-help wording, not a diagnosis. The sign is what an entry stores.
+globalThis.JournalSigns = [
+  ['Fast breathing', 'fear, panic, or feeling overwhelmed'],
+  ['Tight or painful chest', 'anxiety, panic, grief or heartbreak'],
+  ['Racing heart', 'fear, anxiety, anger or excitement'],
+  ['Lump in the throat', 'sadness, or words you are holding back'],
+  ['Crying or wanting to cry', 'sadness, grief, frustration or relief'],
+  ['Upset stomach', 'worry, dread or guilt'],
+  ['No appetite, or eating a lot', 'stress, sadness or loneliness'],
+  ['Tight jaw or fists', 'anger, frustration or resentment'],
+  ['Tense neck or shoulders', 'stress, worry or carrying too much'],
+  ['Headache', 'stress, tension or being worn out'],
+  ['Hot face', 'embarrassment, shame or anger'],
+  ['Sweating', 'nervousness or fear'],
+  ['Shaking', 'fear, anger or shock'],
+  ['Cold hands or feet', 'fear or nervousness'],
+  ['Dizzy or lightheaded', 'panic or feeling overwhelmed'],
+  ['Tired or heavy', 'sadness, burnout or hopelessness'],
+  ['Trouble sleeping', 'worry, stress or something unresolved'],
+  ['Restless, cannot sit still', 'anxiety, impatience or irritation'],
+  ['Numb or far away', 'shock, overwhelm or old hurt'],
+  ['Mind going blank', 'fear, pressure or overwhelm'],
+  ['Wanting to hide', 'shame, hurt or fear of being judged'],
+  ['Warm and loose', 'calm, safety, love or contentment'],
+];

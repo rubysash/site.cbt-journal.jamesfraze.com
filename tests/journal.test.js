@@ -9,7 +9,7 @@ const { scryptSync, createDecipheriv } = require('node:crypto');
 const ROOT = path.join(__dirname, '..');
 globalThis.scrypt = require('../js/scrypt.js');
 require('../js/crypto.js');
-require('../js/quotes.js');
+for (const name of ['quotes', 'scenes', 'themes', 'feelings', 'credits']) require(`../js/${name}.js`);
 const { encryptEntry, decryptEntry } = globalThis.JournalCrypto;
 
 // Written by journal.py's own encrypt(). A throwaway key, not a secret.
@@ -17,6 +17,7 @@ const KEY = 'test key: p\u00e4ssw\u00f6rd';
 const FIXTURE = fs.readFileSync(path.join(__dirname, 'fixtures', 'python-v3.json'), 'utf8');
 const ENTRY = {
   word: 'Word', date: '2026-12-23_040506PM', summary: 'Sum "quoted"',
+  signs: 'Shaking; Headache', body: 'tight', friend: 'You are not alone.',
   perception: 'one\ntwo\n\nCaf\u00e9 \u65e5\u672c \ud83d\ude00', reality: '', opportunity: 'x'.repeat(200000),
 };
 
@@ -24,7 +25,7 @@ test('opens a file written by the Python program', async () => {
   assert.deepEqual(await decryptEntry(FIXTURE, KEY), {
     word: 'Fixture', date: '2021-01-12_125935PM', summary: 'Written by journal.py',
     perception: 'Line one\nCaf\u00e9, \u65e5\u672c\u8a9e, \ud83d\ude00',
-    reality: '"quotes" and \\slashes\\', opportunity: '',
+    reality: '"quotes" and \\slashes\\', opportunity: '', signs: '', body: '', friend: '',
   });
 });
 
@@ -65,6 +66,40 @@ test('files that are not journal entries are refused', async () => {
 test('every quote has text and a source', () => {
   assert.ok(globalThis.JournalQuotes.length > 200);
   for (const [text, by] of globalThis.JournalQuotes) assert.ok(text && by && !text.includes('|'), text);
+});
+
+test('there are 50 themes, each readable, with its background in place', () => {
+  const { THEMES, colors, contrast } = globalThis.JournalThemes;
+  const themes = Object.values(THEMES);
+  assert.equal(themes.length, 50);
+  const photos = themes.filter((t) => t.background === 'photo').map((t) => t.id);
+  const scenes = themes.filter((t) => t.background === 'scene').map((t) => t.id);
+  assert.deepEqual(fs.readdirSync(path.join(ROOT, 'img')).sort(), photos.map((id) => id + '.webp').sort());
+  assert.deepEqual(globalThis.JournalCredits.map((c) => c.theme).sort(), [...photos].sort());
+  assert.deepEqual([...globalThis.JournalScenes.ids].sort(), scenes.sort());
+  for (const theme of themes.filter((t) => t.mode)) {
+    const c = colors(theme);
+    const pairs = [['--ink', '--card'], ['--ink', '--field'], ['--ink', '--plain-bg'], ['--ink', '--secret-bg'],
+      ['--soft', '--card'], ['--soft', '--plain-bg'], ['--soft', '--secret-bg'], ['--action', '--card'],
+      ['--action', '--field'], ['--on-action', '--action'], ['--plain', '--card'], ['--plain', '--plain-bg'],
+      ['--secret', '--card'], ['--secret', '--secret-bg']];
+    for (const [a, b] of pairs) assert.ok(contrast(c[a], c[b]) >= 4.5, `${theme.id} ${a} on ${b}: ${contrast(c[a], c[b]).toFixed(2)}`);
+  }
+});
+
+test('the theme cookie is read safely', () => {
+  const { parse } = globalThis.JournalThemes;
+  assert.deepEqual(parse('a=b; theme=hacker.still'), { id: 'hacker', still: true });
+  assert.deepEqual(parse('theme=ocean; a=b'), { id: 'ocean', still: false });
+  for (const bad of ['', 'theme=nope', 'theme=constructor', 'mytheme=ocean', 'theme=ocean<']) {
+    assert.deepEqual(parse(bad), { id: 'classic', still: false });
+  }
+});
+
+test('the signs can be stored as one line and read back', () => {
+  const signs = globalThis.JournalSigns.map(([sign]) => sign);
+  assert.equal(new Set(signs).size, signs.length);
+  for (const [sign, feelings] of globalThis.JournalSigns) assert.ok(feelings && !sign.includes(';'), sign);
 });
 
 test('cbt-journal.html is up to date (run node tools/build.js)', () => {

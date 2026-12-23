@@ -18,6 +18,12 @@ function build() {
     styles.push(hash(text));
     return `<style>${text}</style>`;
   });
+  // The pictures go in as text, so the one file needs nothing else.
+  const photos = fs.readdirSync(path.join(ROOT, 'img')).filter((name) => name.endsWith('.webp')).sort()
+    .map((name) => `"${path.parse(name).name}": "data:image/webp;base64,${fs.readFileSync(path.join(ROOT, 'img', name)).toString('base64')}"`);
+  const pictures = `\nglobalThis.JournalPhotos = {\n${photos.join(',\n')}\n};\n`;
+  scripts.push(hash(pictures));
+  html = html.replace('<!-- photos -->', () => `<script>${pictures}</script>`);
   html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, name) => {
     let text = '\n' + read(name);
     // The MIT license asks for its notice in every copy.
@@ -27,7 +33,7 @@ function build() {
     return `<script>${text}</script>`;
   });
   // Only this code runs, and nothing can be sent anywhere.
-  const policy = `default-src 'none'; script-src ${scripts.join(' ')}; style-src ${styles.join(' ')}; base-uri 'none'; form-action 'none'`;
+  const policy = `default-src 'none'; script-src ${scripts.join(' ')}; style-src ${styles.join(' ')}; img-src data:; base-uri 'none'; form-action 'none'`;
   html = html.replace('<meta charset="utf-8">\n',
     (tag) => `${tag}  <meta http-equiv="Content-Security-Policy" content="${policy}">\n`);
   return html;

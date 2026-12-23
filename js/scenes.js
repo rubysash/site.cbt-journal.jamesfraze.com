@@ -1,0 +1,130 @@
+// Backgrounds drawn in code. JournalScenes.draw(id, still) returns an SVG; still
+// leaves the movement out. See docs/ref-spec.md, "Themes".
+(function () {
+  'use strict';
+
+  const W = 1600;
+  const H = 900;
+  // Also stops for people whose device asks for less motion.
+  const MOTION = '<style>@media (prefers-reduced-motion:no-preference){'
+    + '.loop{animation:loop linear infinite}.glow{animation:glow ease-in-out infinite alternate}'
+    + '.sway{animation:sway ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}'
+    + '.spin{animation:spin linear infinite;transform-origin:var(--o)}}'
+    + '@keyframes loop{to{transform:translate(var(--x),var(--y))}}@keyframes glow{to{opacity:.15}}'
+    + '@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}'
+    + '@keyframes spin{to{transform:rotate(360deg)}}</style>';
+
+  // The same numbers every time, so a scene never changes between visits.
+  function random(seed) {
+    let a = seed;
+    return (low, high) => {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return Math.round((low + (((t ^ (t >>> 14)) >>> 0) / 4294967296) * (high - low)) * 10) / 10;
+    };
+  }
+  const many = (count, make) => Array.from({ length: count }, (_, i) => make(i)).join('');
+  const pick = (r, list) => list[Math.floor(r(0, list.length - 0.06))];
+  const fill = (color) => `<rect width="${W}" height="${H}" fill="${color}"/>`;
+  const circle = (x, y, r, color, more = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" ${more}/>`;
+  const sky = (...colors) => `<defs><linearGradient id="sky" x2="0" y2="1">${colors.map((c, i) =>
+    `<stop offset="${i / (colors.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>${fill('url(#sky)')}`;
+  const tile = (w, h, inner, more = '') => `<defs><pattern id="tile" width="${w}" height="${h}" patternUnits="userSpaceOnUse" ${more}>${inner}</pattern></defs>${fill('url(#tile)')}`;
+  // A layer that slides by one full screen and starts over with no seam.
+  const loop = (x, y, seconds, inner) => `<g class="loop" style="--x:${x}px;--y:${y}px;animation-duration:${seconds}s">${inner}<g transform="translate(${-x} ${-y})">${inner}</g></g>`;
+  const glow = (seconds, inner) => `<g class="glow" style="animation-duration:${seconds}s">${inner}</g>`;
+  function hill(y, height, waves, color, shift = 0) {
+    let d = `M0 ${H}`;
+    for (let x = 0; x <= W; x += 40) d += `L${x} ${Math.round(y - height * Math.sin((x / W) * Math.PI * waves + shift))}`;
+    return `<path d="${d}L${W} ${H}Z" fill="${color}"/>`;
+  }
+  const stars = (r, count, low = H) => many(count, () => circle(r(0, W), r(0, low), r(0.6, 2.4), '#fff'));
+  const flower = (x, y, size, petals, middle) => `<g transform="translate(${x} ${y})">${many(5, (i) =>
+    `<ellipse cy="${-size}" rx="${size * 0.6}" ry="${size}" fill="${petals}" transform="rotate(${i * 72})"/>`)}${circle(0, 0, size * 0.55, middle)}</g>`;
+
+  const SCENES = {
+    zen: () => fill('#e6dcc8') + many(24, (i) => `<path d="M0 ${i * 40 + 10}Q400 ${i * 40 - 30} 800 ${i * 40 + 10}T1600 ${i * 40 + 10}" fill="none" stroke="#cfc1a5" stroke-width="5"/>`)
+      + [[230, 660, 90], [1390, 250, 110]].map(([x, y, s]) => many(5, (i) => circle(x, y, s + 130 - i * 26, i % 2 ? '#cfc1a5' : '#e6dcc8'))
+        + `<ellipse cx="${x}" cy="${y}" rx="${s}" ry="${s * 0.75}" fill="#7d7b74"/><ellipse cx="${x - 14}" cy="${y - 16}" rx="${s * 0.7}" ry="${s * 0.42}" fill="#93918a"/>`).join(''),
+    clouds: () => {
+      const r = random(2);
+      const cloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff">${circle(0, 0, 50, '#fff')}${circle(55, -28, 62, '#fff')}${circle(120, 0, 48, '#fff')}<rect x="-50" y="0" width="218" height="50" rx="25"/></g>`;
+      return sky('#8ec5ee', '#d9effb') + loop(W, 0, 260, `<g opacity=".6">${many(6, (i) => cloud(i * 270, r(60, 800), r(0.5, 0.9)))}</g>`)
+        + loop(W, 0, 160, `<g opacity=".9">${many(5, (i) => cloud(i * 320 + 60, r(60, 820), r(0.9, 1.5)))}</g>`);
+    },
+    meadow: () => {
+      const r = random(3);
+      const plants = (count, low, high) => many(count, () => {
+        const [x, y, tall] = [r(0, W), r(low, high), r(50, 120)];
+        return `<g class="sway" style="animation-duration:${r(3, 6)}s"><path d="M${x} ${y}v${-tall}" stroke="#4c8b45" stroke-width="4"/>${flower(x, y - tall, r(9, 17), pick(r, ['#fff', '#ffd24d', '#f49ac1', '#b18be8', '#ff8f6b']), '#f7b733')}</g>`;
+      });
+      return sky('#bfe6fa', '#f3fbe2') + circle(1340, 150, 70, '#ffe27a') + hill(640, 50, 2, '#b4dc90') + hill(720, 40, 3, '#93cb74', 1) + plants(26, 730, 820) + hill(840, 20, 4, '#76b65c', 2) + plants(22, 860, 930);
+    },
+    undersea: () => {
+      const r = random(4);
+      const fish = (x, y, color, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="42" ry="24" fill="${color}"/><path d="M-36 0l-34-24v48Z" fill="${color}"/>${circle(22, -6, 6, '#fff')}${circle(24, -6, 3, '#123')}</g>`;
+      return sky('#3fb4cf', '#0c5f86', '#07364f') + loop(W, 0, 90, many(8, (i) => fish(i * 200 + 40, r(80, 700), pick(r, ['#ffb14a', '#ff7f6e', '#ffe07a', '#c9a4f2']), r(0.6, 1.3))))
+        + many(26, () => { const x = r(0, W); const t = r(90, 260); return `<path class="sway" style="animation-duration:${r(4, 8)}s" d="M${x} 910q-30 ${-t / 3} 0 ${-t / 1.5}t0 ${-t / 2}" stroke="${pick(r, ['#2f9e79', '#46b88a', '#1f7f6d'])}" stroke-width="14" stroke-linecap="round" fill="none"/>`; })
+        + loop(0, -H, 24, many(34, () => circle(r(0, W), r(0, H), r(3, 14), 'none', 'stroke="#d8f6ff" stroke-width="2" opacity=".6"')));
+    },
+    snow: () => {
+      const r = random(5);
+      const flakes = (count, low, high) => many(count, () => circle(r(0, W), r(0, H), r(low, high), '#fff'));
+      const tree = (x, y, s, c) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-150l42 62h-22l40 58h-26l40 60H-74l40-60h-26l40-58h-22Z" fill="${c}"/>`;
+      return sky('#6f8fb3', '#c5d8e8') + hill(650, 60, 2, '#dfeaf3') + many(18, (i) => tree(i * 95 + r(0, 40), r(680, 720), r(0.7, 1.2), '#456a72')) + hill(740, 30, 3, '#f4f9fc', 1)
+        + loop(0, H, 50, `<g opacity=".6">${flakes(70, 1.5, 3)}</g>`) + loop(0, H, 28, flakes(45, 3, 6));
+    },
+    hills: () => sky('#ffcf9e', '#ffe7c4', '#fff4dd') + circle(800, 470, 110, '#fff1b8') + hill(520, 70, 2, '#e8a88f') + hill(610, 60, 3, '#cf8480', 1) + hill(700, 50, 2.5, '#a3667a', 2) + hill(800, 40, 3, '#6d4a6b', 0.5),
+    leaves: () => {
+      const r = random(6);
+      const leaf = (c) => `<path d="M0 0C70-60 90-190 0-290C-90-190-70-60 0 0Z" fill="${c}"/><path d="M0 0V-270M0-70l40-40M0-70l-40-40M0-130l44-42M0-130l-44-42M0-190l32-34M0-190l-32-34" stroke="#0d3a2a" stroke-opacity=".45" stroke-width="4" fill="none"/>`;
+      return fill('#12402f') + many(70, () => `<g transform="translate(${r(-40, 1640)} ${r(0, 960)}) rotate(${r(-180, 180)}) scale(${r(0.6, 1.2)})">${leaf(pick(r, ['#1f6b4a', '#2f8558', '#185a45', '#4a9c62', '#26755a']))}</g>`);
+    },
+    starry: () => { const r = random(7); return sky('#0a1030', '#1d2358', '#3a2f6b') + stars(r, 150) + many(4, (i) => glow(2.5 + i, stars(r, 30))); },
+    fireflies: () => {
+      const r = random(8);
+      return sky('#0b1f24', '#16382f') + many(26, (i) => { const x = i * 64 + r(0, 30); return `<rect x="${x}" y="0" width="${r(10, 34)}" height="900" fill="#0a1a1b" opacity="${r(0.4, 0.9)}"/>`; }) + hill(820, 20, 5, '#081512')
+        + many(6, (i) => glow(2 + i * 0.7, many(9, () => { const [x, y] = [r(0, W), r(120, 860)]; return circle(x, y, 14, '#e8ff7a', 'opacity=".22"') + circle(x, y, 4, '#f4ffb0'); })));
+    },
+    moon: () => { const r = random(9); return sky('#10183a', '#33406f', '#7a7fa8') + stars(r, 110, 500) + circle(1240, 210, 130, '#f5eed2', 'opacity=".15"') + circle(1240, 210, 90, '#f5eed2') + circle(1215, 185, 16, '#ded5b4') + circle(1270, 235, 22, '#ded5b4') + hill(640, 70, 2, '#2b3560') + hill(730, 50, 3, '#1c2447', 1) + hill(820, 35, 2, '#10162f', 2); },
+    sunshine: () => fill('#ffe58a') + `<g class="spin" style="--o:800px 450px;animation-duration:240s">${many(18, (i) => `<path d="M800 450L1900 355V545Z" transform="rotate(${i * 20} 800 450)" fill="#ffd55c"/>`)}</g>` + circle(800, 450, 190, '#ffc22e'),
+    balloons: () => {
+      const r = random(10);
+      const balloon = () => { const [x, y] = [r(20, W - 20), r(0, H)]; return `<g transform="translate(${x} ${y})"><path d="M0 60q14 40 0 80t0 70" stroke="#8a94a8" stroke-width="2" fill="none"/><path d="M-9 66h18l-9-14Z" fill="#c95b72"/><ellipse rx="44" ry="56" fill="${pick(r, ['#ff7d8d', '#ffc14d', '#62c6a8', '#6fa8f5', '#b48af0'])}"/><ellipse cx="-15" cy="-20" rx="9" ry="15" fill="#fff" opacity=".5"/></g>`; };
+      return sky('#c4e8ff', '#fff3e0') + loop(0, -H, 80, many(8, balloon)) + loop(0, -H, 55, many(8, balloon));
+    },
+    confetti: () => { const r = random(11); return fill('#fffaf0') + many(230, () => `<rect x="${r(0, W)}" y="${r(0, H)}" width="${r(8, 18)}" height="${r(6, 12)}" rx="2" fill="${pick(r, ['#ff6b81', '#ffb938', '#3fc1a5', '#5b9df5', '#a77bf0'])}" transform="rotate(${r(-40, 40)} 800 450)"/>`); },
+    rainbow: () => sky('#bfe5ff', '#f4fbff') + ['#ff8a8a', '#ffbd7a', '#ffe98a', '#a5e0a0', '#92c6f7', '#c4a6f0'].map((c, i) => `<circle cx="800" cy="900" r="${760 - i * 48}" fill="none" stroke="${c}" stroke-width="49"/>`).join('') + [[60, 840], [1540, 840]].map(([x, y]) => [-110, -40, 40, 110].map((d, i) => circle(x + d, y - (i % 3 ? 40 : 0), 90, '#fff')).join('')).join(''),
+    citrus: () => {
+      const slice = (x, y, s, rind, flesh) => `<g transform="translate(${x} ${y}) scale(${s})">${circle(0, 0, 80, rind)}${circle(0, 0, 70, '#fffbe8')}${many(8, (i) => `<path d="M0-8L24-58Q0-70-24-58Z" fill="${flesh}" transform="rotate(${i * 45})"/>`)}</g>`;
+      return tile(400, 400, `<rect width="400" height="400" fill="#fff6d1"/>${slice(105, 105, 1, '#ff9f2e', '#ffb95e')}${slice(305, 125, 0.75, '#8cc63f', '#b9e07a')}${slice(115, 305, 0.75, '#ff6f61', '#ff9a8f')}${slice(300, 300, 1, '#f9d423', '#ffe873')}`);
+    },
+    paws: () => { const paw = (x, y, a, c) => `<g transform="translate(${x} ${y}) rotate(${a})" fill="${c}"><ellipse cy="12" rx="24" ry="19"/><ellipse cx="-27" cy="-12" rx="9" ry="13"/><ellipse cx="-10" cy="-26" rx="9" ry="13"/><ellipse cx="10" cy="-26" rx="9" ry="13"/><ellipse cx="27" cy="-12" rx="9" ry="13"/></g>`; return tile(260, 260, `<rect width="260" height="260" fill="#fbeee0"/>${paw(70, 75, -20, '#e3b793')}${paw(195, 190, 22, '#d9a07e')}`); },
+    hearts: () => { const heart = (x, y, s, c) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 30C-60-10-34-50 0-22C34-50 60-10 0 30Z" fill="${c}"/>`; return tile(220, 220, `<rect width="220" height="220" fill="#ffe9ef"/>${heart(55, 60, 1, '#ff9db5')}${heart(165, 165, 0.8, '#ffb9ca')}${heart(165, 50, 0.45, '#f77f9d')}${heart(55, 170, 0.5, '#ffc9a8')}`); },
+    ducks: () => { const duck = (x, y, f) => `<g transform="translate(${x} ${y}) scale(${f} 1)"><path d="M-62-6Q-40 14 0 8Q44 0 48-20Q58 46 0 46Q-54 46-62-6Z" fill="#ffd23f"/>${circle(34, -34, 27, '#ffd23f')}<path d="M56-38l28 8-28 10Z" fill="#ff8c42"/>${circle(42, -40, 4, '#333')}<path d="M-26 14q20 22 40 0" stroke="#e8b021" stroke-width="5" fill="none"/></g>`; return tile(380, 300, `<rect width="380" height="300" fill="#bfe8f5"/><path d="M0 130q48-16 95 0t95 0 95 0 95 0M0 280q48-16 95 0t95 0 95 0 95 0" stroke="#fff" stroke-width="5" fill="none"/>${duck(100, 90, 1)}${duck(285, 240, -1)}`); },
+    deco: () => tile(160, 160, `<rect width="160" height="160" fill="#14213d"/>${[[80, 160], [0, 80], [160, 80], [80, 0]].map(([x, y]) => many(4, (i) => circle(x, y, 78 - i * 19, '#14213d', 'stroke="#b8934a" stroke-width="2.5"'))).join('')}`),
+    fretboard: () => fill('#4a2c1c') + many(30, (i) => `<rect y="${i * 30}" width="1600" height="2" fill="#38200f" opacity=".5"/>`) + many(8, (i) => `<rect x="${i * 215 + 40}" width="12" height="900" fill="#c9c3b4"/>`) + [1, 3, 5].map((i) => circle(i * 215 + 153, 450, 26, '#efe6d2')).join('') + many(6, (i) => `<rect y="${i * 160 + 46}" width="1600" height="${9 - i}" fill="#d9c08c"/>`),
+    vinyl: () => fill('#d96c3f') + `<path d="M0 0h1600v300L0 900Z" fill="#e58a4e"/>` + [[180, 720, 330], [1450, 210, 380]].map(([x, y, s], n) => circle(x, y, s, '#1b1a1d') + many(9, (i) => circle(x, y, s - 14 - i * 20, 'none', 'stroke="#38363b" stroke-width="2"')) + `<g class="spin" style="--o:${x}px ${y}px;animation-duration:12s">${circle(x, y, s * 0.34, n ? '#f2c14e' : '#4aa3a2')}<rect x="${x - 50}" y="${y - 70}" width="100" height="10" rx="5" fill="#1b1a1d"/><rect x="${x - 32}" y="${y - 50}" width="64" height="7" rx="3" fill="#1b1a1d"/></g>` + circle(x, y, 10, '#eee')).join(''),
+    cyberpunk: () => {
+      const r = random(12);
+      const tower = (x, w, h, c) => `<rect x="${x}" y="${H - h}" width="${w}" height="${h}" fill="${c}"/>` + many(Math.floor(h / 34), (i) => (r(0, 1) > 0.35 ? `<rect x="${x + r(8, w - 34)}" y="${H - h + 14 + i * 34}" width="${r(10, 24)}" height="8" fill="${pick(r, ['#ff2e97', '#00e5ff', '#ffe14d', '#7a5cff'])}"/>` : ''));
+      return sky('#12062e', '#4a0f5e', '#c02a7f') + many(16, (i) => tower(i * 104, 90, r(300, 700), '#1c0d3d')) + many(13, (i) => tower(i * 130 - 20, 112, r(160, 460), '#0d0722')) + loop(0, H, 3, many(60, () => `<rect x="${r(0, W)}" y="${r(0, H)}" width="1.5" height="${r(20, 50)}" fill="#8fe9ff" opacity=".35"/>`));
+    },
+    hacker: () => {
+      const r = random(13);
+      const rain = (count) => many(count, () => { const [x, y] = [r(0, W), r(0, H)]; return many(12, (i) => `<text x="${x}" y="${y + i * 22}" opacity="${((i + 1) / 12).toFixed(2)}">${Math.floor(r(0, 9.9))}</text>`); });
+      return fill('#020a04') + `<g fill="#1fae4b" font-family="monospace" font-size="20">${loop(0, H, 34, rain(22))}${loop(0, H, 18, rain(16))}</g>`;
+    },
+    synthwave: () => sky('#1a0b3b', '#5b1a78', '#ff5fa2') + circle(800, 420, 230, '#ffc65c') + `<clipPath id="sun"><circle cx="800" cy="420" r="231"/></clipPath><g clip-path="url(#sun)">${many(6, (i) => `<rect x="560" y="${430 + i * 38}" width="480" height="${6 + i * 3}" fill="#a83a8c"/>`)}</g>` + `<rect y="600" width="1600" height="300" fill="#140830"/>` + many(41, (i) => `<path d="M800 560L${(i - 20) * 240 + 800} 900" stroke="#ff4fd0" stroke-width="2"/>`) + many(9, (i) => `<rect y="${600 + i * i * 4.4}" width="1600" height="2.5" fill="#ff4fd0"/>`) + `<rect y="556" width="1600" height="44" fill="#c4498f"/>`,
+    blueprint: () => tile(200, 200, `<rect width="200" height="200" fill="#1d4e89"/>${many(10, (i) => `<path d="M${i * 20} 0V200M0 ${i * 20}H200" stroke="#fff" stroke-opacity="${i ? 0.12 : 0.4}" stroke-width="${i ? 1 : 2}"/>`)}`) + `<g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3">${circle(200, 260, 120, 'none')}<path d="M40 260h320M200 100v320M1300 560h220v220h-220ZM1300 560l110-110 110 110M1380 780v-110h60v110"/></g>`,
+  };
+
+  function draw(id, still) {
+    const body = SCENES[id]();
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${still ? '' : MOTION}${body}</svg>`;
+  }
+  const moves = (id) => /class="(loop|glow|sway|spin)"/.test(SCENES[id]());
+
+  globalThis.JournalScenes = { draw, moves, ids: Object.keys(SCENES) };
+})();
