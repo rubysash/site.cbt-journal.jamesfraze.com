@@ -40,3 +40,11 @@ Hurdle: none
 - [x] Claude: 3.1.5 check contrast, the download file and the live site (after 3.1.4) (main)
 - [x] Claude: 3.1.7 add a Graffiti theme with made-up tags, group the plain themes, and stop Cloudflare adding its analytics script (main)
 - [ ] Me: 3.1.6 have the counselor read the list of body signs and the feelings each may point to
+
+### 3.2.0 More art in the themes
+Scenes for the themes whose names promise one, and kittens at play instead of the photo the form covered (James, 2026-12-23).
+
+Hurdle: none
+- [x] Claude: 3.2.1 draw a bookshelf, pastel clouds, mint, peaches and lilac, and keep Just colors for the four plain themes
+- [x] Claude: 3.2.2 draw a room of kittens playing, with moving tails and paws
+- [ ] Claude: 3.2.3 check the download file and the live site (after 3.2.1, 3.2.2) (main)

@@ -100,15 +100,6 @@ globalThis.JournalCredits = [
     changes: "Resized, converted to WebP, metadata removed.",
   },
   {
-    theme: "cat",
-    title: "Eirik Newth-A sleeping kitten-02",
-    author: "Eirik Newth",
-    source: "https://commons.wikimedia.org/wiki/File:Eirik_Newth-A_sleeping_kitten-02.jpg",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    changes: "Resized, converted to WebP, metadata removed.",
-  },
-  {
     theme: "rain",
     title: "Raindrops on the Window of a Gondola, With Sun Moon Lake in the Background",
     author: "Jun Jie Yam",

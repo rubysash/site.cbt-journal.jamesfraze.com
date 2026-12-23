@@ -14,12 +14,7 @@
       ['classic', 'Classic (follows your device)'],
       ['contrast-light', 'High contrast light', 'light', '#ffffff', '#ffffff', '#000000', '#0000c8'],
       ['contrast-dark', 'High contrast dark', 'dark', '#000000', '#000000', '#ffffff', '#ffe600'],
-      ['pastel-sky', 'Pastel sky', 'light', '#dfe3fb', '#fcfcff', '#33335a', '#5a4fb0', 'linear-gradient(160deg, #cfe4ff, #e6dcff 50%, #ffdfee)', ROUND, 14],
-      ['mint', 'Mint cream', 'light', '#d8f3e6', '#fafefc', '#1f3d33', '#1b6d54', 'linear-gradient(160deg, #c9f2de, #eefbe9)', ROUND, 14],
-      ['peach', 'Peach sorbet', 'light', '#ffe0cf', '#fffbf8', '#4b2b22', '#a8412c', 'linear-gradient(160deg, #ffd3bd, #ffeed6)', ROUND, 14],
-      ['lilac', 'Soft lilac', 'light', '#ebdff7', '#fdfbff', '#3c2d50', '#7a45a8', 'linear-gradient(160deg, #e0cff5, #f8e6f6)', SERIF, 12],
       ['linen', 'Linen', 'light', '#ece6da', '#fdfbf7', '#37322a', '#6d5638', 'repeating-linear-gradient(0deg, #0000 0 3px, #8a7a5c14 3px 4px), repeating-linear-gradient(90deg, #0000 0 3px, #8a7a5c14 3px 4px)', SERIF, 3],
-      ['library', 'Old library', 'dark', '#26382f', '#1b2822', '#f1eadb', '#dcb67c', 'linear-gradient(160deg, #2f4a3c, #1a251f)', SERIF, 3],
     ],
     Calm: [
       ['ocean', 'Ocean waves', 'light', '#a9cfdb', '#f3fafb', '#173540', '#0b6078', 'photo'],
@@ -56,16 +51,23 @@
       ['citrus', 'Citrus', 'light', '#fff6d1', '#fffef6', '#3a3411', '#9b4400', 'scene', ROUND, 14],
     ],
     Cute: [
-      ['cat', 'Sleepy cat', 'light', '#dccdbb', '#fdf9f4', '#3d3026', '#8a4b22', 'photo', ROUND, 14],
+      ['cat', 'Kittens at play', 'light', '#f9dfcf', '#fdf9f4', '#3d3026', '#8a4b22', 'scene', ROUND, 14],
       ['paws', 'Paw prints', 'light', '#fbeee0', '#fffcf8', '#47311f', '#8f4d20', 'scene', ROUND, 16],
       ['hearts', 'Little hearts', 'light', '#ffe9ef', '#fffafb', '#4c2130', '#b02a55', 'scene', ROUND, 18],
       ['ducks', 'Rubber ducks', 'light', '#bfe8f5', '#fafdff', '#1f3844', '#0f6484', 'scene', ROUND, 18],
+    ],
+    Pastel: [
+      ['pastel-sky', 'Pastel sky', 'light', '#dfe3fb', '#fcfcff', '#33335a', '#5a4fb0', 'scene', ROUND, 14],
+      ['mint', 'Mint cream', 'light', '#d8f3e6', '#fafefc', '#1f3d33', '#1b6d54', 'scene', ROUND, 14],
+      ['peach', 'Peach sorbet', 'light', '#ffe0cf', '#fffbf8', '#4b2b22', '#a8412c', 'scene', ROUND, 14],
+      ['lilac', 'Soft lilac', 'light', '#ebdff7', '#fdfbff', '#3c2d50', '#7a45a8', 'scene', SERIF, 12],
     ],
     Classy: [
       ['morris', 'Vintage wallpaper', 'light', '#8c9a78', '#fbf8ee', '#2e3324', '#5b5a1c', 'photo', SERIF, 4],
       ['lilies', 'Water lilies', 'light', '#9db5b0', '#f7faf8', '#23363a', '#3a5c80', 'photo', SERIF, 6],
       ['fuji', 'Red Fuji', 'light', '#d8cdb2', '#fbf8ef', '#1f2e44', '#23508a', 'photo', SERIF, 4],
       ['deco', 'Navy and gold', 'dark', '#14213d', '#101a31', '#f3ecdc', '#e0bd74', 'scene', SERIF, 2],
+      ['library', 'Old library', 'dark', '#26382f', '#1b2822', '#f1eadb', '#dcb67c', 'scene', SERIF, 3],
     ],
     Music: [
       ['guitar', 'Acoustic guitar', 'dark', '#4a2c18', '#2a1a10', '#f7eadb', '#f2b872', 'photo', SERIF],

@@ -1,5 +1,8 @@
 # Changelog
 
+### v0.4.0 (2026-12-23)
+- UI: 3.2.0 drew scenes for Old library and the four pastel themes, and a moving room of kittens in place of the cat photo.
+
 ### v0.3.0 (2026-12-23)
 - UI: 3.1.0 added 51 themes kept in one cookie, body signs with the feelings they often go with, the friend question, picture credits, and a link to the public source.
 

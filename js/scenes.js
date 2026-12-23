@@ -54,7 +54,88 @@
   const tag = (word, x, y, size, turn, coats) => `<g transform="translate(${x} ${y}) rotate(${turn}) skewX(-10) scale(${size})" fill="none" stroke-linecap="round" stroke-linejoin="round">${coats.map(([color, width]) =>
     `<g stroke="${color}" stroke-width="${width}">${[...word].map((c, i) => `<path transform="translate(${i * 74} ${i % 2 ? 7 : 0})" d="${LETTERS[c]}"/>`).join('')}</g>`).join('')}</g>`;
 
+  // Kittens face the reader. c: fur, d: markings, l: belly and muzzle.
+  const kittenHead = (c, d, l) => `<path d="M-38-14L-36-56L-8-36ZM38-14L36-56L8-36Z" fill="${c}"/><path d="M-32-24L-31-46L-15-35ZM32-24L31-46L15-35Z" fill="#f3a9ad"/><ellipse rx="43" ry="37" fill="${c}"/><path d="M0-36V-20M-12-34L-9-21M12-34L9-21M-42 2L-30 4M42 2L30 4" stroke="${d}" stroke-width="5" stroke-linecap="round"/><ellipse cy="14" rx="20" ry="14" fill="${l}"/><ellipse cx="-17" cy="-3" rx="7" ry="9" fill="#2b2523"/><ellipse cx="17" cy="-3" rx="7" ry="9" fill="#2b2523"/>${circle(-15, -6, 2.6, '#fff')}${circle(19, -6, 2.6, '#fff')}<path d="M-5 7H5L0 13Z" fill="#e5777f"/><path d="M0 13Q-6 21-11 16M0 13Q6 21 11 16M-24 12L-50 8M-24 17L-49 21M24 12L50 8M24 17L49 21" stroke="#5b4a44" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  const tail = (d, c, secs) => `<path class="sway" style="animation-duration:${secs}s" d="${d}" stroke="${c}" stroke-width="15" stroke-linecap="round" fill="none"/>`;
+  const at = (x, y, s, inner, flip = 1) => `<g transform="translate(${x} ${y}) scale(${s * flip} ${s})">${inner}</g>`;
+  const paw = (x, y, l) => `<ellipse cx="${x}" cy="${y}" rx="14" ry="10" fill="${l}"/>`;
+  const sitting = (c, d, l, reach) => tail('M30 92Q86 92 74 30', c, 1.6)
+    + `<path d="M-40 98C-50 30-24 14 0 14S50 30 40 98Z" fill="${c}"/><ellipse cy="66" rx="20" ry="28" fill="${l}"/>${paw(-20, 96, l)}${reach ? '' : paw(20, 96, l)}`
+    + (reach ? `<g class="sway" style="animation-duration:.7s"><path d="M24 50L62 4" stroke="${c}" stroke-width="20" stroke-linecap="round"/>${circle(64, 2, 11, l)}</g>` : '') + kittenHead(c, d, l);
+  const pouncing = (c, d, l) => tail('M78 14Q122-10 106-66', c, 0.8)
+    + `<path d="M-30 66C-30 24 30-26 74-6C104 10 98 66 88 76H56L50 50L4 70Z" fill="${c}"/><path d="M36 2l8 20M54-6l6 20M72-4l2 20" stroke="${d}" stroke-width="6" stroke-linecap="round"/>${paw(74, 76, l)}<path d="M-14 58L-66 70M2 64L-42 80" stroke="${c}" stroke-width="18" stroke-linecap="round"/>${paw(-70, 72, l)}${paw(-44, 82, l)}<g transform="translate(-26 28) rotate(-8)">${kittenHead(c, d, l)}</g>`;
+  const rolling = (c, d, l) => tail('M66 40Q120 50 126 6', c, 1.2)
+    + `<ellipse cx="24" cy="28" rx="66" ry="36" fill="${c}"/><ellipse cx="26" cy="18" rx="44" ry="20" fill="${l}"/>${[[-6, 0.6], [20, 0.8], [52, 0.7], [76, 0.9]].map(([x, t]) => `<g class="sway" style="animation-duration:${t}s"><path d="M${x} 14L${x - 4}-24" stroke="${c}" stroke-width="16" stroke-linecap="round"/>${circle(x - 4, -28, 10, l)}</g>`).join('')}<g transform="translate(-50 26) rotate(-62)">${kittenHead(c, d, l)}</g>`;
+  const yarn = (x, y, s, c, d) => at(x, y, s, `${circle(0, 0, 34, c)}<path d="M-30-14Q0 6 30-14M-34 4Q0 26 33 6M-14-31Q6 0-10 32M10-32Q30 0 12 31" stroke="${d}" stroke-width="3.5" fill="none"/>`);
+  const petal4 = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><ellipse cx="-6" rx="7" ry="5"/><ellipse cx="6" rx="7" ry="5"/><ellipse cy="-6" rx="5" ry="7"/><ellipse cy="6" rx="5" ry="7"/>${circle(0, 0, 2.4, '#fff3c4')}</g>`;
+  const puff = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}">${circle(0, 0, 50, c)}${circle(55, -28, 62, c)}${circle(120, 0, 48, c)}<rect x="-50" width="218" height="50" rx="25"/></g>`;
+
   const SCENES = {
+    cat: () => {
+      const orange = ['#f0a35c', '#cf7a35', '#fff3e2'];
+      const grey = ['#a3a9b3', '#737a86', '#f3f4f6'];
+      const cream = ['#f6e3c6', '#dcbd92', '#fffaf1'];
+      const black = ['#4a4550', '#312d36', '#f1edf3'];
+      const wood = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#c99a6b"/>`;
+      const rope = (x, y, h) => `<rect x="${x}" y="${y}" width="34" height="${h}" fill="#e2c79c"/>` + many(Math.floor(h / 12), (i) => `<path d="M${x} ${y + 8 + i * 12}l34-5" stroke="#c9a877" stroke-width="3"/>`);
+      return fill('#f9dfcf') + many(20, (i) => `<rect x="${i * 80}" width="40" height="660" fill="#f7d6c3"/>`)
+        + '<rect y="640" width="1600" height="260" fill="#d9a878"/><rect y="630" width="1600" height="20" fill="#fff6ee"/>'
+        + many(5, (i) => `<path d="M0 ${690 + i * 48}H1600" stroke="#c89566" stroke-width="3"/>`)
+        + '<ellipse cx="300" cy="815" rx="330" ry="66" fill="#8fc7bd"/><ellipse cx="300" cy="815" rx="280" ry="50" fill="#a9d8cf"/><ellipse cx="1340" cy="805" rx="340" ry="72" fill="#f28f8f"/><ellipse cx="1340" cy="805" rx="285" ry="54" fill="#f8b0a8"/>'
+        // the window, with a kitten on the sill
+        + '<rect x="1225" y="80" width="270" height="290" rx="10" fill="#fff6ee"/><rect x="1243" y="98" width="234" height="254" fill="#bfe6f7"/>' + puff(1290, 170, 0.5, '#fff')
+        + '<path d="M1360 98V352M1243 220H1477" stroke="#fff6ee" stroke-width="10"/><rect x="1205" y="362" width="310" height="22" rx="8" fill="#fff6ee"/>' + at(1420, 262, 1, sitting(...grey))
+        // the cat tree
+        + rope(150, 330, 460) + rope(300, 520, 270) + wood(100, 316, 150, 24) + wood(120, 510, 260, 24) + wood(96, 780, 300, 28)
+        + '<rect x="205" y="534" width="150" height="130" rx="14" fill="#7fb8ae"/><circle cx="280" cy="604" r="50" fill="#3f5f5a"/>' + at(280, 612, 0.82, kittenHead(...black)) + at(172, 218, 1, sitting(...cream))
+        + '<g class="sway" style="animation-duration:1.4s;transform-origin:50% 0"><path d="M362 534V640" stroke="#8a6a4a" stroke-width="3"/><circle cx="362" cy="652" r="15" fill="#ffd24d"/></g>'
+        // playing on the floor
+        + at(230, 726, 1.05, sitting(...orange, true)) + yarn(355, 838, 0.8, '#ef6f8e', '#c94a6b')
+        + at(1300, 560, 1.05, pouncing(...orange)) + '<path d="M1235 700Q1290 740 1240 790T1330 850" stroke="#6f9fe8" stroke-width="4" fill="none"/>' + yarn(1232, 690, 0.9, '#6f9fe8', '#4877c4')
+        + at(1410, 770, 1.05, rolling(...grey));
+    },
+    library: () => {
+      const r = random(20);
+      const spines = ['#7b2f2a', '#2f5446', '#33466b', '#8a6530', '#54365c', '#6b4a33', '#a3823f', '#3d6a6b', '#8c4a35'];
+      return fill('#1d130c') + many(5, (row) => {
+        const floor = 170 + row * 180;
+        let books = '';
+        for (let x = 6; x < W;) {
+          const [w, h] = [r(24, 54), r(108, 150)];
+          if (r(0, 1) < 0.06) { x += r(20, 60); continue; }
+          books += `<rect x="${x}" y="${floor - h}" width="${w}" height="${h}" rx="3" fill="${pick(r, spines)}"/><path d="M${x} ${floor - h + 16}h${w}M${x} ${floor - 18}h${w}" stroke="#d9b56a" stroke-width="3" opacity=".75"/>` + (w > 36 ? `<rect x="${x + w / 2 - 7}" y="${floor - h + 34}" width="14" height="34" rx="2" fill="#d9b56a" opacity=".6"/>` : '');
+          x += w + 2;
+        }
+        return books + `<rect y="${floor}" width="1600" height="16" fill="#5a3a22"/><rect y="${floor}" width="1600" height="4" fill="#7b5231"/>`;
+      }) + [0, 392, 1184, 1576].map((x) => `<rect x="${x}" width="24" height="900" fill="#4c301b"/><rect x="${x}" width="5" height="900" fill="#6d4729"/>`).join('');
+    },
+    'pastel-sky': () => {
+      const r = random(21);
+      const colors = ['#ffffff', '#ffe3f0', '#e9e1ff', '#dff0ff'];
+      const row = (count, low, high) => many(count, (i) => puff(i * (W / count) + r(0, 60), r(50, 850), r(low, high), pick(r, colors)));
+      return sky('#bcd8ff', '#ddd0ff', '#ffd3e6', '#ffe8d6') + `<g fill="none" stroke-width="16" opacity=".8">${['#ffc2cf', '#ffe0b8', '#fff5b8', '#c9f0cf', '#c4dcff', '#dccbff'].map((c, i) => `<circle cx="230" cy="470" r="${215 - i * 16}" stroke="${c}"/>`).join('')}</g>`
+        + `<g opacity=".75">${loop(W, 0, 300, row(6, 0.6, 1))}</g><g opacity=".95">${loop(W, 0, 190, row(6, 0.9, 1.4))}</g>`;
+    },
+    mint: () => {
+      const r = random(22);
+      const leaf = (s, a, c) => `<g transform="rotate(${a}) scale(${s})"><path d="M0 0C14-6 20-14 30-14C38-26 50-24 58-30C74-34 86-20 100 0C86 20 74 34 58 30C50 24 38 26 30 14C20 14 14 6 0 0Z" fill="${c}"/><path d="M4 0H90M28 0l14-14M28 0l14 14M50 0l14-16M50 0l14 16" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/></g>`;
+      const sprig = (x, y, s, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0V-190" stroke="#5fae8b" stroke-width="6" stroke-linecap="round"/>${[0, 1, 2].map((i) => `<g transform="translate(0 ${-50 - i * 55})">${leaf(1 - i * 0.2, -25, pick(r, ['#7fd0a8', '#93dbb6', '#6bc398']))}${leaf(1 - i * 0.2, 205, pick(r, ['#7fd0a8', '#93dbb6', '#6bc398']))}</g>`).join('')}<g transform="translate(0 -185)">${leaf(0.6, -90, '#a5e5c3')}</g></g>`;
+      return sky('#d6f6e6', '#f2fdf0') + many(40, () => circle(r(0, W), r(0, H), r(4, 16), '#fff', 'opacity=".7"')) + many(28, (i) => sprig((i % 7) * 250 + (Math.floor(i / 7) % 2 ? 125 : 10) + r(-25, 25), 190 + Math.floor(i / 7) * 240, r(0.75, 1.1), r(-50, 50)));
+    },
+    peach: () => {
+      const leaf = '<path d="M4-62C30-100 70-96 84-84C70-58 34-52 4-62Z" fill="#9fce8e"/><path d="M0-52Q-2-72 6-82" stroke="#a5714d" stroke-width="7" stroke-linecap="round" fill="none"/>';
+      const shape = 'M0-54C46-82 88-40 78 12C70 56 30 78 0 76C-30 78-70 56-78 12C-88-40-46-82 0-54Z';
+      const whole = (x, y, s, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="${shape}" fill="#ffb08a"/><path d="M0-54C-46-82-88-40-78 12C-72 46-50 64-28 72C-60 30-50-30 0-54Z" fill="#ff9478" opacity=".75"/><path d="M0-52Q26 0 4 60" stroke="#ef8168" stroke-width="4" fill="none"/>${leaf}</g>`;
+      const half = (x, y, s, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="${shape}" fill="#ff9c80"/><path d="${shape}" transform="scale(.88)" fill="#ffdca8"/><ellipse cy="6" rx="32" ry="38" fill="#ffb48f"/><ellipse cy="6" rx="22" ry="29" fill="#a9674a"/><path d="M-8-10q8 16 0 32M8-8q-6 14 2 28" stroke="#7f4a33" stroke-width="3" fill="none"/></g>`;
+      return tile(420, 420, `<rect width="420" height="420" fill="#ffeedd"/>${whole(115, 125, 0.95, -10)}${half(320, 110, 0.7, 18)}${half(110, 325, 0.7, -20)}${whole(315, 325, 0.95, 12)}${circle(215, 215, 8, '#ffc9ad')}${circle(215, 30, 6, '#ffc9ad')}${circle(20, 215, 6, '#ffc9ad')}`);
+    },
+    lilac: () => {
+      const r = random(23);
+      const shades = ['#c3a1e6', '#b48bdd', '#d6bcf0', '#a67bd2', '#e3cff5'];
+      const bloom = (x, y, s, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0V80" stroke="#8fae7f" stroke-width="7"/><path d="M0 60C40 20 90 30 104 60C80 92 30 92 0 60ZM0 60C-40 20-90 30-104 60C-80 92-30 92 0 60Z" fill="#a9c99a"/>${many(46, (i) => { const up = i * 4.6; const wide = 62 * (1 - up / 230); return petal4(r(-wide, wide), 8 - up, r(1, 1.5), pick(r, shades)); })}</g>`;
+      const fall = () => many(26, () => petal4(r(0, W), r(0, H), r(0.6, 1), pick(r, shades)));
+      return sky('#eee2fb', '#fbeef8') + [[150, 330, 1.2, -14], [330, 270, 0.95, 16], [130, 800, 1.15, 12], [330, 760, 1.05, -10], [1270, 290, 1, -16], [1450, 340, 1.2, 12], [1260, 780, 1.1, 10], [1460, 800, 1.15, -12], [600, 260, 1, 8], [1000, 280, 1, -8], [620, 780, 1.1, -6], [990, 800, 1.1, 8]].map((b) => bloom(...b)).join('') + loop(0, H, 70, fall());
+    },
     zen: () => fill('#e6dcc8') + many(24, (i) => `<path d="M0 ${i * 40 + 10}Q400 ${i * 40 - 30} 800 ${i * 40 + 10}T1600 ${i * 40 + 10}" fill="none" stroke="#cfc1a5" stroke-width="5"/>`)
       + [[230, 660, 90], [1390, 250, 110]].map(([x, y, s]) => many(5, (i) => circle(x, y, s + 130 - i * 26, i % 2 ? '#cfc1a5' : '#e6dcc8'))
         + `<ellipse cx="${x}" cy="${y}" rx="${s}" ry="${s * 0.75}" fill="#7d7b74"/><ellipse cx="${x - 14}" cy="${y - 16}" rx="${s * 0.7}" ry="${s * 0.42}" fill="#93918a"/>`).join(''),
