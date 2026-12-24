@@ -125,7 +125,8 @@
     const found = [];
     if (entry.word.trim().length < 3) found.push(['word', 'The file name needs at least 3 characters.']);
     if (entry.date.trim().length < 10) found.push(['date', 'The date is too short.']);
-    if ($('key1').value.length < 8) found.push(['key1', 'The key needs at least 8 characters.']);
+    if ($('key1').value.length < 12) found.push(['key1', 'The key needs at least 12 characters. A short sentence works well.']);
+    if ($('key1').value === $('example').textContent) found.push(['key1', 'That key is the example, which everyone can see. Make up your own.']);
     if ($('key1').value !== $('key2').value) found.push(['key2', 'The two keys do not match.']);
     if (entry.summary.trim().length < 3) found.push(['summary', 'The event summary needs at least 3 characters.']);
     return found;

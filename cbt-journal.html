@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-lOQTTvY22n4I0we+heymAkTdTds4t/ugBc0aCFtSUcs=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-aoD2OZZrZuKClHraAFEwAFLdr1QtGk/yRqTnVAk4OxU='; style-src 'sha256-ul3PH2gHOEw5MBiq40NE1rXndluKQRa5DkOZwDPdU/I='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-lOQTTvY22n4I0we+heymAkTdTds4t/ugBc0aCFtSUcs=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-Y0TjSslzods0ruhWrD9Tge+tYIipuJuAS+MEmfoZ2Ck='; style-src 'sha256-igW8du1PV2IS+Stx6c/p26u7aUUG42iYWLaXngxQBy8='; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CBT Journal: a private, encrypted thought journal</title>
   <style>
@@ -108,6 +108,8 @@ fieldset.plain { --tone: var(--plain); --tone-bg: var(--plain-bg); }
 fieldset.secret { --tone: var(--secret); --tone-bg: var(--secret-bg); }
 legend { padding: 0 0.4rem; border-radius: min(var(--corner), 10px); background: var(--card); color: var(--tone); font-size: 1.1rem; font-weight: 700; }
 fieldset p { margin: 0; color: var(--soft); font-size: 0.9rem; }
+.hard { overflow-wrap: anywhere; }
+fieldset p + p { margin-top: 0.4rem; }
 label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 600; }
 input, textarea {
   width: 100%;
@@ -590,7 +592,7 @@ globalThis.JournalPhotos = {
     <h1>CBT Journal</h1>
     <p>When emotion takes over and your thoughts spiral, look at one event with logic and change how you see it. Then save it as an encrypted file on your own device.</p>
     <p><a href="#about">How it works, how your writing is protected, and how to check that yourself</a></p>
-    <p class="version">Version 5.3, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
+    <p class="version">Version 5.4, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
     <div class="themes">
       <label for="theme">Theme</label>
       <select id="theme" aria-describedby="theme-note"></select>
@@ -628,7 +630,8 @@ globalThis.JournalPhotos = {
 
       <fieldset class="secret">
         <legend>Encryption key</legend>
-        <p>Use a long phrase that you use nowhere else, and keep it safe. Without it, nobody can open the entry, including you.</p>
+        <p>Use a short sentence you can remember, 12 characters or more, like <strong id="example">12 Horse Jumps Every Day!</strong> It is easier to remember than <span class="hard">@)!&amp;U#$:L:F@@#$Forgot</span>, and its length makes it hard to guess. Make up your own, and use it nowhere else.</p>
+        <p>Keep it safe. Without it, nobody can open the entry, including you.</p>
         <label for="key1">Key</label>
         <input id="key1" type="password" autocomplete="off">
         <label for="key2">Verify (to save)</label>
@@ -1869,7 +1872,8 @@ globalThis.JournalCredits = [
     const found = [];
     if (entry.word.trim().length < 3) found.push(['word', 'The file name needs at least 3 characters.']);
     if (entry.date.trim().length < 10) found.push(['date', 'The date is too short.']);
-    if ($('key1').value.length < 8) found.push(['key1', 'The key needs at least 8 characters.']);
+    if ($('key1').value.length < 12) found.push(['key1', 'The key needs at least 12 characters. A short sentence works well.']);
+    if ($('key1').value === $('example').textContent) found.push(['key1', 'That key is the example, which everyone can see. Make up your own.']);
     if ($('key1').value !== $('key2').value) found.push(['key2', 'The two keys do not match.']);
     if (entry.summary.trim().length < 3) found.push(['summary', 'The event summary needs at least 3 characters.']);
     return found;

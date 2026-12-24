@@ -58,8 +58,10 @@ tested this way.
 ## What it cannot protect
 
 - **A lost key.** Nobody can open the entry without it, including us.
-- **A weak key.** Someone who has the file can keep guessing. Use a long phrase
-  that you use nowhere else.
+- **A weak key.** Someone who has the file can keep guessing. New entries need at
+  least 12 characters. A short sentence such as `12 Horse Jumps Every Day!` is
+  easier to remember than `@)!&U#$:L:F@@#$Forgot`, and its length makes it hard
+  to guess. Make up your own: the app refuses that example.
 - **The file name.** It shows the word and date you typed.
 - **An open page.** Close it when you walk away.
 - **An unsafe device.** Keyloggers, screen recorders and some browser extensions

@@ -68,3 +68,9 @@ The README, the page and the download explain the journal and its precautions, a
 Hurdle: none
 - [x] Claude: 3.5.1 review the encryption library and how it is used, and fix what falls short
 - [x] Claude: 3.5.2 explain the purpose, precautions, limits and checks in the README, the page and the download
+
+### 3.6.0 Keys that are strong and easy to remember
+New entries need 12 characters, and the page suggests a sentence (James, 2026-12-23).
+
+Hurdle: none
+- [x] Claude: 3.6.1 raise the minimum to 12, suggest a sentence, and refuse the example itself

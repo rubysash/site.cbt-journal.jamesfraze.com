@@ -85,7 +85,9 @@ have opens empty.
 ## Behavior
 
 - **Save** needs a word and a summary of 3 or more characters, a date of 10 or
-  more, and a key of 8 or more that matches Verify. Chrome and Edge ask where
+  more, and a key of 12 or more that matches Verify (James, 2026-12-23). The
+  example key on the page is refused. Open takes any key, since older entries
+  allowed 8. Chrome and Edge ask where
   to save; other browsers put the file in Downloads.
 - **Open** needs the key typed first. The form changes only after the file
   decrypts.

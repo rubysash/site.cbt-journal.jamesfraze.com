@@ -1,5 +1,8 @@
 # Changelog
 
+### v0.8.0 (2026-12-23)
+- Security: 3.6.0 app version 5.4 needs a key of 12 characters for new entries and suggests a sentence people can remember.
+
 ### v0.7.0 (2026-12-23)
 - Security: 3.5.0 app version 5.3 raises the scrypt cost to 2^17 for new files after a review of the encryption; older files still open.
 - Documentation: 3.5.0 the README, the page and the download explain the journal, its precautions and limits, and how to have an AI check the code.

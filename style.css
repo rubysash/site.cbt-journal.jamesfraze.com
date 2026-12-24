@@ -100,6 +100,8 @@ fieldset.plain { --tone: var(--plain); --tone-bg: var(--plain-bg); }
 fieldset.secret { --tone: var(--secret); --tone-bg: var(--secret-bg); }
 legend { padding: 0 0.4rem; border-radius: min(var(--corner), 10px); background: var(--card); color: var(--tone); font-size: 1.1rem; font-weight: 700; }
 fieldset p { margin: 0; color: var(--soft); font-size: 0.9rem; }
+.hard { overflow-wrap: anywhere; }
+fieldset p + p { margin-top: 0.4rem; }
 label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 600; }
 input, textarea {
   width: 100%;
