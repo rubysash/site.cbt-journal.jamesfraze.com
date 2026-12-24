@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-eb+ZUjGxMQsKK2+71TI2fJos6m+3pvTb3JGX9O5UkbQ=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-T680JIfRrC7IZj3WwA2HT9NrWq61Eaisira+5QPi7h8='; style-src 'sha256-0WaOBbqbUyFMhogm3Th3ewPQM5fdUDT9iCLCtW0WJJg='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-eb+ZUjGxMQsKK2+71TI2fJos6m+3pvTb3JGX9O5UkbQ=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-pQZ619i7ObP/VIEws/LmSc+2wGsK2/eyMONEp/qgxXs='; style-src 'sha256-scR221hqZPwL/IByT9BUjXHoOxFPkgPwbUTVq0cTHHA='; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CBT Journal: a private, encrypted thought journal</title>
   <style>
@@ -140,7 +140,6 @@ label.check { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem;
 .signs legend { font-size: 1rem; }
 #signs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0 1rem; margin-top: 0.5rem; }
 #hints { margin: 0.75rem 0 0; padding-left: 1.25rem; }
-fieldset p.urgent { margin-top: 0.75rem; padding: 0.6rem 0.75rem; border: 2px solid var(--plain); color: var(--ink); font-size: 1rem; }
 #about { margin-bottom: 1rem; scroll-margin-top: 5rem; }
 #about h2 { margin: 1.25rem 0 0; font-size: 1.25rem; }
 #about h2:first-child { margin-top: 0; }
@@ -608,7 +607,7 @@ globalThis.JournalPhotos = {
     <div class="themes">
       <label for="theme">Theme</label>
       <select id="theme"></select>
-      <span class="version">Version 6.0, December 23, 2026</span>
+      <span class="version">Version 6.1, December 23, 2026</span>
     </div>
   </header>
 
@@ -659,7 +658,6 @@ globalThis.JournalPhotos = {
         <legend>How does the feeling show up in my body?</legend>
         <p>Tick what you notice.</p>
         <div id="signs"></div>
-        <p id="urgent" class="urgent" role="status" hidden>Chest pain can be an emergency. If it is new or severe, call 911.</p>
         <ul id="hints" aria-live="polite" hidden></ul>
       </fieldset>
       <label for="body">Anything else</label>
@@ -1790,7 +1788,6 @@ globalThis.JournalCredits = [
       return item;
     }));
     $('hints').hidden = !signs.length;
-    $('urgent').hidden = !chosen.includes('Tight or painful chest');
   }
 
   function buildSigns() {

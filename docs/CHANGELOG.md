@@ -1,5 +1,8 @@
 # Changelog
 
+### v0.10.1 (2026-12-23)
+- UI: 3.12.0 app version 6.1 removes the chest pain warning.
+
 ### v0.10.0 (2026-12-23)
 - UI: 3.11.0 app version 6.0 cuts the wording on the page, in the messages and in the README to short facts.
 

@@ -59,7 +59,6 @@
       return item;
     }));
     $('hints').hidden = !signs.length;
-    $('urgent').hidden = !chosen.includes('Tight or painful chest');
   }
 
   function buildSigns() {

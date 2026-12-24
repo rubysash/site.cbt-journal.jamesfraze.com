@@ -23,7 +23,7 @@ The GitHub repo, the Worker built from main, the domain, and a live check.
 
 Hurdle: none
 - [x] Me: 2.1.1 say go for the GitHub repo and the public site (James, 2026-12-23); the source link in 3.1.4 needs the repo public
-- [ ] Me: 2.1.2 check the quotes before they are public: many say "Unknown", and the Bible verses look like the ESV, whose publisher asks for a copyright notice
+- [x] Me: 2.1.2 check the quotes: closed, they stay as they are (James, 2026-12-23)
 - [x] Claude: 2.1.3 create the repo, push, connect the Worker and check every page live (after 2.1.1) (main)
 
 ## 3.0.0 The journal feels personal and teaches feelings
@@ -104,3 +104,9 @@ Short facts on the page, in the messages and in the README (James, 2026-12-23).
 
 Hurdle: none
 - [x] Claude: 3.11.1 cut the wording everywhere
+
+### 3.12.0 Emotional links only
+The body signs carry no medical warning (James, 2026-12-23).
+
+Hurdle: none
+- [x] Claude: 3.12.1 remove the chest pain warning

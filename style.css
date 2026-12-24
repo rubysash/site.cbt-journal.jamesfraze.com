@@ -132,7 +132,6 @@ label.check { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem;
 .signs legend { font-size: 1rem; }
 #signs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0 1rem; margin-top: 0.5rem; }
 #hints { margin: 0.75rem 0 0; padding-left: 1.25rem; }
-fieldset p.urgent { margin-top: 0.75rem; padding: 0.6rem 0.75rem; border: 2px solid var(--plain); color: var(--ink); font-size: 1rem; }
 #about { margin-bottom: 1rem; scroll-margin-top: 5rem; }
 #about h2 { margin: 1.25rem 0 0; font-size: 1.25rem; }
 #about h2:first-child { margin-top: 0; }

@@ -107,8 +107,8 @@ purpose. Do not add them back (James, 2026-12-23).
 ## Body signs
 
 Ticking a sign shows feelings it often goes with. The wording says "often",
-because a sign is a clue and not a diagnosis. Ticking chest pain also shows when
-to call for emergency help. A renamed sign no longer matches old entries, so
+because a sign is a clue and not a diagnosis. The signs are
+emotional links only, with no medical warnings (James, 2026-12-23). A renamed sign no longer matches old entries, so
 change the feelings freely but keep the sign names.
 
 ## Themes
