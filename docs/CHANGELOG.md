@@ -1,5 +1,9 @@
 # Changelog
 
+### v0.7.0 (2026-12-23)
+- Security: 3.5.0 app version 5.3 raises the scrypt cost to 2^17 for new files after a review of the encryption; older files still open.
+- Documentation: 3.5.0 the README, the page and the download explain the journal, its precautions and limits, and how to have an AI check the code.
+
 ### v0.6.0 (2026-12-23)
 - Security: 3.4.0 app version 5.2 clears the writing and the key when the page is left, turns off browser writing help, and explains shared computers.
 

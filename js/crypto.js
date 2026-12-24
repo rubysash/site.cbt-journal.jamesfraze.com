@@ -4,6 +4,10 @@
 
   const FIELDS = ['word', 'date', 'summary', 'perception', 'signs', 'body', 'reality', 'friend', 'opportunity'];
   const TAG_BYTES = 16;
+  // How much work each guess at a key costs. 2^17 is OWASP's minimum for scrypt.
+  // Files from before version 5.3 and from Python do not say, and used 2^14.
+  const COST = 2 ** 17;
+  const OLD_COST = 2 ** 14;
 
   // code: 'format' (not a journal file) or 'key' (wrong key, or a damaged file).
   class JournalError extends Error {
@@ -23,12 +27,12 @@
     return Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
   }
 
-  async function deriveKey(password, salt, usage) {
-    // Let the page show its message, then hold it for under a second or so. The
+  async function deriveKey(password, salt, cost, usage) {
+    // Let the page show its message, then hold it for a second or a few. The
     // library's own non-blocking call takes several times longer.
     await new Promise((resolve) => setTimeout(resolve, 30));
     const raw = globalThis.scrypt.syncScrypt(
-      new TextEncoder().encode(password), salt, 16384, 8, 1, 32);
+      new TextEncoder().encode(password), salt, cost, 8, 1, 32);
     return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, [usage]);
   }
 
@@ -38,12 +42,13 @@
     for (const name of FIELDS) plain[name] = entry[name];
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const nonce = crypto.getRandomValues(new Uint8Array(16));
-    const key = await deriveKey(password, salt, 'encrypt');
+    const key = await deriveKey(password, salt, COST, 'encrypt');
     const sealed = new Uint8Array(await crypto.subtle.encrypt(
       { name: 'AES-GCM', iv: nonce, tagLength: TAG_BYTES * 8 },
       key, new TextEncoder().encode(JSON.stringify(plain))));
     const split = sealed.length - TAG_BYTES;
     return JSON.stringify({
+      scrypt_n: COST,
       cipher_text: toBase64(sealed.subarray(0, split)),
       salt: toBase64(salt),
       nonce: toBase64(nonce),
@@ -60,6 +65,9 @@
         parts[name] = fromBase64(file[name]);
       }
       if (parts.tag.length !== TAG_BYTES) throw new Error('tag');
+      // Only these two, so a bad file cannot make the browser hang.
+      parts.cost = file.scrypt_n ?? OLD_COST;
+      if (![COST, OLD_COST].includes(parts.cost)) throw new Error('scrypt_n');
       return parts;
     } catch {
       throw new JournalError('format', 'This is not a journal entry file.');
@@ -67,8 +75,8 @@
   }
 
   async function decryptEntry(text, password) {
-    const { cipher_text: cipher, salt, nonce, tag } = parseFile(text);
-    const key = await deriveKey(password, salt, 'decrypt');
+    const { cipher_text: cipher, salt, nonce, tag, cost } = parseFile(text);
+    const key = await deriveKey(password, salt, cost, 'decrypt');
     const sealed = new Uint8Array(cipher.length + TAG_BYTES);
     sealed.set(cipher);
     sealed.set(tag, cipher.length);

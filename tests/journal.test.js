@@ -35,10 +35,12 @@ test('an entry survives a save and an open', async () => {
 
 test('saved files match the format in the spec, checked with other crypto code', async () => {
   const file = JSON.parse(await encryptEntry(ENTRY, KEY));
-  assert.deepEqual(Object.keys(file), ['cipher_text', 'salt', 'nonce', 'tag']);
+  assert.deepEqual(Object.keys(file), ['scrypt_n', 'cipher_text', 'salt', 'nonce', 'tag']);
+  assert.equal(file.scrypt_n, 131072);
+  delete file.scrypt_n;
   const raw = Object.fromEntries(Object.entries(file).map(([k, v]) => [k, Buffer.from(v, 'base64')]));
   assert.deepEqual([raw.salt.length, raw.nonce.length, raw.tag.length], [16, 16, 16]);
-  const opener = createDecipheriv('aes-256-gcm', scryptSync(KEY, raw.salt, 32, { N: 16384, r: 8, p: 1 }), raw.nonce);
+  const opener = createDecipheriv('aes-256-gcm', scryptSync(KEY, raw.salt, 32, { N: 131072, r: 8, p: 1, maxmem: 300e6 }), raw.nonce);
   opener.setAuthTag(raw.tag);
   const plain = Buffer.concat([opener.update(raw.cipher_text), opener.final()]);
   assert.deepEqual(JSON.parse(plain.toString('utf8')), ENTRY);
@@ -58,8 +60,21 @@ test('a wrong key and a changed file are refused', async () => {
 });
 
 test('files that are not journal entries are refused', async () => {
-  for (const text of ['', 'hello', 'null', '[]', '{"salt":"AA=="}']) {
+  const heavy = JSON.stringify({ ...JSON.parse(FIXTURE), scrypt_n: 2 ** 30 });
+  for (const text of ['', 'hello', 'null', '[]', '{"salt":"AA=="}', heavy]) {
     await assert.rejects(decryptEntry(text, KEY), { code: 'format' });
+  }
+});
+
+test('scrypt gives the answers published in RFC 7914', () => {
+  const bytes = (text) => new Uint8Array(Buffer.from(text));
+  for (const [key, salt, n, r, p, start] of [
+    ['', '', 16, 1, 1, '77d6576238657b203b19ca42c18a0497'],
+    ['password', 'NaCl', 1024, 8, 16, 'fdbabe1c9d3472007856e7190d01e9fe'],
+    ['pleaseletmein', 'SodiumChloride', 16384, 8, 1, '7023bdcb3afd7348461c06cd81fd38eb'],
+  ]) {
+    const out = globalThis.scrypt.syncScrypt(bytes(key), bytes(salt), n, r, p, 64);
+    assert.equal(Buffer.from(out).toString('hex').slice(0, 32), start);
   }
 });
 

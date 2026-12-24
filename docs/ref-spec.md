@@ -12,8 +12,8 @@ friend who felt this way (James, 2026-12-23).
 - A person downloads the whole app as one file, `cbt-journal.html`, and runs it
   by opening it in a browser, with no install and no internet connection.
 - Entries are saved to, and opened from, JSON files on their device.
-- Files from the Python program open here. Its version 3.00 opens files saved
-  here too, but shows only the fields it knows.
+- Files from the Python program open here. Since version 5.3 it cannot open files
+  saved here, because their encryption is stronger.
 - The same app runs at cbt-journal.jamesfraze.com.
 
 ## Not goals
@@ -54,20 +54,33 @@ page opened from disk.
 
 The file name is `AES_<date>-<word>.json`, with the date as
 `YYYY-MM-DD_HHMMSSAM` on a 12-hour clock. The file is a JSON object of four
-base64 strings:
+base64 strings and, since version 5.3, one number:
 
 | Key | Value |
 |---|---|
+| `scrypt_n` | The scrypt cost, 131072. Missing in older files, which used 16384. Nothing else is accepted |
 | `cipher_text` | AES-256-GCM output, without the tag |
 | `salt` | 16 random bytes, new for each save |
 | `nonce` | 16 random bytes, new for each save |
 | `tag` | The 16-byte GCM tag. Web Crypto wants it appended to the cipher text |
 
-The AES key is scrypt(password as UTF-8, salt, N=16384, r=8, p=1, 32 bytes).
+The AES key is scrypt(password as UTF-8, salt, N=`scrypt_n`, r=8, p=1, 32 bytes).
 The plain text is a UTF-8 JSON object of strings: `word`, `date`, `summary`,
 `perception`, `reality`, `opportunity`, and since version 5.0 `signs` (the
 ticked body signs, joined by `; `), `body` and `friend`. A field a file does not
 have opens empty.
+
+### Encryption review, 2026-12-23
+
+- scrypt-js 3.0.1 is byte for byte the npm package, has no known advisories,
+  gives the RFC 7914 answers, and matched OpenSSL on random inputs.
+- The Python program's cost, 2^14, was 8 times below OWASP's minimum of 2^17 for
+  r=8, p=1. New files use 2^17. It takes about a second on a computer.
+- A new random salt per save means a new AES key per save, so a nonce can never
+  repeat under one key. The 16-byte nonce is longer than the usual 12, which GCM
+  allows; it was kept so old files open.
+- The tag makes a wrong key or a changed file fail instead of opening as nonsense.
+- Not hidden: the file name, and the rough length of the entry.
 
 ## Behavior
 

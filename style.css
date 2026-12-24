@@ -50,7 +50,7 @@ body {
   color: var(--ink);
   font: 1rem/1.5 var(--font);
 }
-header, footer, #idea { padding: 1rem; border-radius: var(--corner); background: var(--card); }
+header, footer, #idea, #about { padding: 1rem; border-radius: var(--corner); background: var(--card); }
 h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
 header p { margin: 0.4rem 0 0; }
 a { color: var(--action); }
@@ -131,4 +131,11 @@ label.check { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem;
 #signs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0 1rem; margin-top: 0.5rem; }
 #hints { margin: 0.75rem 0 0; padding-left: 1.25rem; }
 fieldset p.urgent { margin-top: 0.75rem; padding: 0.6rem 0.75rem; border: 2px solid var(--plain); color: var(--ink); font-size: 1rem; }
+#about { margin-bottom: 1rem; scroll-margin-top: 5rem; }
+#about h2 { margin: 1.25rem 0 0; font-size: 1.25rem; }
+#about h2:first-child { margin-top: 0; }
+#about p { margin: 0.5rem 0; }
+#about ul { margin: 0.5rem 0; padding-left: 1.25rem; }
+summary { padding: 0.4rem 0; cursor: pointer; font-weight: 600; }
+pre { padding: 0.75rem; border: 1px solid var(--soft); border-radius: min(var(--corner), 10px); background: var(--field); font-size: 0.85rem; white-space: pre-wrap; user-select: all; }
 footer { color: var(--soft); font-size: 0.9rem; }

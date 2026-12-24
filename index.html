@@ -17,13 +17,14 @@
 <body>
   <header>
     <h1>CBT Journal</h1>
-    <p>Work through one event, then save it as an encrypted file on your own device.</p>
+    <p>When emotion takes over and your thoughts spiral, look at one event with logic and change how you see it. Then save it as an encrypted file on your own device.</p>
+    <p><a href="#about">How it works, how your writing is protected, and how to check that yourself</a></p>
     <!-- web-only -->
-    <p><a href="cbt-journal.html" download="cbt-journal-5.2.html">Download the app</a> to use it offline: one file, opened in your browser.</p>
-    <p class="version">Version 5.2, December 23, 2026. The download is the same version.</p>
+    <p><a href="cbt-journal.html" download="cbt-journal-5.3.html">Download the app</a> to use it offline: one file, opened in your browser.</p>
+    <p class="version">Version 5.3, December 23, 2026. The download is the same version.</p>
     <!-- /web-only -->
     <!-- file-only
-    <p class="version">Version 5.2, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
+    <p class="version">Version 5.3, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
     /file-only -->
     <div class="themes">
       <label for="theme">Theme</label>
@@ -62,7 +63,7 @@
 
       <fieldset class="secret">
         <legend>Encryption key</legend>
-        <p>Keep it safe. Without it, nobody can open the entry, including you.</p>
+        <p>Use a long phrase that you use nowhere else, and keep it safe. Without it, nobody can open the entry, including you.</p>
         <label for="key1">Key</label>
         <input id="key1" type="password" autocomplete="off">
         <label for="key2">Verify (to save)</label>
@@ -92,22 +93,72 @@
       <label for="opportunity">Opportunities for improvement: brainstorm</label>
       <textarea id="opportunity" rows="6" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
     </fieldset>
+
+    <section id="about">
+      <h2>About this journal</h2>
+      <p>It is meant to become a habit: one event, one entry, as often as you need it. It is based on cognitive behavioral therapy (CBT), which works with the link between what you think, what you feel and what you do. Writing down an event, your thoughts and feelings, and the facts is a common CBT exercise, often called a thought record.</p>
+      <p>This is a self-help writing tool. It does not replace a counselor. If you might hurt yourself or someone else, call your emergency number now. In the US you can call or text 988.</p>
+
+      <h2>How your writing is protected</h2>
+      <p>Your writing is never sent to us. There is no server that could receive it.</p>
+      <ul>
+        <li><strong>Nothing is sent.</strong> The code has no command that sends data, and a security policy tells the browser to block background connections, form posts and outside scripts.</li>
+        <li><strong>Encrypted on your device.</strong> Entries use AES-256-GCM. Your key goes through scrypt first, which makes each guess at it slow.</li>
+        <li><strong>Nothing is kept.</strong> Unsaved writing is never stored. The only cookie holds your theme.</li>
+        <li><strong>Cleared when you leave.</strong> The Back button shows an empty form.</li>
+        <li><strong>No helpers reading along.</strong> Autofill, spell check and browser writing help are off for your writing. There are no analytics or ads.</li>
+      </ul>
+      <details>
+        <summary>What it cannot protect</summary>
+        <ul>
+          <li>A lost key. Nobody can open the entry without it, including us.</li>
+          <li>A weak key. Someone who has the file can keep guessing.</li>
+          <li>The file name. It shows the word and date you typed.</li>
+          <li>The fact that you visited the site. Its host, Cloudflare, sees your internet address, the page requests and the theme cookie, but not your writing.</li>
+          <li>A changed website. Whoever controls a site can change its code. A downloaded copy never changes.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>If other people use this computer</summary>
+        <p>This page never stores your writing or your key, and clears both when you leave it. Some things are outside its control:</p>
+        <ul>
+          <li>Close the page when you step away. Anyone at the screen can read what is open.</li>
+          <li>If your browser offers to save the key as a password, say no.</li>
+          <li>Your browser history shows that you visited. The saved file's name shows its word and date.</li>
+          <li>Text you copy can stay in the clipboard history.</li>
+          <li>Programs that record the screen or the keyboard, and some browser extensions, can see what you type. Use a device you trust.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Do not just trust us: check, or have an AI check</summary>
+        <ul>
+          <li><strong>Try it with no internet.</strong> Download the app, turn off your connection, then write, save and open an entry.</li>
+          <li><strong>Watch it.</strong> Press F12, open the Network tab, then write and save an entry. On the website, choosing a picture theme loads that picture from the same site. Nothing else should leave.</li>
+          <li><strong>Ask an AI.</strong> <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download the source code</a>, give your AI <code>index.html</code>, <code>_headers</code>, <code>tools/build.js</code> and the files in <code>js</code>, and paste the text below. An AI can be wrong, so ask more than one, or a person who knows web security.</li>
+        </ul>
+        <pre tabindex="0" aria-label="Text to give an AI">Review this journal app as a skeptical security reviewer. Do not trust the
+README or the code comments. Judge only what the code does.
+
+1. Can anything the user types leave the device? Look for fetch, XMLHttpRequest,
+   WebSocket, sendBeacon, forms, image or link addresses built from user text,
+   and changes to the page address.
+2. Is anything the user types stored outside the file they save? Look at
+   cookies, localStorage, sessionStorage and IndexedDB.
+3. Is the encryption used correctly? Check the salt, the nonce, scrypt and
+   AES-GCM in js/crypto.js.
+4. Does the security policy in _headers block what it claims to?
+5. Is there hidden, scrambled or surprising code?
+
+For each answer, quote the file and line that proves it. List every weakness you
+find, and say what you could not check.</pre>
+        <p>The <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com#readme" target="_blank" rel="noopener">README on GitHub</a> says where in the code to check each claim, and how to prove that the download matches the code.</p>
+      </details>
+    </section>
   </main>
 
   <footer>
     <p>A self-help writing tool, not medical care. MIT License, James Fraze.</p>
     <p>See how it works, or run it yourself: <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip" target="_blank" rel="noopener">download all the source code</a> or <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com" target="_blank" rel="noopener">view it on GitHub</a>.</p>
-    <details>
-      <summary>If other people use this computer</summary>
-      <p>This page never stores your writing or your key, and clears both when you leave it. Some things are outside its control:</p>
-      <ul>
-        <li>Close the page when you step away. Anyone at the screen can read what is open.</li>
-        <li>If your browser offers to save the key as a password, say no.</li>
-        <li>Your browser history shows that you visited. The saved file's name shows its word and date.</li>
-        <li>Text you copy can stay in the clipboard history.</li>
-        <li>Programs that record the screen or the keyboard, and some browser extensions, can see what you type. Use a device you trust.</li>
-      </ul>
-    </details>
     <details>
       <summary>Picture credits</summary>
       <ul id="credits"></ul>
