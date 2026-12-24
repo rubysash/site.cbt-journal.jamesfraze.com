@@ -61,7 +61,7 @@ a { color: var(--action); }
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1rem;
+  margin: 1rem 0;
   padding: 0.6rem 1rem;
   border-radius: var(--corner);
   background: var(--card);
@@ -80,8 +80,9 @@ button {
 button.primary { background: var(--action); color: var(--on-action); }
 button:disabled { opacity: 0.5; cursor: default; }
 :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
-#status { min-height: 1rem; margin: 0 0 1rem; padding: 0 1rem 0.5rem; border-radius: var(--corner); overflow-wrap: anywhere; }
-#status:not(:empty) { margin-top: 0.5rem; padding-top: 0.5rem; background: var(--card); }
+/* Inside the bar that stays on screen, so a message is seen from anywhere. */
+#status { flex: 1 0 100%; max-height: 8rem; margin: 0; overflow: auto; overflow-wrap: anywhere; }
+#status:empty { margin-top: -0.5rem; }
 #status[data-kind="error"] { color: var(--plain); }
 #status[data-kind="ok"] { color: var(--secret); }
 #idea { margin: 0 0 1rem; }
@@ -141,3 +142,9 @@ fieldset p.urgent { margin-top: 0.75rem; padding: 0.6rem 0.75rem; border: 2px so
 summary { padding: 0.4rem 0; cursor: pointer; font-weight: 600; }
 pre { padding: 0.75rem; border: 1px solid var(--soft); border-radius: min(var(--corner), 10px); background: var(--field); font-size: 0.85rem; white-space: pre-wrap; user-select: all; }
 #about .small { color: var(--soft); font-size: 0.9rem; }
+input, textarea, select { scroll-margin-top: 9rem; }
+@media (max-width: 30rem) {
+  .controls { gap: 0.4rem; padding: 0.5rem; }
+  .controls button { flex: 1 1 auto; padding: 0 0.2rem; font-size: 0.9rem; }
+  #status { padding: 0 0.5rem; }
+}

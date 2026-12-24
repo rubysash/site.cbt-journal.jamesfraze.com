@@ -9,4 +9,4 @@
 
 # Cloudflare drops .html from addresses, so the download is served here.
 /cbt-journal
-  Content-Disposition: attachment; filename="cbt-journal-5.6.html"
+  Content-Disposition: attachment; filename="cbt-journal-5.7.html"

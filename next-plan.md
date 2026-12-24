@@ -80,3 +80,9 @@ The picture credits looked odd in a block by themselves (James, 2026-12-23).
 
 Hurdle: none
 - [x] Claude: 3.7.1 move the credits, source link and license into the About block
+
+### 3.8.0 Comfortable on a phone
+Checked at six phone and tablet sizes (James, 2026-12-23).
+
+Hurdle: none
+- [x] Claude: 3.8.1 keep the save message on screen and the buttons on one row

@@ -165,7 +165,8 @@
     const entry = readForm();
     const found = problems(entry);
     if (found.length) {
-      say('Not saved. ' + found.map((p) => p[1]).join(' '), 'error');
+      // One at a time, beside the field it is about: phones have no room for a list.
+      say('Not saved. ' + found[0][1], 'error');
       $(found[0][0]).focus();
       return;
     }
@@ -239,6 +240,9 @@
   // Runs when that empty page is shown again.
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) $('date').value = timestamp();
+  });
+  document.addEventListener('input', () => {
+    if ($('status').dataset.kind === 'error') say('');
   });
   $('new').addEventListener('click', () => start({}, 'New entry.'));
   $('sample').addEventListener('click', () => start(SAMPLE, 'Sample questions loaded. Write over them.'));

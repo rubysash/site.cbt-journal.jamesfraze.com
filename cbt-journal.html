@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-lOQTTvY22n4I0we+heymAkTdTds4t/ugBc0aCFtSUcs=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-Y0TjSslzods0ruhWrD9Tge+tYIipuJuAS+MEmfoZ2Ck='; style-src 'sha256-JRVs9etukzRWSfBD8U6clN2fDsglXehh6rTOnFT3eSg='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-lOQTTvY22n4I0we+heymAkTdTds4t/ugBc0aCFtSUcs=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-feeJXMUuSZ7fHsXL4ul5TFgQI+dDPAPqo8gWOPL0vCI='; style-src 'sha256-tV6SGJhJjJu9H7kGemWT+lde9Et14VQ7EzKbPNdpGAg='; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CBT Journal: a private, encrypted thought journal</title>
   <style>
@@ -69,7 +69,7 @@ a { color: var(--action); }
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1rem;
+  margin: 1rem 0;
   padding: 0.6rem 1rem;
   border-radius: var(--corner);
   background: var(--card);
@@ -88,8 +88,9 @@ button {
 button.primary { background: var(--action); color: var(--on-action); }
 button:disabled { opacity: 0.5; cursor: default; }
 :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
-#status { min-height: 1rem; margin: 0 0 1rem; padding: 0 1rem 0.5rem; border-radius: var(--corner); overflow-wrap: anywhere; }
-#status:not(:empty) { margin-top: 0.5rem; padding-top: 0.5rem; background: var(--card); }
+/* Inside the bar that stays on screen, so a message is seen from anywhere. */
+#status { flex: 1 0 100%; max-height: 8rem; margin: 0; overflow: auto; overflow-wrap: anywhere; }
+#status:empty { margin-top: -0.5rem; }
 #status[data-kind="error"] { color: var(--plain); }
 #status[data-kind="ok"] { color: var(--secret); }
 #idea { margin: 0 0 1rem; }
@@ -149,6 +150,12 @@ fieldset p.urgent { margin-top: 0.75rem; padding: 0.6rem 0.75rem; border: 2px so
 summary { padding: 0.4rem 0; cursor: pointer; font-weight: 600; }
 pre { padding: 0.75rem; border: 1px solid var(--soft); border-radius: min(var(--corner), 10px); background: var(--field); font-size: 0.85rem; white-space: pre-wrap; user-select: all; }
 #about .small { color: var(--soft); font-size: 0.9rem; }
+input, textarea, select { scroll-margin-top: 9rem; }
+@media (max-width: 30rem) {
+  .controls { gap: 0.4rem; padding: 0.5rem; }
+  .controls button { flex: 1 1 auto; padding: 0 0.2rem; font-size: 0.9rem; }
+  #status { padding: 0 0.5rem; }
+}
 </style>
   <script>
 globalThis.JournalPhotos = {
@@ -592,7 +599,7 @@ globalThis.JournalPhotos = {
     <h1>CBT Journal</h1>
     <p>When emotion takes over and your thoughts spiral, look at one event with logic and change how you see it. Then save it as an encrypted file on your own device.</p>
     <p><a href="#about">How it works, how your writing is protected, and how to check that yourself</a></p>
-    <p class="version">Version 5.6, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
+    <p class="version">Version 5.7, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
     <div class="themes">
       <label for="theme">Theme</label>
       <select id="theme" aria-describedby="theme-note"></select>
@@ -611,8 +618,8 @@ globalThis.JournalPhotos = {
       <button type="button" id="open">Open</button>
       <button type="button" id="save" class="primary">Save</button>
       <input type="file" id="file" accept=".json,application/json" aria-label="Journal entry file" hidden>
+      <p id="status" role="status"></p>
     </div>
-    <p id="status" role="status"></p>
     <figure id="idea" hidden>
       <blockquote id="idea-text"></blockquote>
       <figcaption id="idea-by"></figcaption>
@@ -1908,7 +1915,8 @@ globalThis.JournalCredits = [
     const entry = readForm();
     const found = problems(entry);
     if (found.length) {
-      say('Not saved. ' + found.map((p) => p[1]).join(' '), 'error');
+      // One at a time, beside the field it is about: phones have no room for a list.
+      say('Not saved. ' + found[0][1], 'error');
       $(found[0][0]).focus();
       return;
     }
@@ -1982,6 +1990,9 @@ globalThis.JournalCredits = [
   // Runs when that empty page is shown again.
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) $('date').value = timestamp();
+  });
+  document.addEventListener('input', () => {
+    if ($('status').dataset.kind === 'error') say('');
   });
   $('new').addEventListener('click', () => start({}, 'New entry.'));
   $('sample').addEventListener('click', () => start(SAMPLE, 'Sample questions loaded. Write over them.'));

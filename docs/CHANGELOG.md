@@ -1,5 +1,8 @@
 # Changelog
 
+### v0.8.3 (2026-12-23)
+- UI: 3.8.0 app version 5.7 keeps save messages on screen and fits the buttons on one row on phones.
+
 ### v0.8.2 (2026-12-23)
 - Fix: 3.7.0 app version 5.6 removes the self-help and crisis paragraph and corrects the example key.
 
