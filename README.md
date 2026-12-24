@@ -30,6 +30,11 @@ own device. Open the file later with the same key to see how your view changed.
 
 There are also guiding questions (Sample), quotes (Ideas) and 51 themes.
 
+Share a theme with a friend: pick it and press Copy theme link. The link holds
+only the theme's name, for example
+https://cbt-journal.jamesfraze.com/?theme=cat or
+https://cbt-journal.jamesfraze.com/?theme=graffiti.
+
 ## How your writing is protected
 
 Your writing is never sent to us. There is no server that could receive it.

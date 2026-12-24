@@ -86,3 +86,9 @@ Checked at six phone and tablet sizes (James, 2026-12-23).
 
 Hurdle: none
 - [x] Claude: 3.8.1 keep the save message on screen and the buttons on one row
+
+### 3.9.0 Share a theme
+A link opens the journal in a chosen theme (James, 2026-12-23).
+
+Hurdle: none
+- [x] Claude: 3.9.1 read the theme from the address, keep the address current, and add a copy button

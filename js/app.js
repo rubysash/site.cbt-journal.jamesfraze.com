@@ -80,7 +80,7 @@
       list.append(...rows.map(([id, name]) => new Option(name, id)));
       $('theme').append(list);
     }
-    const now = themes.parse(document.cookie);
+    const now = themes.choose(document.cookie, location.search);
     $('theme').value = now.id;
     $('motion').checked = !now.still;
     const showMotion = () => { $('motion-row').hidden = !themes.moves(themes.THEMES[$('theme').value]); };
@@ -88,6 +88,8 @@
       const [id, still] = [$('theme').value, !$('motion').checked];
       themes.apply(id, still);
       showMotion();
+      // The address always names the theme on show, so it can be shared or reloaded.
+      if (location.protocol !== 'file:') history.replaceState(null, '', `?theme=${id}`);
       $('theme-note').textContent = themes.save(id, still)
         ? 'Saved. Your theme is kept in a cookie in this browser. The cookie holds the theme and nothing else.'
         : 'This browser did not keep the theme cookie, so the theme goes back to Classic next time.';
@@ -96,6 +98,15 @@
     showMotion();
     $('theme').addEventListener('change', change);
     $('motion').addEventListener('change', change);
+    $('share').addEventListener('click', async () => {
+      const link = themes.link($('theme').value);
+      try {
+        await navigator.clipboard.writeText(link);
+        $('theme-note').textContent = 'Link copied. It holds the theme and nothing else: ' + link;
+      } catch {
+        $('theme-note').textContent = 'Copy this link to share the theme: ' + link;
+      }
+    });
   }
 
   function buildCredits() {

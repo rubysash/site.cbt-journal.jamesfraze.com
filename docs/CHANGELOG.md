@@ -1,5 +1,8 @@
 # Changelog
 
+### v0.9.0 (2026-12-23)
+- UI: 3.9.0 app version 5.8 lets people share a theme with a link.
+
 ### v0.8.3 (2026-12-23)
 - UI: 3.8.0 app version 5.7 keeps save messages on screen and fits the buttons on one row on phones.
 

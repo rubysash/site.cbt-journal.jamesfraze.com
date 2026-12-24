@@ -123,6 +123,9 @@ change the feelings freely but keep the sign names.
   `theme=<name>.still` with movement off. It holds nothing else, and the page
   says so. Like any cookie, the browser sends it to this site's host with each
   page request; nothing reads it there.
+- A theme can be shared as `?theme=<id>`. The link wins over the cookie and is
+  then saved, an unknown name is ignored, and picking a theme updates the
+  address. A link holds nothing but the theme, so never rename an id.
 - Some browsers keep no cookies for a file opened from disk. The page checks,
   and says so if the theme was not kept.
 - The source link points at the GitHub repo, so the repo must stay public.

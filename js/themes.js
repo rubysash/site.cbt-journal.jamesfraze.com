@@ -151,6 +151,13 @@
     const [id, still] = (/(?:^|; )theme=([a-z-]+)(\.still)?(?:;|$)/.exec(cookies) ?? []).slice(1);
     return Object.hasOwn(THEMES, id ?? '') ? { id, still: Boolean(still) } : { id: 'classic', still: false };
   }
+  // A shared link is `?theme=<id>`. It wins over the cookie. Only a known name counts.
+  function choose(cookies, search) {
+    const linked = new URLSearchParams(search).get('theme') ?? '';
+    const kept = parse(cookies);
+    return Object.hasOwn(THEMES, linked) ? { ...kept, id: linked, linked: true } : kept;
+  }
+  const link = (id) => `https://cbt-journal.jamesfraze.com/?theme=${id}`;
   // Returns false when the browser did not keep it, as with a file on disk.
   function save(id, still) {
     const secure = location.protocol === 'https:' ? '; Secure' : '';
@@ -159,9 +166,10 @@
     return document.cookie.includes('theme=') && kept.id === id && kept.still === still;
   }
 
-  globalThis.JournalThemes = { GROUPS, THEMES, colors, contrast, moves, apply, parse, save };
+  globalThis.JournalThemes = { GROUPS, THEMES, colors, contrast, moves, apply, parse, choose, link, save };
   if (globalThis.document) {
-    const { id, still } = parse(document.cookie);
+    const { id, still, linked } = choose(document.cookie, location.search);
     apply(id, still);
+    if (linked) save(id, still);
   }
 })();

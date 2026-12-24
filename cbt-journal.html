@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-lOQTTvY22n4I0we+heymAkTdTds4t/ugBc0aCFtSUcs=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-feeJXMUuSZ7fHsXL4ul5TFgQI+dDPAPqo8gWOPL0vCI='; style-src 'sha256-tV6SGJhJjJu9H7kGemWT+lde9Et14VQ7EzKbPNdpGAg='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-eb+ZUjGxMQsKK2+71TI2fJos6m+3pvTb3JGX9O5UkbQ=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-8ZqLB6BzhTYtOjioaMx/WV4BMI3yS7z6gpDlh+/hcbA='; style-src 'sha256-FSze3V04BLHYNTGhcasW5sWn7kOglgD+h6FfpTJWBb8='; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CBT Journal: a private, encrypted thought journal</title>
   <style>
@@ -134,6 +134,7 @@ select {
 }
 .themes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin-top: 0.75rem; }
 .themes label { margin: 0; }
+#theme-note { overflow-wrap: anywhere; }
 #theme-note, .version { color: var(--soft); font-size: 0.9rem; }
 label.check { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem; margin: 0; font-weight: 400; }
 .check input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--action); }
@@ -578,6 +579,13 @@ globalThis.JournalPhotos = {
     const [id, still] = (/(?:^|; )theme=([a-z-]+)(\.still)?(?:;|$)/.exec(cookies) ?? []).slice(1);
     return Object.hasOwn(THEMES, id ?? '') ? { id, still: Boolean(still) } : { id: 'classic', still: false };
   }
+  // A shared link is `?theme=<id>`. It wins over the cookie. Only a known name counts.
+  function choose(cookies, search) {
+    const linked = new URLSearchParams(search).get('theme') ?? '';
+    const kept = parse(cookies);
+    return Object.hasOwn(THEMES, linked) ? { ...kept, id: linked, linked: true } : kept;
+  }
+  const link = (id) => `https://cbt-journal.jamesfraze.com/?theme=${id}`;
   // Returns false when the browser did not keep it, as with a file on disk.
   function save(id, still) {
     const secure = location.protocol === 'https:' ? '; Secure' : '';
@@ -586,10 +594,11 @@ globalThis.JournalPhotos = {
     return document.cookie.includes('theme=') && kept.id === id && kept.still === still;
   }
 
-  globalThis.JournalThemes = { GROUPS, THEMES, colors, contrast, moves, apply, parse, save };
+  globalThis.JournalThemes = { GROUPS, THEMES, colors, contrast, moves, apply, parse, choose, link, save };
   if (globalThis.document) {
-    const { id, still } = parse(document.cookie);
+    const { id, still, linked } = choose(document.cookie, location.search);
     apply(id, still);
+    if (linked) save(id, still);
   }
 })();
 </script>
@@ -599,10 +608,11 @@ globalThis.JournalPhotos = {
     <h1>CBT Journal</h1>
     <p>When emotion takes over and your thoughts spiral, look at one event with logic and change how you see it. Then save it as an encrypted file on your own device.</p>
     <p><a href="#about">How it works, how your writing is protected, and how to check that yourself</a></p>
-    <p class="version">Version 5.7, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
+    <p class="version">Version 5.8, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
     <div class="themes">
       <label for="theme">Theme</label>
       <select id="theme" aria-describedby="theme-note"></select>
+      <button type="button" id="share">Copy theme link</button>
       <label id="motion-row" class="check" hidden><input type="checkbox" id="motion"> Moving background</label>
     </div>
     <p id="theme-note" role="status">Your theme is saved in a cookie in this browser. The cookie holds the theme and nothing else.</p>
@@ -1830,7 +1840,7 @@ globalThis.JournalCredits = [
       list.append(...rows.map(([id, name]) => new Option(name, id)));
       $('theme').append(list);
     }
-    const now = themes.parse(document.cookie);
+    const now = themes.choose(document.cookie, location.search);
     $('theme').value = now.id;
     $('motion').checked = !now.still;
     const showMotion = () => { $('motion-row').hidden = !themes.moves(themes.THEMES[$('theme').value]); };
@@ -1838,6 +1848,8 @@ globalThis.JournalCredits = [
       const [id, still] = [$('theme').value, !$('motion').checked];
       themes.apply(id, still);
       showMotion();
+      // The address always names the theme on show, so it can be shared or reloaded.
+      if (location.protocol !== 'file:') history.replaceState(null, '', `?theme=${id}`);
       $('theme-note').textContent = themes.save(id, still)
         ? 'Saved. Your theme is kept in a cookie in this browser. The cookie holds the theme and nothing else.'
         : 'This browser did not keep the theme cookie, so the theme goes back to Classic next time.';
@@ -1846,6 +1858,15 @@ globalThis.JournalCredits = [
     showMotion();
     $('theme').addEventListener('change', change);
     $('motion').addEventListener('change', change);
+    $('share').addEventListener('click', async () => {
+      const link = themes.link($('theme').value);
+      try {
+        await navigator.clipboard.writeText(link);
+        $('theme-note').textContent = 'Link copied. It holds the theme and nothing else: ' + link;
+      } catch {
+        $('theme-note').textContent = 'Copy this link to share the theme: ' + link;
+      }
+    });
   }
 
   function buildCredits() {

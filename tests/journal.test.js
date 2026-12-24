@@ -113,6 +113,15 @@ test('the theme cookie is read safely', () => {
   }
 });
 
+test('a shared theme link works, and only for a theme that exists', () => {
+  const { choose, link, THEMES } = globalThis.JournalThemes;
+  for (const id of Object.keys(THEMES)) assert.equal(choose('theme=ocean', new URL(link(id)).search).id, id);
+  assert.deepEqual(choose('theme=ocean.still', '?theme=cat'), { id: 'cat', still: true, linked: true });
+  for (const bad of ['', '?theme=', '?theme=nope', '?theme=constructor', '?theme=<b>', '?other=cat']) {
+    assert.deepEqual(choose('theme=ocean', bad), { id: 'ocean', still: false });
+  }
+});
+
 test('the signs can be stored as one line and read back', () => {
   const signs = globalThis.JournalSigns.map(([sign]) => sign);
   assert.equal(new Set(signs).size, signs.length);
