@@ -13,10 +13,6 @@ between what you think, what you feel and what you do. Writing down an event, th
 thoughts and feelings it set off, and the facts is a common CBT exercise, often
 called a thought record.
 
-This is a self-help writing tool. It is not therapy, a diagnosis or medical
-care, and it does not replace a counselor. If you might hurt yourself or someone
-else, call your emergency number now. In the US you can call or text 988.
-
 ## What it does
 
 Each entry walks you through one event:
@@ -59,7 +55,7 @@ tested this way.
 
 - **A lost key.** Nobody can open the entry without it, including us.
 - **A weak key.** Someone who has the file can keep guessing. New entries need at
-  least 12 characters. A short sentence such as `12 Horse Jumps Every Day!` is
+  least 12 characters. A short sentence such as `12 Horses Jump Every Day!` is
   easier to remember than `@)!&U#$:L:F@@#$Forgot`, and its length makes it hard
   to guess. Make up your own: the app refuses that example.
 - **The file name.** It shows the word and date you typed.

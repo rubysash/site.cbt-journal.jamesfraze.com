@@ -95,6 +95,11 @@ have opens empty.
   shows a random quote.
 - New, Sample, Open and closing the page warn when there is unsaved writing.
 
+## Wording
+
+The page and the README carry no self-help disclaimer and no crisis line, on
+purpose. Do not add them back (James, 2026-12-23).
+
 ## Body signs
 
 Ticking a sign shows feelings it often goes with. The wording says "often",
