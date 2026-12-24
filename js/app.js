@@ -101,8 +101,8 @@
   function buildCredits() {
     $('credits').append(...globalThis.JournalCredits.map((c) => {
       const item = element('li', `${globalThis.JournalThemes.THEMES[c.theme].name}: `);
-      item.append(element('a', c.title, { href: c.source }), ` by ${c.author}, `,
-        element('a', c.licence, { href: c.licenceUrl }), `. ${c.changes}`);
+      item.append(element('a', c.title, { href: c.source, target: '_blank', rel: 'noopener' }), ` by ${c.author}, `,
+        element('a', c.licence, { href: c.licenceUrl, target: '_blank', rel: 'noopener' }), `. ${c.changes}`);
       return item;
     }));
   }
@@ -228,6 +228,17 @@
   }
 
   for (const name of FIELDS) $(name).addEventListener('input', () => { edits += 1; });
+  // Browsers keep a left page in memory, and Back would show the writing again.
+  window.addEventListener('pagehide', () => {
+    fillForm({});
+    $('key1').value = '';
+    $('key2').value = '';
+    say('');
+  });
+  // Runs when that empty page is shown again.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) $('date').value = timestamp();
+  });
   $('new').addEventListener('click', () => start({}, 'New entry.'));
   $('sample').addEventListener('click', () => start(SAMPLE, 'Sample questions loaded. Write over them.'));
   $('ideas').addEventListener('click', showIdea);

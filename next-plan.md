@@ -54,3 +54,10 @@ The version shows on the site, in the downloaded copy and in its file name (Jame
 
 Hurdle: none
 - [x] Claude: 3.3.1 show the version in all three places, with a test that they match
+
+### 3.4.0 Nothing typed is left behind
+Someone else at the same computer cannot get the writing back from the browser (James, 2026-12-23).
+
+Hurdle: none
+- [x] Claude: 3.4.1 test what Chrome, Edge and Firefox keep on disk and behind the Back button
+- [x] Claude: 3.4.2 clear the form and key on leaving, and explain what the page cannot control

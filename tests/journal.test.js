@@ -117,6 +117,16 @@ test('the page, the download and its file name all give one version', () => {
   assert.match(built, /This is a downloaded copy/);
 });
 
+test('no browser may remember what is typed', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const boxes = page.match(/<(input|textarea) [^>]*>/g).filter((box) => !/type="(file|checkbox)"/.test(box));
+  assert.equal(boxes.length, 10);
+  for (const box of boxes) {
+    assert.match(box, /autocomplete="off"/, box);
+    if (!box.includes('type="password"')) assert.match(box, /spellcheck="false" writingsuggestions="false"/, box);
+  }
+});
+
 test('cbt-journal.html is up to date (run node tools/build.js)', () => {
   const built = fs.readFileSync(path.join(ROOT, 'cbt-journal.html'), 'utf8').replace(/\r\n/g, '\n');
   assert.equal(built, require('../tools/build.js').build());

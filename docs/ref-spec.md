@@ -137,6 +137,15 @@ so it links to the site. The app's version is separate from the changelog's.
   does not change once saved.
 - `_headers` sends `no-transform`, so Cloudflare does not add its analytics
   script to the hosted page.
+- Leaving the page clears every field and the key, so Back shows an empty form.
+  Links open in a new tab, so following one does not clear it.
+- Checked 2026-12-23 by typing a marker, killing the browser, and searching its
+  whole profile: Chrome, Edge and Firefox wrote an unprotected box to their session file,
+  and nothing from this form. `autocomplete="off"` is what does that, so every
+  field that holds writing must have it.
+- Out of reach: memory while the page is open, the system's swap and sleep files,
+  clipboard history, screen or keyboard recorders. The page lists what matters
+  under "If other people use this computer".
 - A browser extension allowed on the page can read what is typed.
 
 ## Limits

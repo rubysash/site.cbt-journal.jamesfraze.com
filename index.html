@@ -19,11 +19,11 @@
     <h1>CBT Journal</h1>
     <p>Work through one event, then save it as an encrypted file on your own device.</p>
     <!-- web-only -->
-    <p><a href="cbt-journal.html" download="cbt-journal-5.1.html">Download the app</a> to use it offline: one file, opened in your browser.</p>
-    <p class="version">Version 5.1, December 23, 2026. The download is the same version.</p>
+    <p><a href="cbt-journal.html" download="cbt-journal-5.2.html">Download the app</a> to use it offline: one file, opened in your browser.</p>
+    <p class="version">Version 5.2, December 23, 2026. The download is the same version.</p>
     <!-- /web-only -->
     <!-- file-only
-    <p class="version">Version 5.1, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/">See the newest version</a>.</p>
+    <p class="version">Version 5.2, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
     /file-only -->
     <div class="themes">
       <label for="theme">Theme</label>
@@ -55,9 +55,9 @@
         <legend>Not encrypted</legend>
         <p>These become the file name. Anyone who sees the file can read them.</p>
         <label for="word">File name</label>
-        <input id="word" autocomplete="off" spellcheck="false">
+        <input id="word" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false">
         <label for="date">Date</label>
-        <input id="date" autocomplete="off" spellcheck="false">
+        <input id="date" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false">
       </fieldset>
 
       <fieldset class="secret">
@@ -73,9 +73,9 @@
     <fieldset class="secret">
       <legend>Encrypted</legend>
       <label for="summary">Event summary</label>
-      <input id="summary" autocomplete="off" spellcheck="false">
+      <input id="summary" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false">
       <label for="perception">My perceptions and feelings: my point of view</label>
-      <textarea id="perception" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="perception" rows="6" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
       <fieldset class="signs">
         <legend>How does the feeling show up in my body?</legend>
         <p>Tick what you notice. Each one shows feelings it often goes with, to help you name yours.</p>
@@ -84,19 +84,30 @@
         <ul id="hints" aria-live="polite" hidden></ul>
       </fieldset>
       <label for="body">Anything else in my body, and what feeling it might be</label>
-      <textarea id="body" rows="3" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="body" rows="3" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
       <label for="reality">Objective, verifiable facts: an outsider's view</label>
-      <textarea id="reality" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="reality" rows="6" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
       <label for="friend">If a friend came to me with this feeling, what would I tell them?</label>
-      <textarea id="friend" rows="4" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="friend" rows="4" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
       <label for="opportunity">Opportunities for improvement: brainstorm</label>
-      <textarea id="opportunity" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="opportunity" rows="6" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
     </fieldset>
   </main>
 
   <footer>
     <p>A self-help writing tool, not medical care. MIT License, James Fraze.</p>
-    <p>See how it works, or run it yourself: <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip">download all the source code</a> or <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com">view it on GitHub</a>.</p>
+    <p>See how it works, or run it yourself: <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip" target="_blank" rel="noopener">download all the source code</a> or <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com" target="_blank" rel="noopener">view it on GitHub</a>.</p>
+    <details>
+      <summary>If other people use this computer</summary>
+      <p>This page never stores your writing or your key, and clears both when you leave it. Some things are outside its control:</p>
+      <ul>
+        <li>Close the page when you step away. Anyone at the screen can read what is open.</li>
+        <li>If your browser offers to save the key as a password, say no.</li>
+        <li>Your browser history shows that you visited. The saved file's name shows its word and date.</li>
+        <li>Text you copy can stay in the clipboard history.</li>
+        <li>Programs that record the screen or the keyboard, and some browser extensions, can see what you type. Use a device you trust.</li>
+      </ul>
+    </details>
     <details>
       <summary>Picture credits</summary>
       <ul id="credits"></ul>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-lOQTTvY22n4I0we+heymAkTdTds4t/ugBc0aCFtSUcs=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-eCJR7vhDrMLzdxQ/ViQkHhZw5wvzy9TYcDoXfJ/2NIY=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-/VIxi9EhwkV/uv4f+DYwW2KcLI3iDIbJ/x7jj2nod10='; style-src 'sha256-/b4fbSqv1z+2g3NiieRYR6SywFEgzLd7fHQGNEhamR4='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-lOQTTvY22n4I0we+heymAkTdTds4t/ugBc0aCFtSUcs=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-eCJR7vhDrMLzdxQ/ViQkHhZw5wvzy9TYcDoXfJ/2NIY=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-aoD2OZZrZuKClHraAFEwAFLdr1QtGk/yRqTnVAk4OxU='; style-src 'sha256-/b4fbSqv1z+2g3NiieRYR6SywFEgzLd7fHQGNEhamR4='; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CBT Journal: a private, encrypted thought journal</title>
   <style>
@@ -582,7 +582,7 @@ globalThis.JournalPhotos = {
   <header>
     <h1>CBT Journal</h1>
     <p>Work through one event, then save it as an encrypted file on your own device.</p>
-    <p class="version">Version 5.1, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/">See the newest version</a>.</p>
+    <p class="version">Version 5.2, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
     <div class="themes">
       <label for="theme">Theme</label>
       <select id="theme" aria-describedby="theme-note"></select>
@@ -613,9 +613,9 @@ globalThis.JournalPhotos = {
         <legend>Not encrypted</legend>
         <p>These become the file name. Anyone who sees the file can read them.</p>
         <label for="word">File name</label>
-        <input id="word" autocomplete="off" spellcheck="false">
+        <input id="word" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false">
         <label for="date">Date</label>
-        <input id="date" autocomplete="off" spellcheck="false">
+        <input id="date" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false">
       </fieldset>
 
       <fieldset class="secret">
@@ -631,9 +631,9 @@ globalThis.JournalPhotos = {
     <fieldset class="secret">
       <legend>Encrypted</legend>
       <label for="summary">Event summary</label>
-      <input id="summary" autocomplete="off" spellcheck="false">
+      <input id="summary" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false">
       <label for="perception">My perceptions and feelings: my point of view</label>
-      <textarea id="perception" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="perception" rows="6" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
       <fieldset class="signs">
         <legend>How does the feeling show up in my body?</legend>
         <p>Tick what you notice. Each one shows feelings it often goes with, to help you name yours.</p>
@@ -642,19 +642,30 @@ globalThis.JournalPhotos = {
         <ul id="hints" aria-live="polite" hidden></ul>
       </fieldset>
       <label for="body">Anything else in my body, and what feeling it might be</label>
-      <textarea id="body" rows="3" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="body" rows="3" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
       <label for="reality">Objective, verifiable facts: an outsider's view</label>
-      <textarea id="reality" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="reality" rows="6" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
       <label for="friend">If a friend came to me with this feeling, what would I tell them?</label>
-      <textarea id="friend" rows="4" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="friend" rows="4" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
       <label for="opportunity">Opportunities for improvement: brainstorm</label>
-      <textarea id="opportunity" rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="opportunity" rows="6" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
     </fieldset>
   </main>
 
   <footer>
     <p>A self-help writing tool, not medical care. MIT License, James Fraze.</p>
-    <p>See how it works, or run it yourself: <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip">download all the source code</a> or <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com">view it on GitHub</a>.</p>
+    <p>See how it works, or run it yourself: <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip" target="_blank" rel="noopener">download all the source code</a> or <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com" target="_blank" rel="noopener">view it on GitHub</a>.</p>
+    <details>
+      <summary>If other people use this computer</summary>
+      <p>This page never stores your writing or your key, and clears both when you leave it. Some things are outside its control:</p>
+      <ul>
+        <li>Close the page when you step away. Anyone at the screen can read what is open.</li>
+        <li>If your browser offers to save the key as a password, say no.</li>
+        <li>Your browser history shows that you visited. The saved file's name shows its word and date.</li>
+        <li>Text you copy can stay in the clipboard history.</li>
+        <li>Programs that record the screen or the keyboard, and some browser extensions, can see what you type. Use a device you trust.</li>
+      </ul>
+    </details>
     <details>
       <summary>Picture credits</summary>
       <ul id="credits"></ul>
@@ -1768,8 +1779,8 @@ globalThis.JournalCredits = [
   function buildCredits() {
     $('credits').append(...globalThis.JournalCredits.map((c) => {
       const item = element('li', `${globalThis.JournalThemes.THEMES[c.theme].name}: `);
-      item.append(element('a', c.title, { href: c.source }), ` by ${c.author}, `,
-        element('a', c.licence, { href: c.licenceUrl }), `. ${c.changes}`);
+      item.append(element('a', c.title, { href: c.source, target: '_blank', rel: 'noopener' }), ` by ${c.author}, `,
+        element('a', c.licence, { href: c.licenceUrl, target: '_blank', rel: 'noopener' }), `. ${c.changes}`);
       return item;
     }));
   }
@@ -1895,6 +1906,17 @@ globalThis.JournalCredits = [
   }
 
   for (const name of FIELDS) $(name).addEventListener('input', () => { edits += 1; });
+  // Browsers keep a left page in memory, and Back would show the writing again.
+  window.addEventListener('pagehide', () => {
+    fillForm({});
+    $('key1').value = '';
+    $('key2').value = '';
+    say('');
+  });
+  // Runs when that empty page is shown again.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) $('date').value = timestamp();
+  });
   $('new').addEventListener('click', () => start({}, 'New entry.'));
   $('sample').addEventListener('click', () => start(SAMPLE, 'Sample questions loaded. Write over them.'));
   $('ideas').addEventListener('click', showIdea);

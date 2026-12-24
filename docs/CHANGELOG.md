@@ -1,5 +1,8 @@
 # Changelog
 
+### v0.6.0 (2026-12-23)
+- Security: 3.4.0 app version 5.2 clears the writing and the key when the page is left, turns off browser writing help, and explains shared computers.
+
 ### v0.5.0 (2026-12-23)
 - UI: 3.3.0 app version 5.1 shows its version and date on the site, in the downloaded copy and in the download's file name.
 
