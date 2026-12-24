@@ -1,5 +1,8 @@
 # Changelog
 
+### v0.8.1 (2026-12-23)
+- UI: 3.7.0 app version 5.5 moves the picture credits, source link and license into the About block.
+
 ### v0.8.0 (2026-12-23)
 - Security: 3.6.0 app version 5.4 needs a key of 12 characters for new entries and suggests a sentence people can remember.
 

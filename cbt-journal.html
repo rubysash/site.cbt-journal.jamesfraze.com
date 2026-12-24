@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-lOQTTvY22n4I0we+heymAkTdTds4t/ugBc0aCFtSUcs=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-Y0TjSslzods0ruhWrD9Tge+tYIipuJuAS+MEmfoZ2Ck='; style-src 'sha256-igW8du1PV2IS+Stx6c/p26u7aUUG42iYWLaXngxQBy8='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-lOQTTvY22n4I0we+heymAkTdTds4t/ugBc0aCFtSUcs=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-Y0TjSslzods0ruhWrD9Tge+tYIipuJuAS+MEmfoZ2Ck='; style-src 'sha256-JRVs9etukzRWSfBD8U6clN2fDsglXehh6rTOnFT3eSg='; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CBT Journal: a private, encrypted thought journal</title>
   <style>
@@ -58,7 +58,7 @@ body {
   color: var(--ink);
   font: 1rem/1.5 var(--font);
 }
-header, footer, #idea, #about { padding: 1rem; border-radius: var(--corner); background: var(--card); }
+header, #idea, #about { padding: 1rem; border-radius: var(--corner); background: var(--card); }
 h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
 header p { margin: 0.4rem 0 0; }
 a { color: var(--action); }
@@ -148,7 +148,7 @@ fieldset p.urgent { margin-top: 0.75rem; padding: 0.6rem 0.75rem; border: 2px so
 #about ul { margin: 0.5rem 0; padding-left: 1.25rem; }
 summary { padding: 0.4rem 0; cursor: pointer; font-weight: 600; }
 pre { padding: 0.75rem; border: 1px solid var(--soft); border-radius: min(var(--corner), 10px); background: var(--field); font-size: 0.85rem; white-space: pre-wrap; user-select: all; }
-footer { color: var(--soft); font-size: 0.9rem; }
+#about .small { color: var(--soft); font-size: 0.9rem; }
 </style>
   <script>
 globalThis.JournalPhotos = {
@@ -592,7 +592,7 @@ globalThis.JournalPhotos = {
     <h1>CBT Journal</h1>
     <p>When emotion takes over and your thoughts spiral, look at one event with logic and change how you see it. Then save it as an encrypted file on your own device.</p>
     <p><a href="#about">How it works, how your writing is protected, and how to check that yourself</a></p>
-    <p class="version">Version 5.4, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
+    <p class="version">Version 5.5, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
     <div class="themes">
       <label for="theme">Theme</label>
       <select id="theme" aria-describedby="theme-note"></select>
@@ -721,17 +721,14 @@ For each answer, quote the file and line that proves it. List every weakness you
 find, and say what you could not check.</pre>
         <p>The <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com#readme" target="_blank" rel="noopener">README on GitHub</a> says where in the code to check each claim, and how to prove that the download matches the code.</p>
       </details>
+      <details>
+        <summary>Picture credits</summary>
+        <ul id="credits"></ul>
+      </details>
+      <p>See how it works, or run it yourself: <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip" target="_blank" rel="noopener">download all the source code</a> or <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com" target="_blank" rel="noopener">view it on GitHub</a>.</p>
+      <p class="small">MIT License, James Fraze.</p>
     </section>
   </main>
-
-  <footer>
-    <p>A self-help writing tool, not medical care. MIT License, James Fraze.</p>
-    <p>See how it works, or run it yourself: <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip" target="_blank" rel="noopener">download all the source code</a> or <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com" target="_blank" rel="noopener">view it on GitHub</a>.</p>
-    <details>
-      <summary>Picture credits</summary>
-      <ul id="credits"></ul>
-    </details>
-  </footer>
 
   <script>
 /* scrypt-js 3.0.1

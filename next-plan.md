@@ -74,3 +74,9 @@ New entries need 12 characters, and the page suggests a sentence (James, 2026-12
 
 Hurdle: none
 - [x] Claude: 3.6.1 raise the minimum to 12, suggest a sentence, and refuse the example itself
+
+### 3.7.0 One block at the end of the page
+The picture credits looked odd in a block by themselves (James, 2026-12-23).
+
+Hurdle: none
+- [x] Claude: 3.7.1 move the credits, source link and license into the About block
