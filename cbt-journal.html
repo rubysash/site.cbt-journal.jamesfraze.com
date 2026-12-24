@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-eb+ZUjGxMQsKK2+71TI2fJos6m+3pvTb3JGX9O5UkbQ=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-8ZqLB6BzhTYtOjioaMx/WV4BMI3yS7z6gpDlh+/hcbA='; style-src 'sha256-FSze3V04BLHYNTGhcasW5sWn7kOglgD+h6FfpTJWBb8='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QUiavpTL17oTyGfpsrlh+ksBRr1zmEIK+qef0IEw+w=' 'sha256-6DkPwdCNdm5ZVR8hv8+c+jA69XzN5MKxyJO00FdOaNc=' 'sha256-eb+ZUjGxMQsKK2+71TI2fJos6m+3pvTb3JGX9O5UkbQ=' 'sha256-KEsVZCRg4+/oJnQd+h1HAAvlYjNceSSIIIXznJj/Hso=' 'sha256-KY+WEywgqPEmdNkI7Ubtg4DMipWTl5QbYff4Tx3LG/E=' 'sha256-+oOR4JX8uvh75QRQgTTC9Q7OJMwC3QluRQ6Ff5iDx/c=' 'sha256-J028qK0szta2yIOFdkDURTIcU+lTU7zN8zxGowTj7ao=' 'sha256-ojKZQwAHbdSK7olmqlibMg8DoGrIYxdHQoXoUzkoTo4=' 'sha256-T680JIfRrC7IZj3WwA2HT9NrWq61Eaisira+5QPi7h8='; style-src 'sha256-0WaOBbqbUyFMhogm3Th3ewPQM5fdUDT9iCLCtW0WJJg='; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CBT Journal: a private, encrypted thought journal</title>
   <style>
@@ -109,8 +109,6 @@ fieldset.plain { --tone: var(--plain); --tone-bg: var(--plain-bg); }
 fieldset.secret { --tone: var(--secret); --tone-bg: var(--secret-bg); }
 legend { padding: 0 0.4rem; border-radius: min(var(--corner), 10px); background: var(--card); color: var(--tone); font-size: 1.1rem; font-weight: 700; }
 fieldset p { margin: 0; color: var(--soft); font-size: 0.9rem; }
-.hard { overflow-wrap: anywhere; }
-fieldset p + p { margin-top: 0.4rem; }
 label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 600; }
 input, textarea {
   width: 100%;
@@ -610,7 +608,7 @@ globalThis.JournalPhotos = {
     <div class="themes">
       <label for="theme">Theme</label>
       <select id="theme"></select>
-      <span class="version">Version 5.9, December 23, 2026</span>
+      <span class="version">Version 6.0, December 23, 2026</span>
     </div>
   </header>
 
@@ -634,7 +632,7 @@ globalThis.JournalPhotos = {
     <div class="pair">
       <fieldset class="plain">
         <legend>Not encrypted</legend>
-        <p>These become the file name. Anyone who sees the file can read them.</p>
+        <p>Anyone can read the file name.</p>
         <label for="word">File name</label>
         <input id="word" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false">
         <label for="date">Date</label>
@@ -643,8 +641,7 @@ globalThis.JournalPhotos = {
 
       <fieldset class="secret">
         <legend>Encryption key</legend>
-        <p>Use a short sentence you can remember, 12 characters or more, like <strong id="example">12 Horses Jump Every Day!</strong> It is easier to remember than <span class="hard">@)!&amp;U#$:L:F@@#$Forgot</span>, and its length makes it hard to guess. Make up your own, and use it nowhere else.</p>
-        <p>Keep it safe. Without it, nobody can open the entry, including you.</p>
+        <p>12 characters or more, like <strong id="example">12 Horses Jump Every Day!</strong> If you lose it, the entry is gone.</p>
         <label for="key1">Key</label>
         <input id="key1" type="password" autocomplete="off">
         <label for="key2">Verify (to save)</label>
@@ -660,12 +657,12 @@ globalThis.JournalPhotos = {
       <textarea id="perception" rows="6" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
       <fieldset class="signs">
         <legend>How does the feeling show up in my body?</legend>
-        <p>Tick what you notice. Each one shows feelings it often goes with, to help you name yours.</p>
+        <p>Tick what you notice.</p>
         <div id="signs"></div>
-        <p id="urgent" class="urgent" role="status" hidden>Chest pain can be a medical emergency. If it is new, strong, spreading, or comes with trouble breathing or fainting, call your emergency number now (911 in the US).</p>
+        <p id="urgent" class="urgent" role="status" hidden>Chest pain can be an emergency. If it is new or severe, call 911.</p>
         <ul id="hints" aria-live="polite" hidden></ul>
       </fieldset>
-      <label for="body">Anything else in my body, and what feeling it might be</label>
+      <label for="body">Anything else</label>
       <textarea id="body" rows="3" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
       <label for="reality">Objective, verifiable facts: an outsider's view</label>
       <textarea id="reality" rows="6" autocomplete="off" spellcheck="false" writingsuggestions="false" data-gramm="false"></textarea>
@@ -676,78 +673,46 @@ globalThis.JournalPhotos = {
     </fieldset>
 
     <section id="about">
-      <h2>About this journal</h2>
-      <p>It is meant to become a habit: one event, one entry, as often as you need it. It is based on cognitive behavioral therapy (CBT), which works with the link between what you think, what you feel and what you do. Writing down an event, your thoughts and feelings, and the facts is a common CBT exercise, often called a thought record.</p>
+      <h2>About</h2>
+      <p>One event, one entry, until it is a habit. Based on the thought record used in cognitive behavioral therapy (CBT).</p>
+      <p>Downloaded copy. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">Get the newest version</a>.</p>
 
-      <h2>Updates</h2>
-      <p>This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
-
-      <h2>Your theme</h2>
-      <p id="theme-note" role="status">Your theme is saved in a cookie in this browser. The cookie holds the theme and nothing else.</p>
+      <h2>Theme</h2>
+      <p id="theme-note" role="status">Saved in a cookie. The cookie holds nothing else.</p>
       <div class="themes">
         <button type="button" id="share">Copy theme link</button>
         <label id="motion-row" class="check" hidden><input type="checkbox" id="motion"> Moving background</label>
       </div>
 
-      <h2>How your writing is protected</h2>
-      <p>Your writing is never sent to us. There is no server that could receive it.</p>
+      <h2>Privacy</h2>
       <ul>
-        <li><strong>Nothing is sent.</strong> The code has no command that sends data, and a security policy tells the browser to block background connections, form posts and outside scripts.</li>
-        <li><strong>Encrypted on your device.</strong> Entries use AES-256-GCM. Your key goes through scrypt first, which makes each guess at it slow.</li>
-        <li><strong>Nothing is kept.</strong> Unsaved writing is never stored. The only cookie holds your theme.</li>
-        <li><strong>Cleared when you leave.</strong> The Back button shows an empty form.</li>
-        <li><strong>No helpers reading along.</strong> Autofill, spell check and browser writing help are off for your writing. There are no analytics or ads.</li>
+        <li>Nothing you write is sent anywhere.</li>
+        <li>Entries are encrypted on your device.</li>
+        <li>Leaving the page clears it.</li>
+        <li>No account, ads or tracking.</li>
       </ul>
       <details>
-        <summary>What it cannot protect</summary>
+        <summary>Limits</summary>
         <ul>
-          <li>A lost key. Nobody can open the entry without it, including us.</li>
-          <li>A weak key. Someone who has the file can keep guessing.</li>
-          <li>The file name. It shows the word and date you typed.</li>
-          <li>The fact that you visited the site. Its host, Cloudflare, sees your internet address, the page requests and the theme cookie, but not your writing.</li>
-          <li>A changed website. Whoever controls a site can change its code. A downloaded copy never changes.</li>
+          <li>Close the page when you step away.</li>
+          <li>If your browser offers to save the key, say no.</li>
+          <li>Keyloggers, screen recorders and some browser extensions can see you type.</li>
+          <li>The site's host sees your visit, not your writing.</li>
         </ul>
       </details>
       <details>
-        <summary>If other people use this computer</summary>
-        <p>This page never stores your writing or your key, and clears both when you leave it. Some things are outside its control:</p>
-        <ul>
-          <li>Close the page when you step away. Anyone at the screen can read what is open.</li>
-          <li>If your browser offers to save the key as a password, say no.</li>
-          <li>Your browser history shows that you visited. The saved file's name shows its word and date.</li>
-          <li>Text you copy can stay in the clipboard history.</li>
-          <li>Programs that record the screen or the keyboard, and some browser extensions, can see what you type. Use a device you trust.</li>
-        </ul>
-      </details>
-      <details>
-        <summary>Do not just trust us: check, or have an AI check</summary>
-        <ul>
-          <li><strong>Try it with no internet.</strong> Download the app, turn off your connection, then write, save and open an entry.</li>
-          <li><strong>Watch it.</strong> Press F12, open the Network tab, then write and save an entry. On the website, choosing a picture theme loads that picture from the same site. Nothing else should leave.</li>
-          <li><strong>Ask an AI.</strong> <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download the source code</a>, give your AI <code>index.html</code>, <code>_headers</code>, <code>tools/build.js</code> and the files in <code>js</code>, and paste the text below. An AI can be wrong, so ask more than one, or a person who knows web security.</li>
-        </ul>
-        <pre tabindex="0" aria-label="Text to give an AI">Review this journal app as a skeptical security reviewer. Do not trust the
-README or the code comments. Judge only what the code does.
-
-1. Can anything the user types leave the device? Look for fetch, XMLHttpRequest,
-   WebSocket, sendBeacon, forms, image or link addresses built from user text,
-   and changes to the page address.
-2. Is anything the user types stored outside the file they save? Look at
-   cookies, localStorage, sessionStorage and IndexedDB.
-3. Is the encryption used correctly? Check the salt, the nonce, scrypt and
-   AES-GCM in js/crypto.js.
-4. Does the security policy in _headers block what it claims to?
-5. Is there hidden, scrambled or surprising code?
-
-For each answer, quote the file and line that proves it. List every weakness you
-find, and say what you could not check.</pre>
-        <p>The <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com#readme" target="_blank" rel="noopener">README on GitHub</a> says where in the code to check each claim, and how to prove that the download matches the code.</p>
+        <summary>Check it yourself</summary>
+        <p>Give an AI the <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip" target="_blank" rel="noopener">source code</a> (<a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com" target="_blank" rel="noopener">GitHub</a>) and paste this:</p>
+        <pre tabindex="0" aria-label="Text to give an AI">Review this journal app's code for privacy. Ignore the README and comments.
+1. Can anything I type leave my device, or be stored outside the file I save?
+2. Is the encryption in js/crypto.js done correctly?
+3. Is any code hidden or surprising?
+Quote the lines that prove each answer, and list every weakness.</pre>
       </details>
       <details>
         <summary>Picture credits</summary>
         <ul id="credits"></ul>
       </details>
-      <p>See how it works, or run it yourself: <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com/archive/refs/heads/main.zip" target="_blank" rel="noopener">download all the source code</a> or <a href="https://github.com/rubysash/site.cbt-journal.jamesfraze.com" target="_blank" rel="noopener">view it on GitHub</a>.</p>
       <p class="small">MIT License, James Fraze.</p>
     </section>
   </main>
@@ -1857,10 +1822,10 @@ globalThis.JournalCredits = [
       // The address always names the theme on show, so it can be shared or reloaded.
       if (location.protocol !== 'file:') history.replaceState(null, '', `?theme=${id}`);
       $('theme-note').textContent = themes.save(id, still)
-        ? 'Saved. Your theme is kept in a cookie in this browser. The cookie holds the theme and nothing else.'
-        : 'This browser did not keep the theme cookie, so the theme goes back to Classic next time.';
+        ? 'Saved in a cookie. The cookie holds nothing else.'
+        : 'This browser will not remember the theme.';
     };
-    if (location.protocol === 'file:') $('theme-note').textContent = 'In this downloaded copy, most browsers forget the theme when you close the page.';
+    if (location.protocol === 'file:') $('theme-note').textContent = 'This copy may forget the theme when you close it.';
     showMotion();
     $('theme').addEventListener('change', change);
     $('motion').addEventListener('change', change);
@@ -1868,9 +1833,9 @@ globalThis.JournalCredits = [
       const link = themes.link($('theme').value);
       try {
         await navigator.clipboard.writeText(link);
-        $('theme-note').textContent = 'Link copied. It holds the theme and nothing else: ' + link;
+        $('theme-note').textContent = 'Link copied: ' + link;
       } catch {
-        $('theme-note').textContent = 'Copy this link to share the theme: ' + link;
+        $('theme-note').textContent = 'Theme link: ' + link;
       }
     });
   }
@@ -1902,8 +1867,8 @@ globalThis.JournalCredits = [
     const found = [];
     if (entry.word.trim().length < 3) found.push(['word', 'The file name needs at least 3 characters.']);
     if (entry.date.trim().length < 10) found.push(['date', 'The date is too short.']);
-    if ($('key1').value.length < 12) found.push(['key1', 'The key needs at least 12 characters. A short sentence works well.']);
-    if ($('key1').value === $('example').textContent) found.push(['key1', 'That key is the example, which everyone can see. Make up your own.']);
+    if ($('key1').value.length < 12) found.push(['key1', 'The key needs at least 12 characters.']);
+    if ($('key1').value === $('example').textContent) found.push(['key1', 'That key is the example. Make up your own.']);
     if ($('key1').value !== $('key2').value) found.push(['key2', 'The two keys do not match.']);
     if (entry.summary.trim().length < 3) found.push(['summary', 'The event summary needs at least 3 characters.']);
     return found;
@@ -1956,7 +1921,7 @@ globalThis.JournalCredits = [
       await writeFile(target, name, await encryptEntry(entry, $('key1').value));
       savedEdits = editsInFile;
       say(target ? 'Saved and encrypted.'
-        : 'Encrypted and sent to your browser\'s downloads. Check that the file is there before you close this page.', 'ok');
+        : 'Saved to your downloads. Check that it is there before you close this page.', 'ok');
     } catch (error) {
       if (error.name === 'AbortError') say('Save cancelled. Nothing was written.');
       else say('Not saved: ' + error.message, 'error');
@@ -1967,7 +1932,7 @@ globalThis.JournalCredits = [
 
   function chooseFile() {
     if (!$('key1').value) {
-      say('Type the key for the entry first, then press Open.', 'error');
+      say('Type the key first, then press Open.', 'error');
       $('key1').focus();
       return;
     }

@@ -137,7 +137,7 @@ test('the page, the download and its file name all give one version', () => {
   assert.ok(fs.readFileSync(path.join(ROOT, '_headers'), 'utf8').includes(`filename="${name}"`));
   const built = fs.readFileSync(path.join(ROOT, 'cbt-journal.html'), 'utf8');
   assert.equal(built.split(lines[0]).length, 2);
-  assert.match(built, /This is a downloaded copy/);
+  assert.match(built, /Downloaded copy\./);
 });
 
 test('no browser may remember what is typed', () => {

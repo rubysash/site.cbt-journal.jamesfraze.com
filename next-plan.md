@@ -98,3 +98,9 @@ One sentence, the theme menu and the version (James, 2026-12-23).
 
 Hurdle: none
 - [x] Claude: 3.10.1 move the rest of the top into the About block
+
+### 3.11.0 Fewer words
+Short facts on the page, in the messages and in the README (James, 2026-12-23).
+
+Hurdle: none
+- [x] Claude: 3.11.1 cut the wording everywhere

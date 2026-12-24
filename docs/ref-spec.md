@@ -99,6 +99,7 @@ have opens empty.
 
 The top of the page holds one sentence, the theme menu and the version, and
 nothing else (James, 2026-12-23). Everything else goes in the About block.
+Copy is short facts everywhere: no paragraph where a line will do.
 
 The page and the README carry no self-help disclaimer and no crisis line, on
 purpose. Do not add them back (James, 2026-12-23).
@@ -171,7 +172,7 @@ so it links to the site. The app's version is separate from the changelog's.
   field that holds writing must have it.
 - Out of reach: memory while the page is open, the system's swap and sleep files,
   clipboard history, screen or keyboard recorders. The page lists what matters
-  under "If other people use this computer".
+  under "Limits".
 - A browser extension allowed on the page can read what is typed.
 
 ## Limits

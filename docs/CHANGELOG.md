@@ -1,5 +1,8 @@
 # Changelog
 
+### v0.10.0 (2026-12-23)
+- UI: 3.11.0 app version 6.0 cuts the wording on the page, in the messages and in the README to short facts.
+
 ### v0.9.1 (2026-12-23)
 - UI: 3.10.0 app version 5.9 cuts the top of the page to one sentence, the theme menu and the version.
 

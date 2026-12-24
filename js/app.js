@@ -91,10 +91,10 @@
       // The address always names the theme on show, so it can be shared or reloaded.
       if (location.protocol !== 'file:') history.replaceState(null, '', `?theme=${id}`);
       $('theme-note').textContent = themes.save(id, still)
-        ? 'Saved. Your theme is kept in a cookie in this browser. The cookie holds the theme and nothing else.'
-        : 'This browser did not keep the theme cookie, so the theme goes back to Classic next time.';
+        ? 'Saved in a cookie. The cookie holds nothing else.'
+        : 'This browser will not remember the theme.';
     };
-    if (location.protocol === 'file:') $('theme-note').textContent = 'In this downloaded copy, most browsers forget the theme when you close the page.';
+    if (location.protocol === 'file:') $('theme-note').textContent = 'This copy may forget the theme when you close it.';
     showMotion();
     $('theme').addEventListener('change', change);
     $('motion').addEventListener('change', change);
@@ -102,9 +102,9 @@
       const link = themes.link($('theme').value);
       try {
         await navigator.clipboard.writeText(link);
-        $('theme-note').textContent = 'Link copied. It holds the theme and nothing else: ' + link;
+        $('theme-note').textContent = 'Link copied: ' + link;
       } catch {
-        $('theme-note').textContent = 'Copy this link to share the theme: ' + link;
+        $('theme-note').textContent = 'Theme link: ' + link;
       }
     });
   }
@@ -136,8 +136,8 @@
     const found = [];
     if (entry.word.trim().length < 3) found.push(['word', 'The file name needs at least 3 characters.']);
     if (entry.date.trim().length < 10) found.push(['date', 'The date is too short.']);
-    if ($('key1').value.length < 12) found.push(['key1', 'The key needs at least 12 characters. A short sentence works well.']);
-    if ($('key1').value === $('example').textContent) found.push(['key1', 'That key is the example, which everyone can see. Make up your own.']);
+    if ($('key1').value.length < 12) found.push(['key1', 'The key needs at least 12 characters.']);
+    if ($('key1').value === $('example').textContent) found.push(['key1', 'That key is the example. Make up your own.']);
     if ($('key1').value !== $('key2').value) found.push(['key2', 'The two keys do not match.']);
     if (entry.summary.trim().length < 3) found.push(['summary', 'The event summary needs at least 3 characters.']);
     return found;
@@ -190,7 +190,7 @@
       await writeFile(target, name, await encryptEntry(entry, $('key1').value));
       savedEdits = editsInFile;
       say(target ? 'Saved and encrypted.'
-        : 'Encrypted and sent to your browser\'s downloads. Check that the file is there before you close this page.', 'ok');
+        : 'Saved to your downloads. Check that it is there before you close this page.', 'ok');
     } catch (error) {
       if (error.name === 'AbortError') say('Save cancelled. Nothing was written.');
       else say('Not saved: ' + error.message, 'error');
@@ -201,7 +201,7 @@
 
   function chooseFile() {
     if (!$('key1').value) {
-      say('Type the key for the entry first, then press Open.', 'error');
+      say('Type the key first, then press Open.', 'error');
       $('key1').focus();
       return;
     }
