@@ -63,6 +63,11 @@ Quote the lines that prove each answer, and list every weakness.
 
 Add its name to the address: https://cbt-journal.jamesfraze.com/?theme=cat
 
+## Build it yourself
+
+New to coding and AI? [Nine short labs](docs/learn/README.md) show how this was
+made from an old Python program, step by step.
+
 ## Work on it
 
 - Serve: `npx wrangler dev --port 8793 --infer-origin-from-routes=false`

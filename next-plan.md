@@ -110,3 +110,14 @@ The body signs carry no medical warning (James, 2026-12-23).
 
 Hurdle: none
 - [x] Claude: 3.12.1 remove the chest pain warning
+
+## 4.0.0 A beginner can build it too
+Someone new to code and AI can follow what we did, step by step.
+
+### 4.1.0 The labs
+Nine short labs in `docs/learn/`, in the shape of site.rpg.malchias.com's (James, 2026-12-24).
+
+Hurdle: none
+- [x] Claude: 4.1.1 write the labs, with every command and prompt
+- [x] Claude: 4.1.2 have a fresh agent follow labs 2 to 6 and part of 7, and fix what trips it
+- [ ] Me: 4.1.3 try labs 1, 5 and 6 with a real beginner, since they need real accounts

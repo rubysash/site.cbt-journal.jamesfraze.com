@@ -1,5 +1,8 @@
 # Changelog
 
+### v0.11.0 (2026-12-24)
+- Documentation: 4.1.0 nine beginner labs in docs/learn show how to turn the Python program into this site with Claude Code.
+
 ### v0.10.1 (2026-12-23)
 - UI: 3.12.0 app version 6.1 removes the chest pain warning.
 
