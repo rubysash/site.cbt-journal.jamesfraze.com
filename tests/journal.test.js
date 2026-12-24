@@ -131,8 +131,7 @@ test('the signs can be stored as one line and read back', () => {
 test('the page, the download and its file name all give one version', () => {
   const page = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const lines = page.match(/Version \d+\.\d+, \w+ \d+, \d{4}/g);
-  assert.equal(lines.length, 2);
-  assert.equal(lines[0], lines[1]);
+  assert.equal(lines.length, 1);
   const name = `cbt-journal-${/\d+\.\d+/.exec(lines[0])[0]}.html`;
   assert.ok(page.includes(`download="${name}"`));
   assert.ok(fs.readFileSync(path.join(ROOT, '_headers'), 'utf8').includes(`filename="${name}"`));

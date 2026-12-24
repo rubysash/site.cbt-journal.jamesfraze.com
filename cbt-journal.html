@@ -606,16 +606,12 @@ globalThis.JournalPhotos = {
 <body>
   <header>
     <h1>CBT Journal</h1>
-    <p>When emotion takes over and your thoughts spiral, look at one event with logic and change how you see it. Then save it as an encrypted file on your own device.</p>
-    <p><a href="#about">How it works, how your writing is protected, and how to check that yourself</a></p>
-    <p class="version">Version 5.8, December 23, 2026. This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
+    <p>When your thoughts spiral, look at one event with logic and change how you see it.</p>
     <div class="themes">
       <label for="theme">Theme</label>
-      <select id="theme" aria-describedby="theme-note"></select>
-      <button type="button" id="share">Copy theme link</button>
-      <label id="motion-row" class="check" hidden><input type="checkbox" id="motion"> Moving background</label>
+      <select id="theme"></select>
+      <span class="version">Version 5.9, December 23, 2026</span>
     </div>
-    <p id="theme-note" role="status">Your theme is saved in a cookie in this browser. The cookie holds the theme and nothing else.</p>
   </header>
 
   <main>
@@ -682,6 +678,16 @@ globalThis.JournalPhotos = {
     <section id="about">
       <h2>About this journal</h2>
       <p>It is meant to become a habit: one event, one entry, as often as you need it. It is based on cognitive behavioral therapy (CBT), which works with the link between what you think, what you feel and what you do. Writing down an event, your thoughts and feelings, and the facts is a common CBT exercise, often called a thought record.</p>
+
+      <h2>Updates</h2>
+      <p>This is a downloaded copy, and it does not update itself. <a href="https://cbt-journal.jamesfraze.com/" target="_blank" rel="noopener">See the newest version</a>.</p>
+
+      <h2>Your theme</h2>
+      <p id="theme-note" role="status">Your theme is saved in a cookie in this browser. The cookie holds the theme and nothing else.</p>
+      <div class="themes">
+        <button type="button" id="share">Copy theme link</button>
+        <label id="motion-row" class="check" hidden><input type="checkbox" id="motion"> Moving background</label>
+      </div>
 
       <h2>How your writing is protected</h2>
       <p>Your writing is never sent to us. There is no server that could receive it.</p>

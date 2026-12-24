@@ -97,6 +97,9 @@ have opens empty.
 
 ## Wording
 
+The top of the page holds one sentence, the theme menu and the version, and
+nothing else (James, 2026-12-23). Everything else goes in the About block.
+
 The page and the README carry no self-help disclaimer and no crisis line, on
 purpose. Do not add them back (James, 2026-12-23).
 

@@ -28,7 +28,7 @@ files on the user's device. Ported from `D:\v\EncryptedJournal\journal.py`.
 - Plain scripts only, no modules: the app must run from a file on disk.
 - No network requests, no third-party scripts, no storing an unsaved entry.
 - `js/scrypt.js` is an unmodified library file. Do not edit it.
-- Any app change raises the version: both lines and the `download` name in
-  `index.html`, and the file name in `_headers`. A test checks they match.
+- Any app change raises the version: the line at the top and the `download` name
+  in `index.html`, and the file name in `_headers`. A test checks they match.
 - Run the build after any app change and commit `cbt-journal.html` with it.
 - A new public file must be added to `.assetsignore`.

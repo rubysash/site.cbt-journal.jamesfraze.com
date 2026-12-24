@@ -92,3 +92,9 @@ A link opens the journal in a chosen theme (James, 2026-12-23).
 
 Hurdle: none
 - [x] Claude: 3.9.1 read the theme from the address, keep the address current, and add a copy button
+
+### 3.10.0 A short top
+One sentence, the theme menu and the version (James, 2026-12-23).
+
+Hurdle: none
+- [x] Claude: 3.10.1 move the rest of the top into the About block

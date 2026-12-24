@@ -1,5 +1,8 @@
 # Changelog
 
+### v0.9.1 (2026-12-23)
+- UI: 3.10.0 app version 5.9 cuts the top of the page to one sentence, the theme menu and the version.
+
 ### v0.9.0 (2026-12-23)
 - UI: 3.9.0 app version 5.8 lets people share a theme with a link.
 
